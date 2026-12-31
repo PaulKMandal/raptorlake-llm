@@ -174,3 +174,5 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - `13-tile` (8,4,32, N=1, no async), 24,003 tokens: reads 36.2 (24.2 before), writes 4.58, nothing cancelled, sensible reply, longest wait 7.8 s (19.9 before).
 - llama.cpp's own attention tests with this tile: 3135 of 3135 pass (f16 K/V).
 - Target stays 59.5 (reading without flash attention). Running: `tiles.sh` with narrow blocks, then the shader itself.
+- `tiles.sh` at 4,096: narrow blocks are worse (8,4,8 1.5 to 1.8 s; 8,4,4 2.5 to 2.9; 16,8,8 1.3; more than one or two rows per thread 6.5 to 7.8) and still spill with one column, so the K/V loads are not what overflows. 8,4,32 confirmed: 0.82, 0.86 against 1.38, 1.21 built in.
+- Next: shared-memory staging of K and V (used for Honeykrisp and NVIDIA), with larger workgroups: `GGML_VK_FA_TILE=ROWS,SPLIT,COLS,STAGING,WORKGROUP`. If the scalar shader stays below matrix speed: do large batches inside the flash attention operation with the matrix shaders, in bounded pieces, and keep the scalar shader for writing.

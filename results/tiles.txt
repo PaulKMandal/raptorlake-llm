@@ -1,2 +1,15 @@
 01:43:58 kv=4096 tile=0,0,0 SENDs: 477 Spills: 24 Fills: 87 Max dispatch width: 8 1381415.00 us/run 99.49 GFLOPS
 01:44:02 kv=4096 tile=8,4,32 SENDs: 580 Spills: 293 Fills: 521 Max dispatch width: 8 822080.50 us/run 167.18 GFLOPS
+01:44:06 kv=4096 tile=8,4,8 SENDs: 469 Spills: 228 Fills: 439 Max dispatch width: 8 1512723.00 us/run 90.86 GFLOPS
+01:44:10 kv=4096 tile=8,4,4 SENDs: 451 Spills: 203 Fills: 397 Max dispatch width: 8 2472805.00 us/run 55.58 GFLOPS
+01:44:16 kv=4096 tile=8,2,8 SENDs: 999 Spills: 884 Fills: 2024 Max dispatch width: 8 7428060.00 us/run 18.50 GFLOPS
+01:44:32 kv=4096 tile=16,4,8 SENDs: 859 Spills: 1060 Fills: 2309 Max dispatch width: 8 6472519.00 us/run 21.23 GFLOPS
+01:44:47 kv=4096 tile=16,4,4 SENDs: 839 Spills: 884 Fills: 1977 Max dispatch width: 8 7766189.00 us/run 17.70 GFLOPS
+01:45:03 kv=4096 tile=16,8,8 SENDs: 429 Spills: 263 Fills: 471 Max dispatch width: 8 1315209.00 us/run 104.50 GFLOPS
+01:45:07 kv=4096 tile=0,0,0 SENDs: 477 Spills: 24 Fills: 87 Max dispatch width: 8 1212542.00 us/run 113.35 GFLOPS
+01:45:11 kv=4096 tile=8,4,32 SENDs: 580 Spills: 293 Fills: 521 Max dispatch width: 8 863365.50 us/run 159.19 GFLOPS
+01:45:14 kv=4096 tile=8,4,8 SENDs: 469 Spills: 228 Fills: 439 Max dispatch width: 8 1772374.00 us/run 77.55 GFLOPS
+01:45:19 kv=4096 tile=8,4,4 SENDs: 451 Spills: 203 Fills: 397 Max dispatch width: 8 2864991.00 us/run 47.97 GFLOPS
+01:45:25 kv=4096 tile=8,2,8 SENDs: 999 Spills: 884 Fills: 2024 Max dispatch width: 8 7638612.00 us/run 17.99 GFLOPS
+01:45:42 kv=4096 tile=16,4,8 SENDs: 859 Spills: 1060 Fills: 2309 Max dispatch width: 8 7562383.00 us/run 18.17 GFLOPS
+01:45:59 kv=4096 tile=16,4,4 SENDs: 839 Spills: 884 Fills: 1977 Max dispatch width: 8 8176801.00 us/run 16.81 GFLOPS

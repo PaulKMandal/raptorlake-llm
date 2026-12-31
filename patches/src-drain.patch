@@ -1,30 +1,39 @@
 llama.cpp base: 5f73971935fcf0c8a5fbd422d6423b9213c26948
 
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index 4dff192e0..e9f1b1b01 100644
+index 4dff192e0..58964c6b9 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-@@ -1370,6 +1370,19 @@ static vk_fa_tuning_params get_fa_tuning_params_scalar(const vk_device& device,
+@@ -1370,6 +1370,20 @@ static vk_fa_tuning_params get_fa_tuning_params_scalar(const vk_device& device,
          result.block_cols = (D & 8) ? 64 : 32;
      }
  
-+    // experiment: GGML_VK_FA_TILE=ROWS,ROW_SPLIT,COLS for larger batches
-+    static const std::array<uint32_t, 3> fa_tile = [] {
-+        std::array<uint32_t, 3> t{};
++    // experiment: GGML_VK_FA_TILE=ROWS,ROW_SPLIT,COLS[,STAGING[,WORKGROUP]] for larger batches
++    static const std::array<uint32_t, 5> fa_tile = [] {
++        std::array<uint32_t, 5> t{};
 +        const char * e = getenv("GGML_VK_FA_TILE");
-+        if (e) { sscanf(e, "%u,%u,%u", &t[0], &t[1], &t[2]); }
++        if (e) { sscanf(e, "%u,%u,%u,%u,%u", &t[0], &t[1], &t[2], &t[3], &t[4]); }
 +        return t;
 +    }();
 +    if (fa_tile[0] && n_rows >= 64) {
 +        result.block_rows = fa_tile[0];
 +        result.row_split  = fa_tile[1];
 +        result.block_cols = fa_tile[2];
++        if (fa_tile[4]) { result.workgroup_size = fa_tile[4]; }
 +    }
 +
      const uint32_t D_lsb = D ^ (D & (D-1));  // extract lowest set bit
  
      result.d_split = std::min(std::min(result.subgroup_size, 8u), D_lsb / 4);
-@@ -19046,6 +19059,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -1378,6 +1392,7 @@ static vk_fa_tuning_params get_fa_tuning_params_scalar(const vk_device& device,
+     result.workgroup_size = std::min(result.workgroup_size, result.block_cols * result.d_split * result.row_split);
+ 
+     result.shmem_staging = (device->vendor_id == VK_VENDOR_ID_NVIDIA && hsk < 256 && hsv < 256) ? 1 : 0;
++    if (fa_tile[0] && n_rows >= 64) { result.shmem_staging = fa_tile[3]; }
+ 
+ #if VK_HEADER_VERSION >= 287
+     // Honeykrisp: with row split, K/V loads from the buffer are the bottleneck. Staging them and 8 subgroups for 16-row blocks is 1.4x to 2.5x faster (M3 Max).
+@@ -19046,6 +19061,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
      uint64_t flops_per_submit = ctx->last_total_flops < 1'000'000'000ULL ? 0 :
          std::clamp(ctx->last_total_flops / 40u, std::min<uint64_t>(100'000'000ULL, flops_cap), flops_cap);
  
@@ -32,7 +41,7 @@ index 4dff192e0..e9f1b1b01 100644
      auto const submit_after = [&](int start, int end) {
          if (ctx->device->serialize_submissions && !ctx->device->device_lost) {
              try {
-@@ -19068,6 +19082,34 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -19068,6 +19084,34 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
              ctx->device->diag_prev_start = start;
              ctx->device->diag_prev_end = end;
          }
