@@ -277,7 +277,7 @@ index 4dff192e0..82f415693 100644
          submitted_nodes = 0;
          batch_flops = 0;
 diff --git a/tests/test-backend-ops/attention.cpp b/tests/test-backend-ops/attention.cpp
-index ded54f5b6..d65ac0140 100644
+index ded54f5b6..041636c60 100644
 --- a/tests/test-backend-ops/attention.cpp
 +++ b/tests/test-backend-ops/attention.cpp
 @@ -629,6 +629,11 @@ struct test_flash_attn_ext_kv_rows : public test_case {
@@ -315,10 +315,14 @@ index ded54f5b6..d65ac0140 100644
      std::default_random_engine rng(0);
  
      for (ggml_type type : {GGML_TYPE_F16, GGML_TYPE_F32}) {
-@@ -2194,6 +2215,19 @@ void add_eval_cases_attention(std::vector<std::unique_ptr<test_case>> & test_cas
+@@ -2194,6 +2215,23 @@ void add_eval_cases_attention(std::vector<std::unique_ptr<test_case>> & test_cas
  #endif
  
  void add_perf_cases_attention(std::vector<std::unique_ptr<test_case>> & test_cases) {
++    // lower bound for decoding: K x Q with all query heads of a K/V head and all tokens as columns
++    for (int64_t n : { 1, 3, 8, 24 }) {
++        test_cases.emplace_back(new test_mul_mat(GGML_TYPE_F16, GGML_TYPE_F32, 24576, n, 256, {2, 1}, {1, 1}));
++    }
 +    // the same with a row list, as llama-server passes it
 +    for (int64_t kv : { 2048, 8192, 24576 }) {
 +        for (int64_t nb : { 1, 2, 3, 4, 8, 9, 12, 16, 32, 64, 128, 512, 2048 }) {

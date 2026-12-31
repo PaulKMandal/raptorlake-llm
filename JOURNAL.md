@@ -271,3 +271,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - lfm25, one step of 1 token, 82 ms: flash attention about 26 ms, experts about 48, output layer 15.
 - So the old shader at small batches is the target. Ideal is about 2 ms a layer (50 MB of K and V at about 25 to 50 GB/s). First a sweep of its block shape at 1 and 3 queries.
 - 05:30: one attention step at 24K, old shader: 1 query 4.3 ms, 3 queries 13.7 ms (head size 256, 2 K/V heads); 1.9 and 6.9 ms (64, 8 heads). Three tokens cost three times as much as one because each reads K and V again. llama.cpp can fold several tokens into one block (`gqa_tok`), but only if the block has at least 2 x 8 rows, and Intel gets 8. Running: `results/small-batch-tiles.txt`, then `results/small-batch-tall.txt` with blocks of 16 and 32 rows.
+
+## 2026-12-31 05:45, no block shape helps writing
+- 36 shapes for 1 and 3 queries at 24K (`results/small-batch-*.txt`): default 4.3 / 13.4 ms, best other 8,4,32 at 4.3 / 12.8 ms (4%, and slower for head size 64). Blocks of 16 and 32 rows, which would share K and V between tokens, are 2 to 18 times slower: the register shortage again. Shared-memory staging is slower everywhere.
+- What is left is another method for small batches (matrix products over all tokens and heads at once, reading K and V once). Measuring its lower bound with `bench/stage14.sh`. At best about 13% faster writing for qwen36-iq4 at 24K and nothing at short contexts.
