@@ -179,3 +179,6 @@
 ##### fa-matmul ub2048 N1, round 0
 0.55.344.453 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    136, progress = 0.06, t =   4.72 s / 28.79 tokens per second
 1.16.152.680 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2180, progress = 1.00, t =  25.48 s / 85.57 tokens per second
+##### fa-matmul ub2048 N4, round 0
+0.49.808.633 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    136, progress = 0.06, t =   4.33 s / 31.40 tokens per second
+1.10.168.285 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2180, progress = 1.00, t =  24.59 s / 88.67 tokens per second
