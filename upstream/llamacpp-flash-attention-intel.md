@@ -8,6 +8,7 @@ Reading a prompt is much slower with `-fa on` than with `-fa off`. Qwen3.6-35B-A
 | | Read (tokens/s) | Write (tokens/s) | Work cancelled by the kernel |
 |---|---|---|---|
 | `-fa on` | 24.2 | 4.64 | 2 |
+| `-fa on`, `GGML_VK_FA_TILE=8,4,32` | 36.2 | 4.58 | 0 |
 | `-fa off` | 59.5 | 2.34 | 0 |
 
 One `FLASH_ATTN_EXT` (16 heads of 256, 2 K/V heads, f16, 2,048 rows) grows in line with the context, up to 9.7 seconds at 20,480 tokens and 12 to 20 seconds in the last batch. That is long enough to set off [the i915 timeout](i915-20s-timeout.md).

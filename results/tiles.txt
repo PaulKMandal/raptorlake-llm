@@ -1,0 +1,2 @@
+01:43:58 kv=4096 tile=0,0,0 SENDs: 477 Spills: 24 Fills: 87 Max dispatch width: 8 1381415.00 us/run 99.49 GFLOPS
+01:44:02 kv=4096 tile=8,4,32 SENDs: 580 Spills: 293 Fills: 521 Max dispatch width: 8 822080.50 us/run 167.18 GFLOPS

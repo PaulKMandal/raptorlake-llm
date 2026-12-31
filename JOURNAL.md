@@ -169,3 +169,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - So `row_split` 4 helps (about 1.3 to 1.9 times) in spite of spilling. Running: llama.cpp's own attention tests with 8,4,32, then plan `13-tile` on the long prompt. Next: restructure the shader so that it shares loads without spilling.
 - Queued after `13-tile`: `bench/tiles.sh` with narrow blocks. Idea: a thread holds 8 columns of K and V loads at once, which is what overflows the registers. With 1 or 2 columns per thread the loads can still be shared between rows, without spilling.
 - Keep the image `localhost/webui-local-models:latest` (as shipped) until the tests in `ABLATION.md` are done: when rebuilding the app, tag it first as `:original`.
+
+## 2026-12-31 01:45, `-ub 2048` with flash attention is correct for `qwen36-iq4` (one run)
+- `13-tile` (8,4,32, N=1, no async), 24,003 tokens: reads 36.2 (24.2 before), writes 4.58, nothing cancelled, sensible reply, longest wait 7.8 s (19.9 before).
+- llama.cpp's own attention tests with this tile: 3135 of 3135 pass (f16 K/V).
+- Target stays 59.5 (reading without flash attention). Running: `tiles.sh` with narrow blocks, then the shader itself.

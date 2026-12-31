@@ -16,7 +16,7 @@ Dates and raw numbers are in `JOURNAL.md` and `results/`. Add to this file whene
 - **Where:** llama.cpp's Vulkan backend, `flash_attn.comp` and its Intel settings in `get_fa_tuning_params_scalar`.
 - **Symptom:** about 70 to 125 GFLOPS, where matrix products on the same chip reach about 1,000. With `qwen36-iq4`, one step reached 19.9 seconds at 24,000 tokens, which sets off bug 1.
 - **Found so far:** the compiled shader is 8 lanes wide and runs out of registers (24 spills, 87 fills). The Intel rule of one row per thread, chosen on an Arc A770, also means each loaded value serves only one row. Letting each loaded value serve two rows (`row_split` 4) cut one step at 4,096 tokens from 1.1 to 1.6 seconds down to 0.9, even with more spills. Removing the spills alone, with smaller blocks, helped little. Most of the gap is still unexplained.
-- **Status:** being fixed. Turning flash attention off reads faster (59.5 against 24.2 tokens a second) but writes slower (2.34 against 4.64), so it is a yardstick, not the solution.
+- **Status:** being fixed. Two rows per thread (`GGML_VK_FA_TILE=8,4,32`) made 24,000 tokens with `-ub 2048` correct, at 36.2 tokens a second instead of 24.2, with no step over 7.8 seconds (one run). Turning flash attention off reads faster (59.5 against 24.2 tokens a second) but writes slower (2.34 against 4.64), so it is a yardstick, not the solution.
 
 ### 3. Neither model loaded on graphics in WebUI-Local
 - **Cause:** the image's Mesa 25.0.7 offers 15.5 GiB of graphics memory; Mesa 26.1.6 offers 23.3 GiB.
@@ -32,6 +32,7 @@ Dates and raw numbers are in `JOURNAL.md` and `results/`. Add to this file whene
 | `-ub 2048`, no patch | garbage from both models |
 | Wait after every 4 submissions (`GGML_VK_DRAIN_SUBMITS=4`) | `lfm25` correct, 84.5 tokens a second; `qwen36-iq4` garbage |
 | Wait after every submission (`=1`), flash attention on | `qwen36-iq4` still loses 2 pieces: a single step is too long |
+| Wait after every submission (`=1`), flash attention on, two rows per thread | `qwen36-iq4` correct, 36.2 tokens a second |
 | Wait after every submission (`=1`), flash attention off | `qwen36-iq4` correct |
 
 Waiting only helps while every single step is well under 20 seconds.
