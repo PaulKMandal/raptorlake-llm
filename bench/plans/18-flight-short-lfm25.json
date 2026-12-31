@@ -1,0 +1,48 @@
+{
+ "in flight 2": {
+  "build": "app",
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_MAX_IN_FLIGHT": "2"
+  },
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "2048",
+   "-b",
+   "2048"
+  ]
+ },
+ "in flight 3": {
+  "build": "app",
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_MAX_IN_FLIGHT": "3"
+  },
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "2048",
+   "-b",
+   "2048"
+  ]
+ }
+}
