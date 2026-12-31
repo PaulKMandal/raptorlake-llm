@@ -275,3 +275,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-31 05:45, no block shape helps writing
 - 36 shapes for 1 and 3 queries at 24K (`results/small-batch-*.txt`): default 4.3 / 13.4 ms, best other 8,4,32 at 4.3 / 12.8 ms (4%, and slower for head size 64). Blocks of 16 and 32 rows, which would share K and V between tokens, are 2 to 18 times slower: the register shortage again. Shared-memory staging is slower everywhere.
 - What is left is another method for small batches (matrix products over all tokens and heads at once, reading K and V once). Measuring its lower bound with `bench/stage14.sh`. At best about 13% faster writing for qwen36-iq4 at 24K and nothing at short contexts.
+
+## 2026-12-31 05:55, lower bound for a new writing path (`results/decode-bound.txt`)
+- K x Q at 24,576 rows, both K/V heads: 1 column 0.48 ms, 3 columns 3.6, 8 columns 3.6, 24 columns 2.0 (3 tokens x 8 heads each in one product). With softmax and the V half of about the same cost: about 5 ms against 13.4 ms now for 3 tokens. Over 11 attention layers that would save up to about 90 of 480 ms per step at 24K.
+- The catch: these products need K in plain order and V transposed. Copying them costs too much for each step (the present matmul path takes 53 ms at 1 query, mostly fixed cost). So: use K straight from the cache when the row list is simply 0, 1, 2, ..., and a new shader for V x scores that reads the cache through the list, without a transposed copy. Next: write and time that shader alone; stop if the whole step is not under 9 ms.
+- Running: `17-flight` on short text, 3 rounds, to choose between limits 2 and 3.
