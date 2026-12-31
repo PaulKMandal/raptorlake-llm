@@ -1,0 +1,10 @@
+##### in flight 3, round 0
+0.55.130.321 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2173, progress = 1.00, t =  14.28 s / 152.22 tokens per second
+##### in flight 2, round 0
+0.39.885.489 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    129, progress = 0.06, t =   3.07 s / 42.04 tokens per second
+0.51.134.682 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2173, progress = 1.00, t =  14.32 s / 151.77 tokens per second
+##### in flight 2, round 1
+0.39.872.866 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    129, progress = 0.06, t =   3.07 s / 42.03 tokens per second
+0.51.148.222 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2173, progress = 1.00, t =  14.34 s / 151.49 tokens per second
+##### in flight 3, round 1
+0.54.068.001 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2173, progress = 1.00, t =  14.22 s / 152.83 tokens per second
