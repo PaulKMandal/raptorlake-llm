@@ -220,3 +220,14 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-31 02:50, clean patch for the app
 - `~/llm-work/src-app` (pinned llama.cpp + `patches/src-app.patch`, 193 added lines): waiting after submissions and the matmul path of flash attention, without the tile experiment and logging. NOT compiled or tested yet; build after `15-waits` finishes.
 - Next, in order: read `15-waits` and choose N; build `src-drain` (switch-over at 9, new cases) and `src-app`; run all f16 attention tests on both; check 9 and 12 queries; then the WebUI-Local branch (patch, Containerfile, Intel-only variables, `-ub 2048`), image, chat with both models.
+
+## 2026-12-31 03:05, `15-waits`, qwen36-iq4 done (2,184 tokens, 2 runs each, all replies the same)
+| waiting | read | write |
+|---|---|---|
+| none | 84.3 | 6.59 |
+| async off | 82.3 | 6.43 |
+| N=12 | 79.8 | 6.44 |
+| N=8 | 79.5 | 6.75 |
+| N=4 | 78.3 | 6.28 |
+- Waiting costs at most 7% when reading. Writing differs by up to 7% without a clear order, so two runs do not settle it.
+- Next: build and test `src-app`, then `16-waits-long` (24,000 tokens, build `app`): which of async off, N=8, N=12 is safe on long prompts.
