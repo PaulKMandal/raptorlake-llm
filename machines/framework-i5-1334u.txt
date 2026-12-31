@@ -1,0 +1,124 @@
+# Recorded 2026-12-31T14:16:31-08:00 while the final tests were running
+## system
+VERSION_ID=45
+PRETTY_NAME="Fedora Linux 45 (Workstation Edition)"
+VARIANT="Workstation Edition"
+VARIANT_ID=workstation
+
+## kernel
+Linux 7.3.11-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Wed Dec 23 15:59:35 UTC 2026 x86_64
+
+## kernel options
+BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=(removed) ro rootflags=subvol=root rd.luks.uuid=(removed) rhgb quiet
+
+## processor
+CPU(s):                                  12
+Model name:                              13th Gen Intel(R) Core(TM) i5-1334U
+Thread(s) per core:                      2
+Core(s) per socket:                      10
+Stepping:                                3
+CPU(s) scaling MHz:                      26%
+CPU max MHz:                             4600.0000
+CPU min MHz:                             400.0000
+L1d cache:                               352 KiB (10 instances)
+L1i cache:                               576 KiB (10 instances)
+L2 cache:                                6.5 MiB (4 instances)
+L3 cache:                                12 MiB (1 instance)
+Vulnerability L1tf:                      Not affected
+microcode	: 0x6134
+
+## memory
+               total        used        free      shared  buff/cache   available
+Mem:           31803       18768        1776       15734       27441       13035
+Swap:           8191        2997        5194
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	8388604		3069816		100
+N
+
+## machine and firmware
+sys_vendor: Framework
+product_name: Laptop 12 (13th Gen Intel Core)
+bios_version: 03.09
+bios_date: 08/20/2026
+
+## graphics
+00:02.0 VGA compatible controller [0300]: Intel Corporation Raptor Lake-P [UHD Graphics] [8086:a721] (rev 04)
+	Subsystem: Framework Computer Inc. Device [f111:000c]
+	Kernel driver in use: i915
+	Kernel modules: i915, xe
+/sys/class/drm/card1/gt_min_freq_mhz: 100
+/sys/class/drm/card1/gt_max_freq_mhz: 1250
+/sys/class/drm/card1/gt_boost_freq_mhz: 1250
+/sys/class/drm/card1/gt_RP0_freq_mhz: 1250
+/sys/class/drm/card1/gt_RPn_freq_mhz: 100
+
+## graphics driver settings
+enable_guc: 
+enable_psr: 
+enable_fbc: 
+      5 1
+      5 2500
+      4 640
+      1 7500
+
+## graphics firmware messages
+i915 0000:00:02.0: [drm] Finished loading DMC firmware i915/adlp_dmc.bin (v2.20)
+i915 0000:00:02.0: [drm] GT0: GuC firmware i915/adlp_guc_70.bin version 70.49.5
+i915 0000:00:02.0: [drm] GT0: HuC firmware i915/tgl_huc.bin version 7.9.3
+i915 0000:00:02.0: [drm] GT0: HuC: authenticated for all workloads
+i915 0000:00:02.0: [drm] GT0: GUC: submission enabled
+i915 0000:00:02.0: [drm] GT0: GUC: SLPC enabled
+i915 0000:00:02.0: [drm] GT0: GUC: RC enabled
+i915 0000:00:02.0: [drm] GT0: GuC firmware i915/adlp_guc_70.bin version 70.49.5
+
+## power
+Current active profile: balanced
+intel_pstate
+powersave
+balance_performance
+0
+/sys/class/powercap/intel-rapl:0 long_term 20000000
+/sys/class/powercap/intel-rapl:0 short_term 55000000
+/sys/class/powercap/intel-rapl:0 peak_power 114000000
+/sys/class/powercap/intel-rapl:0:0 long_term 0
+/sys/class/powercap/intel-rapl-mmio:0 long_term 15000000
+/sys/class/powercap/intel-rapl-mmio:0 short_term 40000000
+/sys/class/powercap/intel-rapl-mmio:0 peak_power 114000000
+
+## packages
+kernel-core-7.3.8-300.fc45.x86_64
+kernel-core-7.3.10-300.fc45.x86_64
+kernel-core-7.3.11-300.fc45.x86_64
+linux-firmware-20261124-1.fc45.noarch
+intel-gpu-firmware-20261124-1.fc45.noarch
+microcode_ctl-2.1-76.fc45.x86_64
+mesa-vulkan-drivers-26.3.2-2.fc45.x86_64
+mesa-libGL-26.3.2-2.fc45.x86_64
+podman-6.2.1-1.fc45.x86_64
+crun-1.32-1.fc45.x86_64
+conmon-2.2.1-2.fc45.x86_64
+container-selinux-2.251.0-1.fc45.noarch
+gnome-shell-51.2-1.fc45.x86_64
+thermald-2.5.13-3.fc45.x86_64
+tuned-2.29.0-1.fc45.noarch
+tuned-ppd-2.29.0-1.fc45.noarch
+package power-profiles-daemon is not installed
+python3-3.15.3-1.fc45.x86_64
+glibc-2.44-3.fc45.x86_64
+
+## security
+Enforcing
+SecureBoot enabled
+
+## containers
+crun crun version 1.32
+commit: c5854df6fcc308c181a2381db570f953935132c3
+rundir: /run/user/1000/crun
+
+## desktop
+GNOME wayland
+
+## disk
+Filesystem                                             Size  Used Avail Use% Mounted on
+/dev/mapper/luks-c5ca804d-f465-4c40-96f2-6aad7f5a39c7  1.9T   61G  1.8T   4% /home
+
