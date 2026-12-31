@@ -49,3 +49,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-30 19:25
 - Baseline `qwen36-iq4` on the CPU, stock image, 10 threads, with its draft model: reads 27.6, writes 7.4 to 7.8. Its thread test is running, then `bench/pipeline.sh` (builds and patch comparison).
 - `qwen36-iq4` on graphics fails while loading the weights (1.07 GB allocation), `lfm25` later at the compute buffer. The app assumes 22 GB for graphics (75% of RAM x 0.88); check the real Vulkan heap size, then correct `gpu_gb()` in `server/models.py`.
+
+## 2026-12-30, first queue finished
+- `qwen36-iq4`, no draft model, 2 rounds. CPU reading: 12 threads 39.8, 10 threads 35.7. CPU writing: 2 threads 7.55, 6 threads 7.36, 10 threads 4.49. Graphics, small context: reading 85.0, writing 7.60.
+- Why neither model loads in the app: its Mesa 25.0.7 offers 15.5 GiB for graphics, Mesa 26.1.6 (trixie-backports) 23.3 GiB. Same chip, same image otherwise. Containerfile changed on `raptorlake-tuning`; image not yet rebuilt, loading not yet tested.
+- Next, after `bench/pipeline.sh`: build the image under a test tag, load both models at 32K context on graphics, then compare `-fa on/off`, `-ub`, draft depth.
+- Then the CPU: `qwen36-iq4` with its draft model at `-t 2` and `-t 6`, `-tb 12`.
