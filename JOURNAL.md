@@ -39,3 +39,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - `lfm25` does not load with WebUI-Local's graphics settings (32K context, `-ub 512 -fa off`): Vulkan cannot allocate a 2.1 GB compute buffer. To test when the queue is done: `-fa on`, `-ub 256` or `128`, fewer layers on the GPU, CPU only.
 - Baseline `lfm25` on the CPU, stock image, 10 threads: reads 48.6, writes 6.6 to 6.9 tokens a second.
 - `src-hybrid` now shares work dynamically in the repacked expert path too. NOT compiled since that change.
+
+## 2026-12-30, thread results for `lfm25` (2 rounds, spread under 6%)
+- CPU, reading 256: 12 threads 68.9, 10 threads 57.2, 6 threads 41.1. Writing 32: 6 threads 16.0, 2 threads 15.1, 10 threads 7.3, 12 threads 7.8.
+- Graphics, small context: reading 108.5, writing 15.3.
+- So on the CPU: 6 threads for writing, 12 for reading (`-t 6 -tb 12`).
+- `qwen36-iq4` failed to start with the stock graphics settings as well, both rounds. Fix loading in WebUI-Local first when the queue is done.
