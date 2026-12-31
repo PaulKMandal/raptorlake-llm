@@ -134,3 +134,4 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - In the failed run nothing was cancelled for the first 240 s (about 8K tokens), then in groups 20 s apart to the end: something grows with the context.
 - Queued after stage 8: `bench/profile.sh` with `-ub 2048`, flash attention on and off, to see which operation it is. Then split that one, or cut pieces by measured time.
 - The user wants `-ub 2048` to work for `qwen36-iq4` as well (2026-12-31). Order now: profile, fix, stage 8 (N=1), and small batches (stage 6) last, as the fallback.
+- Profile of `qwen36-iq4`, first 2,048 tokens on graphics: 22.5 s in all, no single operation over 0.31 s (flash attention, which grows with the context: about 4 s by 24K). So no step is slow enough to be cancelled; something stalls. The patch now logs waits (`GGML_VK_DRAIN_LOG=MS`) with the operations concerned; plan `11-stall-qwen36-iq4`.

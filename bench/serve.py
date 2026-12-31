@@ -87,6 +87,10 @@ def main():
                     seen.setdefault(("write " + ask, name), []).append(t["predicted_per_second"])
             except Exception as e:
                 print(f"FAIL {name}: {e}", flush=True)
+            log = subprocess.run(["podman", "logs", NAME], capture_output=True, text=True)
+            with open(os.path.join(here, "../results", os.path.basename(a.plan)[:-5] + ".log"), "a") as f:
+                f.write(f"##### {name}, round {n}\n" + "".join(l + "\n" for l in (log.stdout + log.stderr).splitlines()
+                                                              if "drain took" in l or " E " in l or "prompt processing" in l))
     subprocess.run(["podman", "rm", "-f", NAME], capture_output=True)
     for (test, name), v in sorted(seen.items(), key=lambda x: (x[0][0], -statistics.median(x[1]))):
         print(f"{test:14} {name:36} {statistics.median(v):8.2f} tok/s   {min(v):.2f} to {max(v):.2f}  n={len(v)}", flush=True)

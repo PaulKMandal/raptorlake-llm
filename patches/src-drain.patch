@@ -1,7 +1,7 @@
 llama.cpp base: 5f73971935fcf0c8a5fbd422d6423b9213c26948
 
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index 4dff192e0..91ccfe9bd 100644
+index 4dff192e0..7f5e332f2 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 @@ -19046,6 +19046,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
@@ -12,7 +12,7 @@ index 4dff192e0..91ccfe9bd 100644
      auto const submit_after = [&](int start, int end) {
          if (ctx->device->serialize_submissions && !ctx->device->device_lost) {
              try {
-@@ -19068,6 +19069,20 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -19068,6 +19069,34 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
              ctx->device->diag_prev_start = start;
              ctx->device->diag_prev_end = end;
          }
@@ -25,10 +25,24 @@ index 4dff192e0..91ccfe9bd 100644
 +            if (ctx->active_capture_graph) {
 +                ctx->active_capture_graph->disabled = true; // a replay would submit the whole graph at once
 +            }
++            const auto drain_start = std::chrono::steady_clock::now();
 +            ctx->device->compute_queue->handle->submit({}, ctx->fence);
 +            VK_CHECK(ctx->device->device.waitForFences({ ctx->fence }, true, UINT64_MAX), "drain waitForFences", ctx->device);
 +            ctx->device->device.resetFences({ ctx->fence });
 +            undrained_submits = 0;
++            // GGML_VK_DRAIN_LOG=MS reports waits that took longer, with the operations of the last submission
++            static const int drain_log = [] { const char * e = getenv("GGML_VK_DRAIN_LOG"); return e ? atoi(e) : 0; }();
++            const long long ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - drain_start).count();
++            if (drain_log > 0 && ms > drain_log) {
++                std::string ops;
++                for (int n = std::max(start, 0); n <= end && n < cgraph->n_nodes; n++) {
++                    const ggml_tensor * t = cgraph->nodes[n];
++                    if (!ggml_op_is_empty(t->op)) {
++                        ops += std::string(" ") + ggml_op_name(t->op) + ":" + t->name + "[" + std::to_string(t->ne[0]) + "," + std::to_string(t->ne[1]) + "," + std::to_string(t->ne[2]) + "]";
++                    }
++                }
++                GGML_LOG_WARN("ggml_vulkan: drain took %lld ms, nodes %d to %d of %d:%s\n", ms, start, end, cgraph->n_nodes, ops.c_str());
++            }
 +        }
          first_node_in_batch = true;
          submitted_nodes = 0;
