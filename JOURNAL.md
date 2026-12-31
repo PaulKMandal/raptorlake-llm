@@ -101,3 +101,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-30, `06-gpu-lfm25` finished (2 rounds, three questions, medians, reading / writing)
 - `-fa on`: `-ub 2048` 167.8 / 11.63 WINNER, 1024 150.7 / 11.30, 512 116.9 / 11.22. `-fa off -ub 512` (app) 117.4 / 10.91. On `raptorlake-tuning` now.
 - Left: `bench/stage5.sh` (long prompt, running), then rebuild the image and check the app from start to finish.
+
+## 2026-12-30 23:50, IMPORTANT: large batches can corrupt replies on this graphics chip
+- `qwen36-iq4` with `-ub 2048` and 24,003 tokens wrote only "#!#!#!". With `-ub 512` the reply was sensible.
+- Matches llama.cpp #32370: i915 cancels graphics work that runs over 20 seconds, says nothing to the program, and only logs "Fence expiration time out". Skipped work also makes reading look faster than it is.
+- `-ub 2048` is off the branch for both models. Any graphics result counts only if the kernel log shows no "Fence expiration" during the run.
