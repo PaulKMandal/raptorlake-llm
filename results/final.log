@@ -88,3 +88,18 @@ write prose    minus all draft tokens                   6.07 tok/s   5.99 to 6.1
 write prose    D llama.cpp, graphics                    5.95 tok/s   5.87 to 6.03  n=2
 write prose    C app as shipped, new Mesa               5.47 tok/s   5.46 to 5.49  n=2
 INVALID D llama.cpp, graphics, prose: the driver cancelled work 92 times; reply starts '............................................................'
+FAIL minus new Mesa: 0.00.277.165 I srv  llama_server: initializing ...
+0.00.277.184 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.338.308 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.339.865 I srv    load_model: loading model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.159.666 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+ggml_vulkan: Device memory allocation of size 1070256128 failed.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.01.339.602 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1070256128
+0.01.389.270 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.01.389.277 E llama_model_load_from_file_impl: failed to load model
+0.01.389.282 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.389.285 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.389.301 I srv    operator(): operator(): cleaning up before exit...
+0.01.390.297 E srv  server_run_i: exiting due to model loading error
+
