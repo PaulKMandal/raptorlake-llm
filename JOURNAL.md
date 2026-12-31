@@ -18,3 +18,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## Rules
 - Never pause or stop because of battery or power (user, 2026-12-30). Record the power state with each result and carry on.
 - Commit and push constantly (user, 2026-12-30). `dev/autosave.sh` runs every 5 minutes; also run it after each result.
+
+## Existing work for this chip
+- In our pinned llama.cpp already: AVX-VNNI Q4_K repack (ggml-org #33343, author reports +36% reading on an i7-13700). Helps `lfm25`, whose experts are mostly Q4_K. No x86 repack kernels for Q5_K, IQ3_S or IQ4_XS.
+- ggml-org #30991 (open): AVX-VNNI tiled matmul for all K and IQ formats, about +25% reading on an i9-12900K. Build `vnni`.
+- unslothai #470 (open, AGPL): several rows at once per expert, for speculative decoding on MoE. Build `mmid`. Tested locally only; do not copy it into this repo or WebUI-Local without a licence decision by the user.
+- Our own idea: x86 repack kernels for IQ3_S, IQ4_XS and Q5_K, the formats without one.
