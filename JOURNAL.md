@@ -128,3 +128,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Guess: submissions are cut by estimated work, and the estimate may miss some of this model's operations, so 4 pieces can still take too long.
 - Running: `bench/stage6.sh` (`GGML_VK_DISABLE_ASYNC=1` alone). Queued: `bench/stage8.sh`, N=1 with `-ub` 512, 1024, 2048.
 - Secure Boot lockdown ("integrity") rules out changing request_timeout_ms at run time; only the boot option is left, and the user was advised to leave it for now.
+
+## 2026-12-31 00:55, why the graphics patch fails for `qwen36-iq4`
+- The work estimate gives 0 for everything but matrix products, convolutions and flash attention, so for the gated delta net and SSM operations too (3 of 4 layers).
+- In the failed run nothing was cancelled for the first 240 s (about 8K tokens), then in groups 20 s apart to the end: something grows with the context.
+- Queued after stage 8: `bench/profile.sh` with `-ub 2048`, flash attention on and off, to see which operation it is. Then split that one, or cut pieces by measured time.
