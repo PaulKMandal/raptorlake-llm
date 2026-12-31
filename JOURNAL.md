@@ -337,3 +337,13 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - 09:06, from the user: someone may use LibreOffice on this account during the final tests; nothing heavy. State it in the report as a limit. When analysing, look for runs that stand out within their round, but do not drop any for that reason.
 - 09:58: timetable given to the user: a turn takes about 6 hours; turns end about 15:00, 21:00, 03:30, 10:00, 16:00, 22:00 (Jan 1); report on the morning of Jan 2. THE USER ASKED FOR AN UPDATE when the estimate gets better: tell them after the first long round of qwen36-iq4 (about 13:00) and again after turn 1, and whenever it moves by more than an hour.
 - 10:25, idea for AFTER the final tests: writing may have more room. The user's Pixel 11 Pro writes 14 to 15 tokens a second (22 cool) with MiniCPM5-15B-A2.5B, more active parameters than lfm25 (12.5 here). Estimate: lfm25 needs about 1.3 GB per token, so 12.5 is about 16 GB/s of the 42 GB/s that one DDR5-5200 channel gives on paper (one slot in this laptop, from memory, to be checked). Measure real memory speed for processor and graphics, then where a writing step waits. Asked the user which phone app and which quantization.
+
+## 2026-12-31 10:35, ORDER AFTER THE FINAL TESTS (decided by the user)
+Everything that needs this laptop comes first, everything that can be done on another device later. Commit and push all results.
+On this laptop, in this order:
+1. Check that all `results/final-*` files are committed and pushed.
+2. 15 W against 20 W (both models, short and long, watch temperatures, put 15000000 back and check it). Needs the access the user gave, which ends with a restart, so this is first.
+3. Answer quality: perplexity on a held-out text for every setup that loads.
+4. Writing speed: real memory speed for processor and graphics, and what a writing step waits for. If a gain comes out of it: build, all checks, and the same tests for the changed setup.
+5. Collect what only this laptop knows: memory modules, versions, logs, kernel messages.
+Later, anywhere: `bench/analyse.py`, the report, tidying the patch, texts for upstream (posting only with the user's go-ahead).
