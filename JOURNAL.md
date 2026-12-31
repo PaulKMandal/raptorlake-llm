@@ -216,3 +216,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - ms, new/old code. 24K context: 1 query 52.9/4.7, 3: 52.9/12.3, 8: 52.9/32.0, 16: 37.7/105, 64: 66.9/440, 512: 640/3390. Same picture at 2K and 8K.
 - So the old code wins up to 8 queries and the new one from 16 on, by 3 times at once. The old code also loses its grouped mode above 8. Default changed from 64 to 9 in the source (not built yet; check 9 and 12, and the new correctness cases).
 - Writing stays on the old code. At 24K with 3 queries it costs 11 x 12 ms = 135 ms per step: a target for later.
+
+## 2026-12-31 02:50, clean patch for the app
+- `~/llm-work/src-app` (pinned llama.cpp + `patches/src-app.patch`, 193 added lines): waiting after submissions and the matmul path of flash attention, without the tile experiment and logging. NOT compiled or tested yet; build after `15-waits` finishes.
+- Next, in order: read `15-waits` and choose N; build `src-drain` (switch-over at 9, new cases) and `src-app`; run all f16 attention tests on both; check 9 and 12 queries; then the WebUI-Local branch (patch, Containerfile, Intel-only variables, `-ub 2048`), image, chat with both models.
