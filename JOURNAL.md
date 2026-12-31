@@ -33,3 +33,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
   1. `src-hybrid` with GGML_MMID_DYN=0 and 1, both models, writing speed.
   2. `lfm25` with `--no-repack`, which lets the tiled code with #30991 handle its experts: reading speed.
   3. If 2 helps: GEMM and dynamic shares in the repacked expert path.
+
+## 2026-12-30 19:05
+- The first benchmark queue (started before the block) is running: baseline and threads for both models. Leave it alone.
+- `lfm25` does not load with WebUI-Local's graphics settings (32K context, `-ub 512 -fa off`): Vulkan cannot allocate a 2.1 GB compute buffer. To test when the queue is done: `-fa on`, `-ub 256` or `128`, fewer layers on the GPU, CPU only.
+- Baseline `lfm25` on the CPU, stock image, 10 threads: reads 48.6, writes 6.6 to 6.9 tokens a second.
+- `src-hybrid` now shares work dynamically in the repacked expert path too. NOT compiled since that change.
