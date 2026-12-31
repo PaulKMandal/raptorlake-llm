@@ -118,3 +118,4 @@ ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
 0.01.204.862 I srv    operator(): operator(): cleaning up before exit...
 0.01.205.559 E srv  server_run_i: exiting due to model loading error
 
+INVALID E newest llama.cpp, graphics, prose: the driver cancelled work 83 times; reply starts '............................................................'
