@@ -113,3 +113,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-31 00:10
 - `lfm25`, 24,022 tokens: `-ub 512` clean (0 cancelled), reads 66.6, writes 9.33. `-ub 2048` 22 cancelled, reply only blank lines.
 - `src-drain` (from the version the app uses): `GGML_VK_DRAIN_SUBMITS=N` lets the queue empty after every N submissions within a graph. Queued as `bench/stage7.sh` with N=4 and `-ub 2048`. If replies are right and nothing is cancelled, it can go into the app as a patch in `patches/`.
+
+## 2026-12-31 00:15
+- The user wants the graphics patch (`src-drain`) built first, for the speed of large batches. Order now: `bench/stage7.sh`, then `bench/stage6.sh`.
+- `GGML_VK_DISABLE_ASYNC=1`, `qwen36-iq4`, 24,003 tokens, `-fa off -ub 512`: nothing cancelled, reads 52.1, writes 2.65 (slow: without flash attention, writing suffers at depth).
