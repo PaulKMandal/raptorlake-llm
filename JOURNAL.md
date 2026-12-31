@@ -294,3 +294,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - With the tiled transpose (`results/fold-2.txt`, 24K, head size 256): 3 queries 13.0 ms against 12.8 with the old shader, 8: 13.9 / 31.9, 16: 19.0 / 104. Head size 64: 8: 16.8 / 15.0, 16: 21.9 / 30.5. The limit for going on was 9 ms at 3 queries, so this stops here.
 - Left for later: skipping the copies of K and V (about 5 ms) when the row list is 0, 1, 2, ... Needs reading the list on the processor while the commands are recorded, which is wrong as soon as recorded commands are used again. At most 11% faster writing at 24K for qwen36-iq4.
 - In `src-app` now: packed heads up to 64 queries, tiled transpose, matmul path from 4 queries (head size 128 and up) or 9. `bench/stage16.sh` builds, runs all f16 attention tests and both models. If clean: freeze and prepare `ABLATION.md`.
+
+## 2026-12-31 06:35, two faults found by the full check
+- `src-app` with packed heads: 3747 of 3749. Both failures: a token that may see nothing (kv 2560, nb 4) gave NaN, because soft_max divides 0 by 0. The path had this fault for batches of 9 and more all along; the tests only had such rows with 4 queries. It is not known to have happened in the server.
+- Reading the shaders showed a llama.cpp bug as well: the large soft_max combines its maxima wrongly (`upstream/llamacpp-vulkan-softmax-large.md`).
+- Fixed both in the three shaders, 48 cases added (4 to 128 queries, 2,560 and 20,480 cells). The image `:tuned` was built BEFORE this fix and has to be rebuilt. `stage16` running again, now with all SOFT_MAX tests.

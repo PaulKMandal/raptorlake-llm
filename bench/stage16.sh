@@ -11,6 +11,7 @@ since=$(date +%s)
 timeout 1500 $D -e GGML_VK_DISABLE_ASYNC=1 -e GGML_VK_MAX_IN_FLIGHT=2 localhost/llm-dev /w/build/app/bin/test-backend-ops test -b Vulkan0 -o FLASH_ATTN_EXT -p 'f16' >results/app-tests.txt 2>&1; code=$?
 grep -E 'FAIL|tests passed' results/app-tests.txt | cut -c1-250 | tail -8
 echo "test exit $code, cancelled: $(journalctl -k --no-pager --since @$since | grep -c 'Fence expiration')"
+$D localhost/llm-dev /w/build/app/bin/test-backend-ops test -b Vulkan0 -o SOFT_MAX >results/app-softmax.txt 2>&1 || code=1; grep -E 'FAIL|tests passed' results/app-softmax.txt | cut -c1-200 | tail -4
 [ $code = 0 ] || { echo "CHECKS FAILED, long prompts not started"; exit 1; }
 for t in "$HOME/llm-work/long.txt" "$PWD/bench/text.txt"; do for m in qwen36-iq4 lfm25; do
   bench/serve.py bench/plans/19-packed-$m.json --rounds 1 --asks prose --text "$t"; done; done
