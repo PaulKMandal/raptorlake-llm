@@ -45,6 +45,11 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 - 2026-12-31: one text per round, taken in turn (prose, code, chat), instead of all three in each round, to keep a block short. Rounds are therefore multiples of three: 12 for short texts, 6 for long ones.
 - 2026-12-31: a reply is sound if it has at least 100 characters and 20 different words and no word makes up more than 30% of it (`sound` in `bench/analyse.py`).
 
+- 2026-12-31: no separate pilot. The spread is known from the repeats made while tuning (`15-waits`, `18-flight-short`): mostly 1% or less between runs.
+- 2026-12-31: idle power is measured for 20 seconds before every question instead of 60 seconds around each block, which gives a value for every run and saves about 5 hours.
+- 2026-12-31: order: six turns of two short rounds and one long round per model (`bench/final.sh`), so that the data stay balanced if the tests have to stop early.
+- 2026-12-31: the package power limit stays at the computer's own 15 W. A test at 20 W, if the user allows it, is reported separately.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)

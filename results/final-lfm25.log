@@ -1,0 +1,11 @@
+##### E newest llama.cpp, processor, round 0
+1.15.828.901 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1702, progress = 0.77, t =  42.20 s / 40.33 tokens per second
+1.30.281.043 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   2214, progress = 1.00, t =  56.65 s / 39.08 tokens per second
+##### A app as shipped, round 0
+0.07.230.144 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 2277513472
+0.07.230.158 E graph_reserve: failed to allocate compute buffers
+0.07.233.538 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.07.233.544 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.07.233.550 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.07.233.570 E srv    load_model: failed to create_context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.07.234.118 E srv  server_run_i: exiting due to model loading error
