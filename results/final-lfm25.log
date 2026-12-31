@@ -23,3 +23,19 @@
 ##### B app as shipped, processor, round 0
 1.03.458.191 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  33.24 s / 51.20 tokens per second
 1.15.206.213 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  44.99 s / 49.21 tokens per second
+##### minus attention fix, round 0
+0.34.009.783 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =    170, progress = 0.08, t =   3.01 s / 56.43 tokens per second
+0.44.774.814 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  13.78 s / 160.70 tokens per second
+##### D llama.cpp, graphics, round 0
+0.46.648.618 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  10.93 s / 155.78 tokens per second
+0.48.856.222 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  13.13 s / 168.58 tokens per second
+##### Full, round 0
+0.37.871.352 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =    170, progress = 0.08, t =   3.08 s / 55.28 tokens per second
+0.50.194.174 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  15.40 s / 143.79 tokens per second
+##### minus new Mesa, round 0
+1.26.637.978 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =    170, progress = 0.08, t =  50.69 s / 3.35 tokens per second
+1.35.331.951 E srv  update_slots: decode() failed: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+1.35.331.957 E srv    send_error: task id = 34, error: decode() failed: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+##### minus large batches and waiting, round 0
+0.46.136.253 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  12.40 s / 137.28 tokens per second
+0.48.589.837 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  14.85 s / 149.07 tokens per second
