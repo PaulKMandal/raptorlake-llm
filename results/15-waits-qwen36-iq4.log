@@ -13,3 +13,9 @@
 ##### async off N4, round 0
 0.48.807.993 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    136, progress = 0.06, t =   4.33 s / 31.39 tokens per second
 1.09.264.948 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2180, progress = 1.00, t =  24.70 s / 88.25 tokens per second
+##### no waiting, round 1
+0.51.255.188 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    136, progress = 0.06, t =   3.63 s / 37.50 tokens per second
+1.11.245.211 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2180, progress = 1.00, t =  14.83 s / 146.98 tokens per second
+##### async off N12, round 1
+0.48.548.125 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    136, progress = 0.06, t =   4.10 s / 33.20 tokens per second
+1.08.747.069 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2180, progress = 1.00, t =  24.20 s / 90.07 tokens per second
