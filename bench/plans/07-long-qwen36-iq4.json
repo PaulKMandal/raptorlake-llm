@@ -1,0 +1,48 @@
+{
+ "gpu fa-on draft 2 ub2048": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "2048",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2",
+   "-b",
+   "2048"
+  ]
+ },
+ "gpu fa-on draft 2": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "512",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ]
+ }
+}

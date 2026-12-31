@@ -46,10 +46,11 @@ def start(v):
 def main():
     a = argparse.ArgumentParser(); a.add_argument("plan"); a.add_argument("--rounds", type=int, default=3)
     a.add_argument("--asks", default="prose,code,quote", help="which questions to ask")
+    a.add_argument("--text", default=here + "/text.txt", help="file to ask about")
     a = a.parse_args()
     with open(a.plan) as f:
         plan = json.load(f)
-    with open(here + "/text.txt") as f:
+    with open(a.text) as f:
         text = f.read()
     asks = {"prose": "Explain in plain words what the text above is about and what stands out in it.",
             "code": "Write a Python program that parses the settings described above from a file and prints them as a table.",

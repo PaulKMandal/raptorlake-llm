@@ -91,3 +91,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Writing on the CPU levels off at 13 whatever the threads do, which points to memory speed as the limit. More CPU work on writing is unlikely to pay.
 - Reading on graphics, writing on the CPU: 116 / 11.6 with `-ub 2048`, 76.5 / 11.6 with 512. Loses the CPU's writing speed and does not beat plain graphics. Drop it unless `qwen36-iq4` differs.
 - Plain graphics with `-ub 1024`: 134.8 / 11.6, against about 112 / 11.2 with 512. The app uses 512 on Intel. `06-gpu-*` now tests 1024 and 2048 instead of 256.
+
+## 2026-12-30 22:45
+- `qwen36-iq4` on graphics, reading / writing: `-fa on`, 2 drafts, `-ub 2048` 99.1 / 7.57 (2 rounds) WINNER; `-ub 1024` 91.9 / 7.41; `-ub 512` 75.9 / 7.55; `-fa off` 81.9 / 6.61; 3 drafts 75.8 / 6.28; 4 drafts 75.9 / 5.81.
+- Mixed "read on graphics, write on the CPU", pinning, `--poll`: dropped for both models.
+- On `raptorlake-tuning`: settings of a model now override the general ones, and `qwen36-iq4` has the winner. `lfm25` follows when `06-gpu-lfm25` is done.
+- Queued: `bench/stage5.sh`, a prompt of nearly 32K. If `-ub 2048` fails there, use 1024. Then rebuild the image, start the app from the branch and chat with both models.
