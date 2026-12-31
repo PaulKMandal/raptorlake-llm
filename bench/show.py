@@ -8,7 +8,10 @@ for plan in sys.argv[1:]:
         print("##", plan, "has no results yet"); continue
     rows, replies = collections.defaultdict(list), collections.defaultdict(dict)
     for line in open(path):
-        d = json.loads(line); t = d["timings"]
+        d = json.loads(line)
+        if "failed" in d:
+            print(f"{d['name']:30} FAILED: {d['failed'][-90:]!r}"); continue
+        t = d["timings"]
         rows[d["name"]].append((t["prompt_per_second"], t["predicted_per_second"], t.get("draft_n_accepted") or 0, t.get("draft_n") or 0))
         replies[d["ask"]].setdefault(d["reply"], set()).add(d["name"])
     print("##", plan)

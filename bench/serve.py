@@ -55,24 +55,33 @@ def main():
     a.add_argument("--asks", default="prose,code,quote", help="which questions to ask")
     a.add_argument("--text", default=here + "/text.txt", help="file to ask about")
     a.add_argument("--idle", type=float, default=10, help="seconds of idle power to measure before each question")
+    a.add_argument("--rotate", default="", help="files separated by commas; round 0 asks about the first, round 1 about the second, ...")
+    a.add_argument("--first", type=int, default=0, help="number of the first round, to continue an earlier run")
+    a.add_argument("--warmup", action="store_true", help="ask one short question first and throw its result away")
+    a.add_argument("--fixed", action="store_true", help="replies of exactly 256 tokens")
+    a.add_argument("--out", default="", help="name of the result file, if not that of the plan")
     a = a.parse_args()
     if not power.Meter().zones:
         print("NO POWER DATA: run  sudo chown \"$USER\" /sys/class/powercap/intel-rapl:*/energy_uj", flush=True)
     with open(a.plan) as f:
         plan = json.load(f)
-    with open(a.text) as f:
-        text = f.read()
+    texts = a.rotate.split(",") if a.rotate else [a.text]
     asks = {"prose": "Explain in plain words what the text above is about and what stands out in it.",
             "code": "Write a Python program that parses the settings described above from a file and prints them as a table.",
             "quote": "Repeat the first forty lines of the text above exactly."}
     asks = {k: asks[k] for k in a.asks.split(",")}
-    out, seen = os.path.join(here, "../results", os.path.basename(a.plan)[:-5] + ".jsonl"), {}
-    for n in range(a.rounds):
+    out, seen = os.path.join(here, "../results", (a.out or os.path.basename(a.plan)[:-5]) + ".jsonl"), {}
+    for n in range(a.first, a.first + a.rounds):
+        with open(texts[n % len(texts)]) as f:
+            text = f.read()
         order = list(plan); random.shuffle(order)
         for name in order:
             subprocess.run(["podman", "rm", "-f", NAME], capture_output=True)
             try:
                 load = start(plan[name])
+                if a.warmup:
+                    call("/v1/chat/completions", {"messages": [{"role": "user", "content": "Count from 1 to 20."}], "temperature": 0,
+                                                  "max_tokens": 32, "cache_prompt": False})
                 for ask, q in asks.items():
                     cool(55)
                     with power.Meter() as rest:  # model loaded, nothing to do
@@ -81,7 +90,8 @@ def main():
                     before, meter = env(), power.Meter()
                     meter.__enter__(); began = time.time()
                     r = call("/v1/chat/completions", {"messages": [{"role": "user", "content": text + "\n\n" + q}], "seed": 1,
-                                                      "temperature": 0, "max_tokens": 256, "cache_prompt": False})
+                                                      "temperature": 0, "max_tokens": 256, "cache_prompt": False,
+                                                      **({"ignore_eos": True} if a.fixed else {})})
                     ended = time.time(); meter.__exit__()
                     t = r["timings"]; m = r["choices"][0]["message"]
                     said = (m.get("reasoning_content") or "") + (m.get("content") or "")
@@ -89,7 +99,7 @@ def main():
                     if lost:
                         print(f"INVALID {name}, {ask}: the driver cancelled work {lost} times; reply starts {said[:60]!r}", flush=True)
                     with open(out, "a") as f:
-                        f.write(json.dumps({"name": name, "round": n, "ask": ask, "variant": plan[name], "load_s": round(load, 1),
+                        f.write(json.dumps({"name": name, "round": n, "ask": ask, "text": os.path.basename(texts[n % len(texts)]), "variant": plan[name], "load_s": round(load, 1),
                                             "timings": t, "reply": hashlib.sha256(said.encode()).hexdigest()[:12],
                                             "said": said, "cancelled": lost, "before": before, "after": env(),
                                             "power": power.request(meter, began, ended, t, idle)}) + "\n")
@@ -97,6 +107,8 @@ def main():
                     seen.setdefault(("write " + ask, name), []).append(t["predicted_per_second"])
             except Exception as e:
                 print(f"FAIL {name}: {e}", flush=True)
+                with open(out, "a") as f:  # a setup that does not work is a result
+                    f.write(json.dumps({"name": name, "round": n, "text": os.path.basename(texts[n % len(texts)]), "failed": str(e)[-1500:]}) + "\n")
             log = subprocess.run(["podman", "logs", NAME], capture_output=True, text=True)
             with open(os.path.join(here, "../results", os.path.basename(a.plan)[:-5] + ".log"), "a") as f:
                 f.write(f"##### {name}, round {n}\n" + "".join(l + "\n" for l in (log.stdout + log.stderr).splitlines()
