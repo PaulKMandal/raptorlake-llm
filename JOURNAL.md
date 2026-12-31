@@ -261,3 +261,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - `17-flight` short (about 2,180 tokens, one run): qwen36-iq4 limit 2 78.6 / 6.42, limit 3 84.3 / 6.41; lfm25 143.3 / 12.36 and 144.1 / 12.36. Nothing cancelled. Whether limit 3 really reads short prompts faster on qwen needs repeats.
 - `webui-local-models:tuned` builds, starts and answers the short question with qwen36-iq4 (80.6 / 6.32). Rest of `stage11` running.
 - NEXT TARGET, writing with a long context (6.4 falls to 5.0 for qwen36-iq4, 12.4 to 9.4 for lfm25 from 2K to 24K). One attention step for 3 queries takes 12.3 ms at 24K. Reading its 50 MB of K and V twice over would take about 2 ms, so there may be room. First measure the share of each operation while writing at 24K (perf logger, `-ub 512` so that a batch as one job stays under 20 s), then decide.
+
+## 2026-12-31 05:15, the app's new image passes end to end (`webui-local-models:tuned`)
+- Through llama-swap, nothing cancelled, all four replies sensible: qwen36-iq4 2,178 tokens 80.6 / 6.32 and 23,997 tokens 65.9 / 5.26; lfm25 2,171 tokens 124.2 / 11.03 and 24,016 tokens 89.9 / 9.24 (lfm25 ran last, on a warm chip).
+- Not live: the running app still uses `:latest` (= `:original`). The user decides when to switch.
