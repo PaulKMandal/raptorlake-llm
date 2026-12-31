@@ -67,3 +67,11 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Writing, 6 threads: base 16.0; dynamic sharing 17.1; `--repack 0` alone 17.1. At 10 threads: sharing off 7.8, on 15.6. Clang once gave 3.9, then 17.3 and 17.4: an outlier.
 - `qwen36-iq4`, nearly complete: writing at 6 threads 7.4 without sharing, 8.5 with it; reading at 12 threads 38.5 base, 47.2 with #30991.
 - Queued: `bench/stage2.sh` (build `src-best`, app image with newer Mesa as `:mesa26`, plans `04-real-*`). Compare the `said` field of "cpu best" with "cpu best, sharing off" to check that replies are the same.
+
+## 2026-12-30 20:25
+- `qwen36-iq4` patch comparison complete (3 rounds): reading at 12 threads base 38.5, #30991 47.2; writing at 6 threads base 7.4, dynamic sharing 8.5. `mmid` no change without drafts. Clang reads slower (29.3).
+- `bench/stage2.sh` is running. `lfm25`, real text (2200 tokens in, 256 out), ONE round, tokens a second, reading / writing:
+  - graphics with Mesa 26.1, 32K context: loads. `-fa on` 111 / 11.2, `-fa off` 103 / 10.9 (one question so far).
+  - CPU, `src-best`, `-t 6 -tb 12 --no-repack`: 68.5 / 13.0. With repacking 56.3 / 13.0. Stock app on the CPU was 48.6 / 6.7.
+  - Dynamic sharing on or off: same replies, all three questions. But NO gain here (13.04 / 13.03 writing, 68.5 / 69.9 reading). The short test's +7% does not carry over to `lfm25` with `--no-repack`; #30991 and the thread counts do the work.
+- To test after stage 2: why short and long runs differ (context depth, heat, core placement); pinning (`-C`, `--cpu-strict`), `--poll`, `--prio`; `-fa on` as the app's default on Intel; smaller `-ub`; Q8_0 for `lfm25`'s token embedding is irrelevant.
