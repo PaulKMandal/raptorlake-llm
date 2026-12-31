@@ -22,7 +22,7 @@ def call(path, body=None, timeout=1800):
 
 
 def start(v):
-    common = ["podman", "run", "-d", "--name", NAME, "--security-opt", "label=disable", "--device", "/dev/dri", "--group-add",
+    common = ["podman", "run", "-d", "--name", NAME, "--security-opt", "label=disable", "--oom-score-adj", "1000", "--device", "/dev/dri", "--group-add",
               "keep-groups", "-p", f"127.0.0.1:{PORT}:8080", "-v", f"{HOME}/.local/share/webui-local/models:/models:ro",
               *(x for k, val in v.get("env", {}).items() for x in ("-e", f"{k}={val}"))]
     if v["build"] == "stock":
