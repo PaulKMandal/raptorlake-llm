@@ -209,3 +209,4 @@ write prose    C app as shipped, new Mesa              11.42 tok/s   11.17 to 11
 write prose    minus new Mesa                           9.47 tok/s   9.46 to 9.48  n=2
 write prose    B app as shipped, processor              6.77 tok/s   6.64 to 6.89  n=2
 INVALID minus waiting, prose: the driver cancelled work 25 times; reply starts ' or or or or or or or or or or or or or or or or or or or or'
+FAIL minus new Mesa: HTTP Error 500: Internal Server Error
