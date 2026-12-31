@@ -334,3 +334,4 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-31 08:55, from the user
 - The user ran both commands: `intel-rapl-mmio:0/constraint_0_power_limit_uw` is now writable (until the next restart; still 15 W), and the live app runs `:tuned` (image `3ff7f7a6d626`). The user said yes to the test at 20 W AFTER the final tests: both models, 15 against 20 W, watch temperatures, put 15000000 back at the end and check it. Do not touch the limit during the final tests.
 - The app restarted at 08:53 during the long check run of `stage19`, which is not final data.
+- 09:06, from the user: someone may use LibreOffice on this account during the final tests; nothing heavy. State it in the report as a limit. When analysing, look for runs that stand out within their round, but do not drop any for that reason.
