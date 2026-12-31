@@ -43,6 +43,12 @@ def start(v):
     raise RuntimeError((logs.stdout + logs.stderr)[-1500:])
 
 
+def cancelled(since):
+    """i915 cancels graphics work after 20 seconds without telling the program: replies are garbage and speeds too high."""
+    log = subprocess.run(["journalctl", "-k", "--no-pager", "--since", f"@{int(since)}"], capture_output=True, text=True).stdout
+    return log.count("Fence expiration") + log.count("GPU HANG")
+
+
 def main():
     a = argparse.ArgumentParser(); a.add_argument("plan"); a.add_argument("--rounds", type=int, default=3)
     a.add_argument("--asks", default="prose,code,quote", help="which questions to ask")
@@ -65,15 +71,18 @@ def main():
                 load = start(plan[name])
                 for ask, q in asks.items():
                     cool(55)
-                    before = env()
+                    before, began = env(), time.time()
                     r = call("/v1/chat/completions", {"messages": [{"role": "user", "content": text + "\n\n" + q}], "seed": 1,
                                                       "temperature": 0, "max_tokens": 256, "cache_prompt": False})
                     t = r["timings"]; m = r["choices"][0]["message"]
                     said = (m.get("reasoning_content") or "") + (m.get("content") or "")
+                    lost = cancelled(began)
+                    if lost:
+                        print(f"INVALID {name}, {ask}: the driver cancelled work {lost} times; reply starts {said[:60]!r}", flush=True)
                     with open(out, "a") as f:
                         f.write(json.dumps({"name": name, "round": n, "ask": ask, "variant": plan[name], "load_s": round(load, 1),
                                             "timings": t, "reply": hashlib.sha256(said.encode()).hexdigest()[:12],
-                                            "said": said, "before": before, "after": env()}) + "\n")
+                                            "said": said, "cancelled": lost, "before": before, "after": env()}) + "\n")
                     seen.setdefault(("read", name), []).append(t["prompt_per_second"])
                     seen.setdefault(("write " + ask, name), []).append(t["predicted_per_second"])
             except Exception as e:

@@ -106,3 +106,6 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - `qwen36-iq4` with `-ub 2048` and 24,003 tokens wrote only "#!#!#!". With `-ub 512` the reply was sensible.
 - Matches llama.cpp #32370: i915 cancels graphics work that runs over 20 seconds, says nothing to the program, and only logs "Fence expiration time out". Skipped work also makes reading look faster than it is.
 - `-ub 2048` is off the branch for both models. Any graphics result counts only if the kernel log shows no "Fence expiration" during the run.
+- Checked every graphics run against the kernel log: all runs with about 2,200 tokens are clean, so those speeds stand. The long prompt had cancelled work with `-ub 2048` (50 messages) AND `-ub 512` (80 messages, although its reply looked fine). So WebUI-Local's own settings are unsafe with long prompts too.
+- Queued: `bench/stage6.sh`, long prompts with `GGML_VK_DISABLE_ASYNC=1`. `bench/serve.py` now prints INVALID and stores `cancelled` when the driver drops work.
+- Other ways out, both need the user: boot option `i915.request_timeout_ms=0`, or the `xe` driver. A kernel fix is under review upstream.

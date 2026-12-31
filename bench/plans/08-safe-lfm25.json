@@ -1,0 +1,44 @@
+{
+ "no async, fa-on ub1024": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "1024"
+  ],
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1"
+  }
+ },
+ "no async, fa-on ub2048": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "2048"
+  ],
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1"
+  }
+ }
+}
