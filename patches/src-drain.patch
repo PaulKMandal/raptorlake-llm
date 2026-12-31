@@ -1,7 +1,7 @@
 llama.cpp base: 5f73971935fcf0c8a5fbd422d6423b9213c26948
 
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index 4dff192e0..e86781917 100644
+index 4dff192e0..0c3e671bd 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 @@ -1370,6 +1370,21 @@ static vk_fa_tuning_params get_fa_tuning_params_scalar(const vk_device& device,
@@ -34,7 +34,7 @@ index 4dff192e0..e86781917 100644
  
  #if VK_HEADER_VERSION >= 287
      // Honeykrisp: with row split, K/V loads from the buffer are the bottleneck. Staging them and 8 subgroups for 16-row blocks is 1.4x to 2.5x faster (M3 Max).
-@@ -11391,6 +11407,212 @@ static vk_fa_fp8_sel ggml_vk_fa_fp8_select(ggml_backend_vk_context * ctx, const
+@@ -11391,6 +11407,222 @@ static vk_fa_fp8_sel ggml_vk_fa_fp8_select(ggml_backend_vk_context * ctx, const
      return sel;
  }
  
@@ -78,7 +78,7 @@ index 4dff192e0..e86781917 100644
 +    }
 +
 +    const auto * map = ggml_vk_get_mul_mat_mat_pipeline_map(ctx, GGML_TYPE_F16, GGML_TYPE_F32, GGML_PREC_F32);
-+    vk_pipeline transpose = ctx->device->pipeline_cpy_16;
++    vk_pipeline transpose = ctx->device->pipeline_cpy_transpose_16;
 +    if (map == nullptr || transpose == nullptr) {
 +        return false;
 +    }
@@ -156,7 +156,17 @@ index 4dff192e0..e86781917 100644
 +        vt.nb[2] = vt.nb[3] = vt.nb[0] * KV;
 +    }
 +    ggml_pipeline_request_descriptor_sets(ctx, transpose, 1);
-+    ggml_vk_cpy_to_contiguous(ctx, subctx, transpose, &vt, v_buf, vt_buf);
++    {
++        // 32x32 tiles: much kinder to the caches than one element at a time
++        vk_op_unary_push_constants pc = vk_op_unary_push_constants_init(&vt, &vt, ggml_nelements(&vt));
++        pc.nb10 = 1;
++        pc.nb11 = KV;
++        pc.nb12 = KV * HSV;
++        pc.nb13 = KV * HSV * nhk;
++        init_pushconst_fastdiv(pc);
++        ggml_vk_dispatch_pipeline(ctx, subctx, transpose, { v_buf, vt_buf }, pc, { std::min<uint32_t>(CEIL_DIV(KV, 32), limits.maxComputeWorkGroupCount[0]), CEIL_DIV(HSV, 32), nhk });
++        ggml_vk_sync_buffers(ctx, subctx);
++    }
 +
 +    const vk_subbuffer qp_buf = { ctx->prealloc_x, packed_offset, qp_size };
 +    const vk_subbuffer rp_buf = { ctx->prealloc_x, packed_offset + qp_size, rp_size };
@@ -247,7 +257,7 @@ index 4dff192e0..e86781917 100644
  void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const ggml_tensor * q, const ggml_tensor * k, const ggml_tensor * v, const ggml_tensor * mask, const ggml_tensor * sinks, ggml_tensor * dst) {
      VK_LOG_DEBUG("ggml_vk_flash_attn((" << q << ", name=" << q->name << ", type=" << q->type << ", ne0=" << q->ne[0] << ", ne1=" << q->ne[1] << ", ne2=" << q->ne[2] << ", ne3=" << q->ne[3] << ", nb0=" << q->nb[0] << ", nb1=" << q->nb[1] << ", nb2=" << q->nb[2] << ", nb3=" << q->nb[3];
      std::cerr << "), (" << k << ", name=" << k->name << ", type=" << k->type << ", ne0=" << k->ne[0] << ", ne1=" << k->ne[1] << ", ne2=" << k->ne[2] << ", ne3=" << k->ne[3] << ", nb0=" << k->nb[0] << ", nb1=" << k->nb[1] << ", nb2=" << k->nb[2] << ", nb3=" << k->nb[3];
-@@ -11599,6 +11821,23 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
+@@ -11599,6 +11831,23 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
      memcpy(&max_bias,      (const float *) dst->op_params + 1, sizeof(float));
      memcpy(&logit_softcap, (const float *) dst->op_params + 2, sizeof(float));
  
@@ -271,7 +281,7 @@ index 4dff192e0..e86781917 100644
      if (logit_softcap != 0) {
          scale /= logit_softcap;
      }
-@@ -19046,6 +19285,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -19046,6 +19295,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
      uint64_t flops_per_submit = ctx->last_total_flops < 1'000'000'000ULL ? 0 :
          std::clamp(ctx->last_total_flops / 40u, std::min<uint64_t>(100'000'000ULL, flops_cap), flops_cap);
  
@@ -279,7 +289,7 @@ index 4dff192e0..e86781917 100644
      auto const submit_after = [&](int start, int end) {
          if (ctx->device->serialize_submissions && !ctx->device->device_lost) {
              try {
-@@ -19068,6 +19308,34 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -19068,6 +19318,34 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
              ctx->device->diag_prev_start = start;
              ctx->device->diag_prev_end = end;
          }

@@ -285,3 +285,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-31 06:10, limit 2 or 3
 - `18-flight-short`, medians of 3: qwen36-iq4 limit 2 78.8 / 6.46, limit 3 79.4 / 6.47; lfm25 143.2 / 12.08 and 144.1 / 12.21. Within 1%, same replies: limit 2 stays, for its shorter waits.
 - The packed version (`fold.py`) had a compile error; fixed, `stage15` started again.
+
+## 2026-12-31 06:12, heads packed (`results/fold-1.txt`; 2029 of 2029 checks pass with the new path from 1 query)
+- One step at 24K, head size 256, ms, packed / old shader: 1 query 25.3 / 4.3, 3: 16.2 / 12.8, 8: 17.4 / 31.9, 16: 22.3 / 104. Before packing the new path took 52.9, 52.9, 52.9, 37.7.
+- So it now wins from about 4 queries on, but not at 3. Fixed cost, mostly copies of K and V, is about 10 ms. Trying the tiled transpose (`fold-2`).
