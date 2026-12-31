@@ -59,3 +59,31 @@ ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
 0.01.410.923 I srv    operator(): operator(): cleaning up before exit...
 0.01.411.917 E srv  server_run_i: exiting due to model loading error
 
+read           minus waiting                          102.94 tok/s   100.71 to 105.16  n=2
+read           minus second draft token               100.31 tok/s   98.29 to 102.33  n=2
+read           Full                                    99.92 tok/s   97.84 to 102.00  n=2
+read           minus flash attention                   98.84 tok/s   96.58 to 101.11  n=2
+read           minus all draft tokens                  95.00 tok/s   93.52 to 96.48  n=2
+read           minus attention fix                     94.43 tok/s   92.04 to 96.82  n=2
+read           C app as shipped, new Mesa              88.92 tok/s   88.55 to 89.29  n=2
+read           minus large batches and waiting         87.50 tok/s   87.25 to 87.76  n=2
+read           minus large batches                     85.22 tok/s   85.10 to 85.35  n=2
+read           E newest llama.cpp, graphics            82.23 tok/s   82.11 to 82.35  n=2
+read           D llama.cpp, graphics                   81.26 tok/s   81.19 to 81.33  n=2
+read           B app as shipped, processor             28.04 tok/s   27.29 to 28.80  n=2
+read           E newest llama.cpp, processor           26.34 tok/s   26.18 to 26.49  n=2
+read           D llama.cpp, processor                  26.18 tok/s   26.13 to 26.24  n=2
+write prose    B app as shipped, processor              7.60 tok/s   7.41 to 7.78  n=2
+write prose    minus second draft token                 7.20 tok/s   7.02 to 7.39  n=2
+write prose    minus waiting                            7.09 tok/s   6.87 to 7.31  n=2
+write prose    minus large batches                      7.08 tok/s   6.91 to 7.24  n=2
+write prose    Full                                     7.03 tok/s   6.78 to 7.28  n=2
+write prose    minus large batches and waiting          6.96 tok/s   6.84 to 7.09  n=2
+write prose    minus flash attention                    6.70 tok/s   6.66 to 6.73  n=2
+write prose    minus attention fix                      6.60 tok/s   6.58 to 6.62  n=2
+write prose    E newest llama.cpp, graphics             6.43 tok/s   6.37 to 6.48  n=2
+write prose    D llama.cpp, processor                   6.23 tok/s   6.21 to 6.25  n=2
+write prose    E newest llama.cpp, processor            6.21 tok/s   6.19 to 6.23  n=2
+write prose    minus all draft tokens                   6.07 tok/s   5.99 to 6.15  n=2
+write prose    D llama.cpp, graphics                    5.95 tok/s   5.87 to 6.03  n=2
+write prose    C app as shipped, new Mesa               5.47 tok/s   5.46 to 5.49  n=2

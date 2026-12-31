@@ -153,3 +153,6 @@
 1.58.646.806 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2003, progress = 1.00, t =  72.62 s / 27.58 tokens per second
 ##### minus attention fix, round 1
 1.28.000.996 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2003, progress = 1.00, t =  19.49 s / 102.78 tokens per second
+##### C app as shipped, new Mesa, round 1
+1.22.688.923 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   1491, progress = 0.74, t =  11.61 s / 128.38 tokens per second
+1.28.165.669 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2003, progress = 1.00, t =  17.32 s / 115.67 tokens per second
