@@ -1,0 +1,17 @@
+== new code from 1 queries
+hs=256	kv=2048,nb=1	1409.36 us/run
+hs=64	kv=2048,nb=1	1341.68 us/run
+hs=256	kv=2048,nb=3	928.61 us/run
+hs=64	kv=2048,nb=3	958.59 us/run
+hs=256	kv=2048,nb=8	1038.32 us/run
+hs=64	kv=2048,nb=8	1080.63 us/run
+hs=256	kv=2048,nb=16	1339.77 us/run
+hs=64	kv=2048,nb=16	1359.23 us/run
+hs=256	kv=24576,nb=1	22247.79 us/run
+hs=64	kv=24576,nb=1	22753.89 us/run
+hs=256	kv=24576,nb=3	12990.83 us/run
+hs=64	kv=24576,nb=3	15473.16 us/run
+hs=256	kv=24576,nb=8	13944.27 us/run
+hs=64	kv=24576,nb=8	16792.67 us/run
+hs=256	kv=24576,nb=16	19018.83 us/run
+hs=64	kv=24576,nb=16	21918.88 us/run

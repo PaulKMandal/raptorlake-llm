@@ -289,3 +289,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-31 06:12, heads packed (`results/fold-1.txt`; 2029 of 2029 checks pass with the new path from 1 query)
 - One step at 24K, head size 256, ms, packed / old shader: 1 query 25.3 / 4.3, 3: 16.2 / 12.8, 8: 17.4 / 31.9, 16: 22.3 / 104. Before packing the new path took 52.9, 52.9, 52.9, 37.7.
 - So it now wins from about 4 queries on, but not at 3. Fixed cost, mostly copies of K and V, is about 10 ms. Trying the tiled transpose (`fold-2`).
+
+## 2026-12-31 06:20, writing stays on the old shader
+- With the tiled transpose (`results/fold-2.txt`, 24K, head size 256): 3 queries 13.0 ms against 12.8 with the old shader, 8: 13.9 / 31.9, 16: 19.0 / 104. Head size 64: 8: 16.8 / 15.0, 16: 21.9 / 30.5. The limit for going on was 9 ms at 3 queries, so this stops here.
+- Left for later: skipping the copies of K and V (about 5 ms) when the row list is 0, 1, 2, ... Needs reading the list on the processor while the commands are recorded, which is wrong as soon as recorded commands are used again. At most 11% faster writing at 24K for qwen36-iq4.
+- In `src-app` now: packed heads up to 64 queries, tiled transpose, matmul path from 4 queries (head size 128 and up) or 9. `bench/stage16.sh` builds, runs all f16 attention tests and both models. If clean: freeze and prepare `ABLATION.md`.
