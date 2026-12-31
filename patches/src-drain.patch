@@ -404,7 +404,7 @@ index 06efd7d9f..47946688a 100644
      [[unroll]] for (uint col0 = wg_start, idx = 0; idx < num_iters; col0 += BLOCK_SIZE, ++idx) {
          const uint col = col0 + tid;
 diff --git a/tests/test-backend-ops/attention.cpp b/tests/test-backend-ops/attention.cpp
-index ded54f5b6..33dfeb593 100644
+index ded54f5b6..699f2ec2d 100644
 --- a/tests/test-backend-ops/attention.cpp
 +++ b/tests/test-backend-ops/attention.cpp
 @@ -629,6 +629,11 @@ struct test_flash_attn_ext_kv_rows : public test_case {
@@ -458,10 +458,17 @@ index ded54f5b6..33dfeb593 100644
          test_cases.emplace_back(new test_flash_attn_ext_swa(2, gqa, 2560, 4,  512, 129, true));
      }
      test_cases.emplace_back(new test_flash_attn_ext_swa(2, 6, 2048, 8, 512, 129));
-@@ -2194,6 +2224,19 @@ void add_eval_cases_attention(std::vector<std::unique_ptr<test_case>> & test_cas
+@@ -2194,6 +2224,26 @@ void add_eval_cases_attention(std::vector<std::unique_ptr<test_case>> & test_cas
  #endif
  
  void add_perf_cases_attention(std::vector<std::unique_ptr<test_case>> & test_cases) {
++    // where the matmul path starts to pay for small and large heads
++    for (int64_t kv : { 1024, 2304, 4096, 8192, 16384 }) {
++        for (int64_t nb : { 128, 512, 2048 }) {
++            test_cases.emplace_back(new test_flash_attn_ext_kv_rows(64, 8, 4, 32000, kv, nb, 1));
++            test_cases.emplace_back(new test_flash_attn_ext_kv_rows(256, 2, 8, 32000, kv, nb, 1));
++        }
++    }
 +    // the same with a row list, as llama-server passes it
 +    for (int64_t kv : { 2048, 8192, 24576 }) {
 +        for (int64_t nb : { 1, 2, 3, 4, 8, 9, 12, 16, 32, 64, 128, 512, 2048 }) {

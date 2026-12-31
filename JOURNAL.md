@@ -309,3 +309,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 
 ## 2026-12-31 07:15, `:tuned` rebuilt with the softmax fix
 - End to end through llama-swap: see the last lines of the `stage11` run; result told to the user, who decides when to switch. Trials of the final setups (`stage17`, results `trial-*`) run next. `bench/analyse.py` and the changes to `ABLATION.md` were made before any final data.
+
+## 2026-12-31 08:03, trials done, final tests NOT started
+- All 30 setups tried once on a short held-out text: A and "minus new Mesa" cannot load either model; everything else runs, gives sound replies of 256 tokens and has power data. Held-out texts: 1,808 to 2,191 and 20,842 to 25,892 tokens.
+- One trial gave a reason to look again before freezing: lfm25, short, reads 158 without the attention fix and 142 with it. The tuning runs had the same sign (old attention 150 to 155, new 142 to 147), which I had put down to the waiting. To be decided by the operation timings (`bench/stage18.sh`, `results/heads.txt`) and `bench/text.txt`, not by held-out texts. This use of a held-out trial has to be stated in the report.
