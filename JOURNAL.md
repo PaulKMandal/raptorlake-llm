@@ -300,3 +300,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Reading the shaders showed a llama.cpp bug as well: the large soft_max combines its maxima wrongly (`upstream/llamacpp-vulkan-softmax-large.md`).
 - Fixed both in the three shaders, 48 cases added (4 to 128 queries, 2,560 and 20,480 cells). The image `:tuned` was built BEFORE this fix and has to be rebuilt. `stage16` running again, now with all SOFT_MAX tests.
 - 06:27: texts for the final tests are in `~/llm-work/heldout` (`bench/heldout.py` fetches them): prose, code, chat, each short and long. Not in the repository, because the chat texts come from real people. Token counts still to be checked (aim: 2,000 and 24,000) with one trial run before the freeze. Do not use them for tuning.
+
+## 2026-12-31 06:45, everything clean; the setup to freeze
+- `src-app`: 3797 of 3797 f16 attention tests, 241 of 241 SOFT_MAX tests, nothing cancelled. `19-packed`, one run: qwen36-iq4 24,003 tokens 63.5 / 5.02, 2,184 tokens 78.5 / 6.36; lfm25 24,022 tokens 95.6 / 9.40, 2,177 tokens 142.8 / 12.30. Same as before within 1%, as expected: the packed heads only touch batches of 4 to 64.
+- Last ideas: other block shapes (nothing), limit 3 (under 1%), packed heads (no change in these tests). Tuning has levelled off, except for the 15 W limit, which waits for the user.
+- Rebuilding `:tuned` with this patch and testing it (`stage11`). Then write the plans for `ABLATION.md`.
