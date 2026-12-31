@@ -1,8 +1,8 @@
 #!/bin/bash
-# setup.sh SUFFIX BUNDLE-FOLDER: prepares a second computer (Fedora 45 Workstation) for the final tests, as equal as possible to the first.
+# setup.sh SUFFIX [BUNDLE-FOLDER]: prepares a second computer (Fedora 45 Workstation) for the final tests, as equal as possible to the first.
 # Safe to run again: it continues where it stopped. It asks for the sudo password for the packages and for the power counters. It deletes nothing.
 cd "$(dirname "$0")/.." || exit 1
-S=${1:?suffix, for example i7-1370p}; B=$(realpath "${2:?folder with images.tar and builds.tar}"); R=$PWD; M=$HOME/.local/share/webui-local/models; W=$HOME/llm-work
+S=${1:?suffix, for example i7-1370p}; B=${2:+$(realpath "$2")}; R=$PWD; M=$HOME/.local/share/webui-local/models; W=$HOME/llm-work
 die(){ echo; echo "STOPPED: $*"; exit 1; }
 [ "$(id -u)" != 0 ] || die "run this as your normal user, without sudo"
 grep -q '^VERSION_ID=45' /etc/os-release || die "this is not Fedora 45"
@@ -20,11 +20,14 @@ if [ "$(uname -r)" != "$k" ]; then
 fi
 
 echo "== 2. Images and programs of the first computer"
-( cd "$B" && sha256sum -c bundle.sha256 ) || die "the copied files are damaged"
-have(){ podman images --no-trunc --format '{{.Repository}}:{{.Tag}} {{.ID}}' | grep -cFxf "$B/images.txt"; }
-[ "$(have)" = 5 ] || podman load -i "$B/images.tar" || die "could not load the images"
-[ "$(have)" = 5 ] || die "the images are not the same as on the first computer"
-mkdir -p "$W" && tar -C "$W" -xf "$B/builds.tar" || die "could not unpack the programs"
+if [ -n "$B" ]; then  # copied from the first computer with bundle.sh
+  ( cd "$B" && sha256sum -c bundle.sha256 ) || die "the copied files are damaged"
+  podman load -i "$B/images.tar" || die "could not load the images"
+  mkdir -p "$W" && tar -C "$W" -xf "$B/builds.tar" || die "could not unpack the programs"
+elif [ ! -x "$W/build/newest/bin/llama-server" ] || ! podman image exists localhost/webui-local-models:final-oldmesa; then
+  machines/rebuild.sh || die "the rebuild failed or differs from the first computer"
+fi
+machines/compare.sh || die "the images are not the same as on the first computer"
 
 echo "== 3. Models, 33 GB"
 get(){ # folder file source sha256
