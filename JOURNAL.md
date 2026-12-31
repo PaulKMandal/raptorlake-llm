@@ -133,3 +133,4 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - The work estimate gives 0 for everything but matrix products, convolutions and flash attention, so for the gated delta net and SSM operations too (3 of 4 layers).
 - In the failed run nothing was cancelled for the first 240 s (about 8K tokens), then in groups 20 s apart to the end: something grows with the context.
 - Queued after stage 8: `bench/profile.sh` with `-ub 2048`, flash attention on and off, to see which operation it is. Then split that one, or cut pieces by measured time.
+- The user wants `-ub 2048` to work for `qwen36-iq4` as well (2026-12-31). Order now: profile, fix, stage 8 (N=1), and small batches (stage 6) last, as the fallback.
