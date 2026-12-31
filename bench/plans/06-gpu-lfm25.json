@@ -1,0 +1,74 @@
+{
+ "gpu fa-on ub512": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "512"
+  ]
+ },
+ "gpu fa-on ub1024": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "1024"
+  ]
+ },
+ "gpu fa-on ub256": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "256"
+  ]
+ },
+ "gpu fa-off ub512": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "off",
+   "-ub",
+   "512"
+  ]
+ }
+}

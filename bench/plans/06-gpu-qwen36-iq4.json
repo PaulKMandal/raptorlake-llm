@@ -1,0 +1,134 @@
+{
+ "gpu fa-on draft 2": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "512",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ]
+ },
+ "gpu fa-on draft 3": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "512",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "3"
+  ]
+ },
+ "gpu fa-on draft 4": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "512",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "4"
+  ]
+ },
+ "gpu fa-off draft 2": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "off",
+   "-ub",
+   "512",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ]
+ },
+ "gpu fa-on draft 2 ub1024": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "1024",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ]
+ },
+ "gpu fa-on draft 2 ub256": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "256",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ]
+ }
+}

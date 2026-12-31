@@ -79,3 +79,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-30 20:35
 - `lfm25` on graphics, all three questions: `-fa off` reads 113.9 and writes 10.95, `-fa on` 111.5 and 11.24. A wash; the earlier note that `-fa off` is slower rested on one question.
 - Queued after stage 2: `bench/stage3.sh`, thread placement and "read on graphics, write on the CPU" (`-ngl 0` with Vulkan: batches of 32 or more tokens are sent there, weights are copied each time, hence `-ub 2048`; needs `--no-repack`).
+
+## 2026-12-30 21:05, `qwen36-iq4`, real text, one round of three questions, medians, reading / writing
+- Graphics (Mesa 26.1, loads at 32K): app settings 83.4 / 5.62; `-fa on` 77.0 / 6.46; `-fa on` with 2 drafts 75.8 / 7.63 (best all round); `-fa on` without drafts 79.0 / 6.12.
+- CPU, `src-best`, 6 and 12 threads: 1 draft 34.6 / 7.76, none 36.6 / 6.76. Stock app on the CPU at 10 threads: 27.6 / 7.4 to 7.8.
+- Dynamic sharing on or off: same replies to all three questions, and NO gain on real text (7.76 / 7.79 writing), as with `lfm25`. The gains in `03-patches` (+14%, +7%) were from 32-token runs. Not worth proposing for the app unless stage 3 shows a gain with 10 pinned threads.
+- Queued: `bench/stage4.sh`, graphics with 2 to 4 drafts, `-ub` 256 to 1024, both models. `bench/show.py PLAN` prints any plan.
