@@ -45,3 +45,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Graphics, small context: reading 108.5, writing 15.3.
 - So on the CPU: 6 threads for writing, 12 for reading (`-t 6 -tb 12`).
 - `qwen36-iq4` failed to start with the stock graphics settings as well, both rounds. Fix loading in WebUI-Local first when the queue is done.
+
+## 2026-12-30 19:25
+- Baseline `qwen36-iq4` on the CPU, stock image, 10 threads, with its draft model: reads 27.6, writes 7.4 to 7.8. Its thread test is running, then `bench/pipeline.sh` (builds and patch comparison).
+- `qwen36-iq4` on graphics fails while loading the weights (1.07 GB allocation), `lfm25` later at the compute buffer. The app assumes 22 GB for graphics (75% of RAM x 0.88); check the real Vulkan heap size, then correct `gpu_gb()` in `server/models.py`.
