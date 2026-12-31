@@ -183,3 +183,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Batch 2,048, K/V 4,096: 0.217 s (634 GFLOPS) against 1.14 with the old path and 0.81 with the best tile. K/V 16,384: 0.889 against 4.27. With 64 MB for scores instead of 256: 0.216 and 1.31, so keep 256.
 - New correctness cases: 25 of 25 pass. Running: all f16 attention tests, then plan `14-matmul` on the long and short texts for both models.
 - The user wants power tracked in the final tests (see `ABLATION.md`). The energy counters need read access from the user; not given yet. Write the sampler and check it before the freeze.
+
+## 2026-12-31 02:15, the server did not use the new path
+- `14-matmul` stopped: same speed as before. llama-server passes a list of K/V rows with flash attention (`ggml_flash_attn_ext_rows`), and the new path only took plain K/V. The single-step test had no list either; reading through the list inside the shader may be why the step was always about 1.7 times slower in the server.
+- The new path now gathers the listed rows first (existing `fa_kv_rows_copy` shader). 18 correctness cases and 3 timings with row lists added; `GGML_VK_FA_MATMUL_LOG=1` says why the path is skipped. Checking with `~/llm-work/check-fa.sh`.
+- Energy counters are readable (the user ran the command; until the next restart). While reading a prompt: chip 10.3 W, cores 2.2, graphics 5.9, psys 15.8.
