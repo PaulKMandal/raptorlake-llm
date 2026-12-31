@@ -16,3 +16,9 @@ default hs=256,nb=1 4.3 ms | hs=64,nb=1 1.9 ms | hs=256,nb=3 13.7 ms | hs=64,nb=
 8,8,128 hs=256,nb=1 9.1 ms | hs=64,nb=1 6.8 ms | hs=256,nb=3 28.5 ms | hs=64,nb=3 14.0 ms | 
 1,1,64,1 hs=256,nb=1 80.6 ms | hs=64,nb=1 12.3 ms | 
 4,1,64,1 hs=256,nb=1 82.3 ms | hs=64,nb=1 7.9 ms | 
+4,4,64,1 hs=256,nb=1 81.3 ms | hs=64,nb=1 7.6 ms | 
+8,8,64,1 hs=256,nb=1 33.0 ms | hs=64,nb=1 14.9 ms | hs=256,nb=3 71.4 ms | hs=64,nb=3 29.9 ms | 
+4,4,64,0,64 hs=256,nb=1 51.9 ms | hs=64,nb=1 6.4 ms | hs=256,nb=3 50.7 ms | hs=64,nb=3 26.9 ms | 
+8,8,64,0,64 hs=256,nb=1 9.8 ms | hs=64,nb=1 11.4 ms | hs=256,nb=3 27.3 ms | hs=64,nb=3 22.8 ms | 
+8,8,64,0,256 hs=256,nb=1 6.3 ms | hs=64,nb=1 5.4 ms | hs=256,nb=3 18.5 ms | hs=64,nb=3 10.9 ms | 
+default hs=256,nb=1 4.3 ms | hs=64,nb=1 1.9 ms | hs=256,nb=3 13.2 ms | hs=64,nb=3 6.8 ms | 
