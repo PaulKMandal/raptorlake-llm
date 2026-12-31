@@ -192,3 +192,4 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-31 02:15, power is logged in every server test
 - `bench/power.py` (energy counters) is built into `bench/serve.py`: joules and watts for reading and writing, joules per token, idle watts for 10 s before each question. `bench/show.py` prints them. Results from before this have no power data; the out-of-the-box setups will be measured again in the final tests, with power.
 - 42 of 42 correctness checks pass for the matmul path with row lists. The single-step timings with row lists are NOT valid: the tool puts many repeats into one job and the driver cancelled 68 pieces. Judge by the server runs.
+- To measure: where the matmul path starts to pay. The limit of 64 queries is a guess. Try 1, 4, 8, 16, 32, 64, 128 queries at several context lengths, with row lists, one operation per job (question from the user: why not use it for everything?).
