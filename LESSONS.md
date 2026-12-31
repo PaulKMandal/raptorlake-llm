@@ -15,7 +15,7 @@ Dates and raw numbers are in `JOURNAL.md` and `results/`. Add to this file whene
 ### 2. Flash attention is slow on Intel graphics without matrix cores
 - **Where:** llama.cpp's Vulkan backend, `flash_attn.comp` and its Intel settings in `get_fa_tuning_params_scalar`.
 - **Symptom:** about 70 to 125 GFLOPS, where matrix products on the same chip reach about 1,000. With `qwen36-iq4`, one step reached 19.9 seconds at 24,000 tokens, which sets off bug 1.
-- **Found so far:** the compiled shader is 8 lanes wide and runs out of registers (24 spills, 87 fills). The Intel rule of one row per thread, chosen on an Arc A770, also means each loaded value serves only one row. Whether that explains the whole gap is not proven yet.
+- **Found so far:** the compiled shader is 8 lanes wide and runs out of registers (24 spills, 87 fills). The Intel rule of one row per thread, chosen on an Arc A770, also means each loaded value serves only one row. Letting each loaded value serve two rows (`row_split` 4) cut one step at 4,096 tokens from 1.1 to 1.6 seconds down to 0.9, even with more spills. Removing the spills alone, with smaller blocks, helped little. Most of the gap is still unexplained.
 - **Status:** being fixed. Turning flash attention off reads faster (59.5 against 24.2 tokens a second) but writes slower (2.34 against 4.64), so it is a yardstick, not the solution.
 
 ### 3. Neither model loaded on graphics in WebUI-Local
