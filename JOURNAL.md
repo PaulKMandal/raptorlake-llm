@@ -2,6 +2,7 @@
 
 Bugs and lessons go in `LESSONS.md`: the user wants every one logged there, so update it with each finding.
 Bugs in other projects (llama.cpp, Mesa, the kernel) also get a report in `upstream/` that stands by itself, with steps, evidence and what is not proven. Nothing is posted upstream without the user's go-ahead.
+LAST STAGE (user, 2026-12-31): once tuning has levelled off, run the leave-one-out tests in `ABLATION.md` and write up the results. The work is not finished, and the heartbeat job must not be deleted, before that.
 
 Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on an i5-1334U (2P+8E, AVX-VNNI, UHD graphics, 31 GB).
 
