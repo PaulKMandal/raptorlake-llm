@@ -166,3 +166,19 @@ ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
 0.06.461.929 I srv    operator(): operator(): cleaning up before exit...
 0.06.462.844 E srv  server_run_i: exiting due to model loading error
 
+FAIL A app as shipped: 0.00.243.467 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.293.336 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.294.898 I srv    load_model: loading model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.00.481.664 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.06.613.619 W llama_kv_cache: the V embeddings have different sizes across layers and FA is not enabled - padding V cache to 512
+ggml_vulkan: Device memory allocation of size 2147483648 failed.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.06.766.471 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 2277513472
+0.06.766.477 E graph_reserve: failed to allocate compute buffers
+0.06.772.669 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.06.772.675 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.06.772.680 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.06.772.685 E srv    load_model: failed to create_context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.06.772.701 I srv    operator(): operator(): cleaning up before exit...
+0.06.773.569 E srv  server_run_i: exiting due to model loading error
+

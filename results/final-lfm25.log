@@ -91,3 +91,17 @@
 ##### D llama.cpp, graphics, round 0
 0.58.572.039 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  10.79 s / 157.67 tokens per second
 1.00.776.662 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  13.00 s / 170.32 tokens per second
+##### D llama.cpp, graphics, round 1
+0.59.295.344 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1515, progress = 0.75, t =   7.65 s / 197.96 tokens per second
+1.02.877.160 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t =  11.23 s / 180.42 tokens per second
+##### E newest llama.cpp, processor, round 1
+1.20.931.705 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1515, progress = 0.75, t =  35.63 s / 42.52 tokens per second
+1.35.367.039 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   2027, progress = 1.00, t =  50.06 s / 40.49 tokens per second
+##### A app as shipped, round 1
+0.06.766.471 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 2277513472
+0.06.766.477 E graph_reserve: failed to allocate compute buffers
+0.06.772.669 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.06.772.675 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.06.772.680 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.06.772.685 E srv    load_model: failed to create_context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.06.773.569 E srv  server_run_i: exiting due to model loading error
