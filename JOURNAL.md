@@ -1,5 +1,7 @@
 # Work journal
 
+Bugs and lessons go in `LESSONS.md`: the user wants every one logged there, so update it with each finding.
+
 Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on an i5-1334U (2P+8E, AVX-VNNI, UHD graphics, 31 GB).
 
 ## State
