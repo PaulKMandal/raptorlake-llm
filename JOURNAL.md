@@ -157,3 +157,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - `sustain.sh` 300 s at 16K: steady at 4.3 to 4.5 s, 1250 MHz, 70 C, power limit touched only twice. The first minute took 6.0 to 6.9 s at the same clock. So no throttling; the slow spells look like something else competing (memory or CPU), not confirmed. The server's 7.6 s at 16K is still 1.7 times slower than the step alone.
 - Running: plan `12-attention` (`-fa off -ub 2048`).
 - DECISION (user): fix flash attention itself; `-fa off` is only a yardstick, not the solution. Next after plan `12`: compiler statistics for the attention shader (spills, SIMD width, instruction count), then fix the scalar shader or its Intel tuning, checked with `bench/attn.sh` and test-backend-ops correctness.
+
+## 2026-12-31 01:25, yardstick and the first cause
+- `12-attention` (`-fa off -ub 2048`, N=1), 24,003 tokens: reads 59.5, writes 2.34, nothing cancelled, sensible reply. The fixed flash attention has to beat this.
+- Compiler statistics of the attention shader (`GGML_VK_PIPELINE_STATS=flash_attn`): only 8 lanes wide, 24 spills and 87 fills, 477 memory messages. So the compiler runs out of registers. The Intel rule `row_split = block_rows` ("one row per thread", chosen on Arc A770) also makes every loaded K and V value serve one row only. Trying smaller splits.
