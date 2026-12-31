@@ -55,6 +55,8 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 
 - 2026-12-31 13:55, after one of six long rounds, on a question from the user: a setup whose work was cancelled in each of the first three long rounds, which use each long text once, is not run again in long rounds 4 to 6 (`hopeless` in `bench/serve.py`). One clean run keeps it in. Reason: hours of running time for replies already known to be garbage. Known effect: failures of these setups are reported as 3 of 3 instead of 6 of 6. Speeds of valid setups are compared as before. Short rounds and setups that do not load stay complete.
 
+- 2026-12-31, second computer (the user's own i7-1370P laptop, 32 GB), decided before any run on it: all 540 runs with the same plan, texts, images, builds, kernel and package versions (`machines/`). Our settings stay as tuned on the first computer. One argument follows the processor, as in the app itself: "B app as shipped, processor" gets one thread per core. The skipping rule is applied separately, results are analysed separately and not averaged together. The power limits stay as the maker set them and are recorded.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)
