@@ -1,0 +1,25 @@
+== kv 2048, new code from 1 queries
+nb=1	2981 runs	3594.24 us/run
+nb=2	1491 runs	3551.46 us/run
+nb=3	994 runs	3580.10 us/run
+nb=4	746 runs	3613.67 us/run
+nb=8	373 runs	3697.58 us/run
+nb=16	374 runs	2754.12 us/run
+nb=32	376 runs	3028.17 us/run
+nb=64	282 runs	4153.40 us/run
+nb=128	144 runs	7526.31 us/run
+nb=512	36 runs	28087.14 us/run
+cancelled: 0
+== kv 2048, new code from 100000 queries
+nb=1	2981 runs	448.84 us/run
+nb=2	1491 runs	693.51 us/run
+nb=3	994 runs	1015.84 us/run
+nb=4	1492 runs	1286.02 us/run
+nb=8	746 runs	2457.16 us/run
+nb=16	187 runs	7736.50 us/run
+nb=32	94 runs	15393.61 us/run
+nb=64	47 runs	29795.26 us/run
+nb=128	24 runs	60001.88 us/run
+nb=512	6 runs	223925.33 us/run
+cancelled: 0
+== kv 8192, new code from 1 queries
