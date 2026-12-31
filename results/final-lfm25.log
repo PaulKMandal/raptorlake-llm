@@ -48,3 +48,6 @@
 ##### minus flash attention, round 0
 0.57.958.636 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =    170, progress = 0.08, t =   3.34 s / 50.83 tokens per second
 1.10.157.195 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  15.54 s / 142.44 tokens per second
+##### minus large batches and waiting, round 0
+1.06.245.616 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  12.44 s / 136.86 tokens per second
+1.08.710.503 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  14.90 s / 148.58 tokens per second
