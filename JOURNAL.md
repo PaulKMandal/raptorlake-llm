@@ -117,3 +117,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-31 00:15
 - The user wants the graphics patch (`src-drain`) built first, for the speed of large batches. Order now: `bench/stage7.sh`, then `bench/stage6.sh`.
 - `GGML_VK_DISABLE_ASYNC=1`, `qwen36-iq4`, 24,003 tokens, `-fa off -ub 512`: nothing cancelled, reads 52.1, writes 2.65 (slow: without flash attention, writing suffers at depth).
+
+## 2026-12-31 00:30, the graphics patch works for `lfm25` (one run each)
+- `src-drain`, `GGML_VK_DRAIN_SUBMITS=4 GGML_VK_DISABLE_ASYNC=1 -fa on -ub 2048`. 24,022 tokens: nothing cancelled, sensible reply (same opening as with `-ub 512`), reads 84.5, writes 9.08. Without the patch: `-ub 2048` blank lines, `-ub 512` correct at 66.6 / 9.33.
+- 2,177 tokens, "prose" question: 150.3 / 11.43. Unpatched, the same question read at about 155, so the waiting costs a few percent.
+- `qwen36-iq4` is next in the same job. If it passes: patch into `patches/`, `server/Containerfile` and `ENV` on `raptorlake-tuning`, both models to `-ub 2048`, rebuild, test the app.
