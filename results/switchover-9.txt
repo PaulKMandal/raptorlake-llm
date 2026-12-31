@@ -1,0 +1,18 @@
+== new code from 1 queries
+kv=2048,nb=8	4243.61 us/run
+kv=2048,nb=9	2672.90 us/run
+kv=2048,nb=12	2714.43 us/run
+kv=2048,nb=16	2764.29 us/run
+kv=24576,nb=8	51658.72 us/run
+kv=24576,nb=9	35866.79 us/run
+kv=24576,nb=12	39482.00 us/run
+kv=24576,nb=16	41117.25 us/run
+== new code from 100000 queries
+kv=2048,nb=8	2684.81 us/run
+kv=2048,nb=9	7565.43 us/run
+kv=2048,nb=12	7642.65 us/run
+kv=2048,nb=16	7570.47 us/run
+kv=24576,nb=8	33734.62 us/run
+kv=24576,nb=9	105447.71 us/run
+kv=24576,nb=12	109100.00 us/run
+kv=24576,nb=16	109676.94 us/run
