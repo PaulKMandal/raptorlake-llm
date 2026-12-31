@@ -236,3 +236,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - `15-waits`, lfm25 (2,177 tokens, 2 runs, all replies the same): none 147.1 / 12.14, async off 146.7 / 12.08, N=12 144.8 / 12.07, N=8 144.0 / 11.99, N=4 142.0 / 11.59.
 - `src-app` compiles; `bench/stage9.sh` is checking all f16 attention cases, then long prompts.
 - WebUI-Local branch prepared, NOT built or run: `patches/llama-intel-attention.patch`, applied in `server/Containerfile`; waiting variables for Intel graphics only (`DRAIN_SUBMITS`, provisional 8, to be set from `16-waits-long`); `-ub 2048` for the two models. Build the image only when no benchmark runs.
+
+## 2026-12-31 03:46, N=8 IS NOT SAFE for qwen36-iq4
+- `src-app`: 3749 of 3749 f16 attention tests pass, nothing cancelled. Switch-over at 9 confirmed: 24K context, 8 queries 51.7 new / 33.7 old ms, 9 queries 35.9 / 105.4.
+- `16-waits-long`, qwen36-iq4, 24,000 tokens: N=8 cancelled 2 times and async off 60 times, both reply `3333`. App branch set back to N=4. N=12 and lfm25 still running.
+- A fixed count is fragile: the time of a submission depends on model, batch and context. Next: let the patch decide from measured time.
