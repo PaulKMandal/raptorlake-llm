@@ -330,3 +330,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - `bench/start-final.sh` waits for the long run of `stage19`, checks it, tags the images `:final` and `:final-oldmesa`, and starts `bench/final.sh` as user service `llm-final` (log `results/final.log`, about 30 to 35 hours). Data: `results/final-{short,long}-{qwen36-iq4,lfm25}.jsonl`.
 - WHILE IT RUNS: no builds, no other benchmarks, no rebuilding of images, no change to `bench/serve.py`, `power.py`, `run.py`, the plans or `ABLATION.md`. Heartbeats only look: `systemctl --user status llm-final`, `tail results/final.log`. If it stopped (restart, crash): get power access from the user if needed, then `bench/final.sh TURN` with the first unfinished turn; remove no data, note the interruption.
 - Afterwards: `bench/analyse.py results/final-*.jsonl`, perplexity for each setup, report, 20 W test if the user allowed it, then delete the heartbeat job.
+
+## 2026-12-31 08:55, from the user
+- The user ran both commands: `intel-rapl-mmio:0/constraint_0_power_limit_uw` is now writable (until the next restart; still 15 W), and the live app runs `:tuned` (image `3ff7f7a6d626`). The user said yes to the test at 20 W AFTER the final tests: both models, 15 against 20 W, watch temperatures, put 15000000 back at the end and check it. Do not touch the limit during the final tests.
+- The app restarted at 08:53 during the long check run of `stage19`, which is not final data.
