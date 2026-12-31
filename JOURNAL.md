@@ -306,3 +306,6 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Last ideas: other block shapes (nothing), limit 3 (under 1%), packed heads (no change in these tests). Tuning has levelled off, except for the 15 W limit, which waits for the user.
 - Rebuilding `:tuned` with this patch and testing it (`stage11`). Then write the plans for `ABLATION.md`.
 - `bench/ablation_plans.py` writes the setups of the final tests (16 for qwen36-iq4, 14 for lfm25). Still missing: build `newest` (newest llama.cpp release), image `:tuned-oldmesa` (original image with the patched llama.cpp), a runner in random blocks, one trial of each setup. `--device none` for "processor" has to be checked in the trial.
+
+## 2026-12-31 07:15, `:tuned` rebuilt with the softmax fix
+- End to end through llama-swap: see the last lines of the `stage11` run; result told to the user, who decides when to switch. Trials of the final setups (`stage17`, results `trial-*`) run next. `bench/analyse.py` and the changes to `ABLATION.md` were made before any final data.
