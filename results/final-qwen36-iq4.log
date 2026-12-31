@@ -280,3 +280,25 @@
 0.01.389.282 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
 0.01.389.285 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
 0.01.390.297 E srv  server_run_i: exiting due to model loading error
+##### E newest llama.cpp, processor, round 0
+2.04.593.189 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.08, t =  75.47 s / 27.14 tokens per second
+3.33.526.348 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   4096, progress = 0.16, t = 164.40 s / 24.92 tokens per second
+5.10.217.767 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   6144, progress = 0.24, t = 261.09 s / 23.53 tokens per second
+6.55.453.802 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   8192, progress = 0.32, t = 366.33 s / 22.36 tokens per second
+8.48.687.847 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  10240, progress = 0.40, t = 479.56 s / 21.35 tokens per second
+10.49.430.527 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  12288, progress = 0.48, t = 600.30 s / 20.47 tokens per second
+12.58.253.351 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  14336, progress = 0.56, t = 729.13 s / 19.66 tokens per second
+15.15.422.403 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  16384, progress = 0.64, t = 866.29 s / 18.91 tokens per second
+17.40.625.827 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.72, t = 1011.50 s / 18.22 tokens per second
+20.13.545.334 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20480, progress = 0.80, t = 1164.42 s / 17.59 tokens per second
+22.54.879.108 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  22528, progress = 0.88, t = 1325.75 s / 16.99 tokens per second
+25.43.872.154 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  24576, progress = 0.96, t = 1494.74 s / 16.44 tokens per second
+26.19.668.853 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  24986, progress = 0.98, t = 1530.54 s / 16.32 tokens per second
+27.03.746.958 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  25498, progress = 1.00, t = 1574.62 s / 16.19 tokens per second
+##### A app as shipped, round 0
+0.01.156.723 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1070256128
+0.01.204.832 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.01.204.837 E llama_model_load_from_file_impl: failed to load model
+0.01.204.842 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.204.846 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.205.559 E srv  server_run_i: exiting due to model loading error
