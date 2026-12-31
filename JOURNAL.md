@@ -122,3 +122,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - `src-drain`, `GGML_VK_DRAIN_SUBMITS=4 GGML_VK_DISABLE_ASYNC=1 -fa on -ub 2048`. 24,022 tokens: nothing cancelled, sensible reply (same opening as with `-ub 512`), reads 84.5, writes 9.08. Without the patch: `-ub 2048` blank lines, `-ub 512` correct at 66.6 / 9.33.
 - 2,177 tokens, "prose" question: 150.3 / 11.43. Unpatched, the same question read at about 155, so the waiting costs a few percent.
 - `qwen36-iq4` is next in the same job. If it passes: patch into `patches/`, `server/Containerfile` and `ENV` on `raptorlake-tuning`, both models to `-ub 2048`, rebuild, test the app.
+
+## 2026-12-31 00:50, the graphics patch FAILS for `qwen36-iq4` with N=4, `-ub 2048`
+- 24,003 tokens: 35 cancelled, reply "3333...", reads 29.2. The short prompt was fine (75.0 / 6.18, nothing cancelled).
+- Guess: submissions are cut by estimated work, and the estimate may miss some of this model's operations, so 4 pieces can still take too long.
+- Running: `bench/stage6.sh` (`GGML_VK_DISABLE_ASYNC=1` alone). Queued: `bench/stage8.sh`, N=1 with `-ub` 512, 1024, 2048.
+- Secure Boot lockdown ("integrity") rules out changing request_timeout_ms at run time; only the boot option is left, and the user was advised to leave it for now.
