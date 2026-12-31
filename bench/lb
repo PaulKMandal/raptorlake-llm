@@ -1,0 +1,5 @@
+#!/bin/bash
+# lb BUILD [llama-bench options]: runs one build in the toolchain container, with the graphics and the models.
+b=$1; shift
+exec podman run --rm --security-opt label=disable --device /dev/dri --group-add keep-groups ${CPUS:+--cpuset-cpus $CPUS} \
+  -v "$HOME/llm-work:/w:ro" -v "$HOME/.local/share/webui-local/models:/models:ro" localhost/llm-dev "/w/build/$b/bin/llama-bench" "$@"

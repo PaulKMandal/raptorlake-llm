@@ -1,0 +1,38 @@
+{
+ "stock-gpu": {
+  "build": "stock",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-ub",
+   "512",
+   "-fa",
+   "off",
+   "-c",
+   "32768"
+  ]
+ },
+ "stock-cpu": {
+  "build": "stock",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-dev",
+   "none",
+   "--fit",
+   "off",
+   "-ub",
+   "512",
+   "-fa",
+   "on",
+   "-c",
+   "32768",
+   "-t",
+   "10"
+  ]
+ }
+}

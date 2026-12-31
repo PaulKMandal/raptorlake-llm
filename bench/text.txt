@@ -1,0 +1,154 @@
+# WebUI-Local
+
+Open WebUI set up for local, agentic chat on any Linux with Podman or Docker. Chat only: no picture tools.
+
+    sudo dnf install podman        # Fedora, Rocky, RHEL
+    sudo apt install podman curl   # Debian, Ubuntu
+
+    git clone https://github.com/PaulKMandal/WebUI-Local && cd WebUI-Local
+    ./webui-local install          # builds the model server once, and adds WebUI-Local to the applications menu
+    ./webui-local models           # what can be downloaded
+    ./webui-local download gemma4
+
+Then start **WebUI-Local** from the menu. It opens in a window of its own, without tabs or an address bar. Closing the
+window leaves it running, and models are unloaded after 15 idle minutes; "Stop and free the memory" in the menu entry
+ends it. In a terminal: `./webui-local open`, `start` and `stop`.
+
+The window uses Chromium, Chrome, Brave, Edge or Vivaldi if there is one, and otherwise Firefox.
+
+You need an x86-64 computer and enough memory for a model; `models` shows how much each one takes. Any other chat model in
+GGUF format works too: put it in the models folder and start again.
+
+## Graphics
+Models run through Vulkan. The drivers are in the container, so the ones from your distribution do not matter.
+- **AMD and Intel:** used automatically. On Debian your user may need `sudo usermod -aG render $USER` and a new login.
+- **NVIDIA:** install the NVIDIA Container Toolkit and set `GPU=nvidia`.
+- **None:** models run on the processor, slowly.
+
+## Settings
+Write them as `NAME=value` lines in `~/.config/webui-local/config`, then start again. `./webui-local help` lists them all.
+
+    MODELS=/data/models    # default: ~/.local/share/webui-local/models
+    DEFAULT_MODEL=gemma4
+    GPU_GB=20              # memory for models, if the detected amount is wrong
+
+Your own models with tuned settings go in `~/.config/webui-local/models.json`, in the format of `models.json` here.
+
+## Long documents and long chats
+Older messages are summarized by themselves when 75% of the context is used. `COMPACT_AT=60` changes that, and
+`AUTOCOMPACT=no` turns it off. Type `/compact` in a chat to do it at once, and `/status` to see how full the context is.
+
+For more room, set for example `CTX=131072` and
+start again; most of these models go up to 262144 tokens. Qwen3.6 and Gemma 4 take about 0.7 GB more memory for every
+further 32K tokens. The real price is time: the model has to read everything once, and a laptop may need several minutes
+for a very long text. After that, only what is new is read.
+
+## Tools left out by default
+Every request carries the description of every tool, so two groups are off. `EXTRA_TOOLS=yes` turns them on.
+- **Knowledge base:** collections of your own documents that a model can search by itself. Attaching a file to a chat works
+  without it.
+- **Skills:** saved instructions for a kind of task, which a model can look up, follow and write.
+
+## What differs from a stock Open WebUI
+It is the official Open WebUI image with other settings (`webui.env`):
+- Models are loaded when used, swapped when memory is short, and unloaded after 15 idle minutes.
+- "Loading X, usually about N s", then "Loaded X in N s" above a reply. The banner links to a page of load times and to "Unload models".
+- Reply speed and token counts with each reply.
+- Web search (DuckDuckGo) and Python in the browser are on in new chats; subagents are on, one at a time.
+- Old messages are summarized before the 32K context is full; see above.
+- Calendar and scheduled automations are off, because their tool descriptions take up context.
+- No terminal, no external tool servers, and no login: it can be reached from this computer only.
+- No automatic tags or follow-up suggestions, which would run the model again after each reply.
+
+Open WebUI stores most of these settings at the first start. Change them later in its Admin Settings, not in `webui.env`.
+
+Chats are in the container volume `webui-local-data`. Another model server on the same computer does not know how much
+memory this one uses, so do not have models loaded in both.
+
+## Files
+| File | Purpose |
+|---|---|
+| `webui-local` | starts and stops everything |
+| `models.json` | known models, with settings tuned on a Radeon 890M |
+| `webui.env` | Open WebUI settings |
+| `server/` | the model server image: llama.cpp and llama-swap |
+| `desktop/` | icon, and the style that hides the bars in Firefox |
+| `patches/` | the loading line and the load times, for llama-swap 280 |
+| `flake.nix`, `start.sh` | the same without containers, for Nix: `nix run` |
+| `tests/chat.py` | `--fake` tests the Nix version without a model; `tests/chat.py gemma4 "question"` asks a running one |
+| `tests/agent.py` | gives running models small jobs that need several tools, and checks the results |
+#!/usr/bin/env python3
+"""Knows the models: writes llama-swap's config, lists them, downloads them.
+
+    models.py config OUT     models.py list     models.py download NAME
+
+Reads $MODELS (folder), $PRESETS (models.json files, ":" between them; later ones win, null hides a model),
+$LLAMA_SERVER, $CTX, $GPU_GB, $IDLE_SECONDS, $SCAN and $LLAMA_ARGS.
+"""
+import glob, hashlib, json, mmap, os, re, shlex, subprocess, sys, urllib.request
+
+env = lambda name, default: os.environ.get(name) or default
+MODELS = env("MODELS", "/models")
+
+
+def presets():
+    found = {}
+    for path in env("PRESETS", "").split(":"):
+        if path and os.path.exists(path):
+            with open(path) as f:
+                found.update(json.load(f))
+    return {name: p for name, p in found.items() if p}
+
+
+def paths(p):
+    """Model files, draft and mmproj of a preset. Paths with a "/" are relative to the models folder."""
+    full = lambda f: os.path.join(MODELS, f if "/" in f else os.path.join(p.get("dir", ""), f))
+    return [full(f) for f in p["model"]], *(full(p[k]) if p.get(k) else None for k in ("draft", "mmproj"))
+
+
+def has(p):
+    model, *extra = paths(p)
+    return all(os.path.exists(f) for f in [*model, *filter(None, extra)])
+
+
+def is_chat_model(path):
+    """Chat models carry a chat template near the start of the file; image models do not."""
+    try:
+        with open(path, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
+            return m[:4] == b"GGUF" and m.find(b"tokenizer.chat_template", 0, 64 << 20) >= 0
+    except (OSError, ValueError):
+        return False
+
+
+def scanned(known):
+    """Every other chat model in the folder, with default settings."""
+    skip = {os.path.realpath(f) for p in known.values() for part in paths(p) if part
+            for f in (part if isinstance(part, list) else [part])}
+    found = {}
+    for path in sorted(glob.glob(glob.escape(MODELS) + "/**/*.gguf", recursive=True)):
+        name = os.path.basename(path)[:-5]
+        shard = re.search(r"-(\d{5})-of-(\d{5})$", name)
+        if os.path.realpath(path) in skip or re.search(r"(^|[-_.])(mmproj|mtp|dflash|draft)", name, re.I) \
+                or (shard and shard[1] != "00001") or not is_chat_model(path):
+            continue
+        files = sorted(glob.glob(glob.escape(path[:-19]) + "-*-of-*.gguf")) if shard else [path]
+        near = glob.glob(glob.escape(os.path.dirname(path)) + "/*mmproj*.gguf")
+        found[name[:-15] if shard else name] = {
+            "model": [os.path.abspath(f) for f in files], "mmproj": near[0] if len(near) == 1 else None, "args": "",
+            "gpu_gb": round(sum(map(os.path.getsize, files + near[:1])) / 1e9 * 1.05 + 3)}
+    return found
+
+
+def available():
+    known = presets()
+    found = {name: p for name, p in known.items() if has(p)}
+    return found if env("SCAN", "yes") == "no" else {**scanned(known), **found}
+
+
+def read_int(path):
+    try:
+        with open(path) as f:
+            return int(f.read())
+    except (OSError, ValueError):
+        return 0
+

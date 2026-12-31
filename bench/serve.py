@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Measures llama-server on real text, as the app uses it. Speculative decoding only shows its worth here.
+
+    bench/serve.py PLAN.json [--rounds N]
+
+PLAN is {"name": {"build": BUILD or "stock", "args": [...]}}. "stock" is the image of WebUI-Local.
+Each round starts every variant once in shuffled order, and asks for prose, code and a quotation of the text.
+The hash of every reply is kept: a faster variant with other replies at temperature 0 needs a look at its quality.
+"""
+import argparse, hashlib, json, os, random, statistics, subprocess, time, urllib.request
+from run import cool, env, here
+
+PORT, NAME, HOME = 18080, "llm-bench-server", os.path.expanduser("~")
+
+
+def call(path, body=None, timeout=1800):
+    r = urllib.request.Request(f"http://127.0.0.1:{PORT}{path}", json.dumps(body).encode() if body else None,
+                               {"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(r, timeout=timeout))
+
+
+def start(v):
+    common = ["podman", "run", "-d", "--name", NAME, "--security-opt", "label=disable", "--device", "/dev/dri", "--group-add",
+              "keep-groups", "-p", f"127.0.0.1:{PORT}:8080", "-v", f"{HOME}/.local/share/webui-local/models:/models:ro"]
+    if v["build"] == "stock":
+        cmd = [*common, "localhost/webui-local-models", "/opt/llama/llama-server"]
+    else:
+        cmd = [*common, "-v", f"{HOME}/llm-work:/w:ro", "localhost/llm-dev", f"/w/build/{v['build']}/bin/llama-server"]
+    subprocess.run([*cmd, *v["args"], "--host", "0.0.0.0", "--port", "8080"], check=True, capture_output=True)
+    began = time.time()
+    while time.time() - began < 600:
+        try:
+            if call("/health", timeout=3).get("status") == "ok":
+                return time.time() - began
+        except OSError:
+            state = subprocess.run(["podman", "inspect", "-f", "{{.State.Running}}", NAME], capture_output=True, text=True)
+            if "true" not in state.stdout:
+                break
+        time.sleep(1)
+    logs = subprocess.run(["podman", "logs", "--tail", "15", NAME], capture_output=True, text=True)
+    raise RuntimeError((logs.stdout + logs.stderr)[-1500:])
+
+
+def main():
+    a = argparse.ArgumentParser(); a.add_argument("plan"); a.add_argument("--rounds", type=int, default=3)
+    a = a.parse_args()
+    with open(a.plan) as f:
+        plan = json.load(f)
+    with open(here + "/text.txt") as f:
+        text = f.read()
+    asks = {"prose": "Explain in plain words what the text above is about and what stands out in it.",
+            "code": "Write a Python program that parses the settings described above from a file and prints them as a table.",
+            "quote": "Repeat the first forty lines of the text above exactly."}
+    out, seen = os.path.join(here, "../results", os.path.basename(a.plan)[:-5] + ".jsonl"), {}
+    for n in range(a.rounds):
+        order = list(plan); random.shuffle(order)
+        for name in order:
+            subprocess.run(["podman", "rm", "-f", NAME], capture_output=True)
+            try:
+                load = start(plan[name])
+                for ask, q in asks.items():
+                    cool(55)
+                    before = env()
+                    r = call("/v1/chat/completions", {"messages": [{"role": "user", "content": text + "\n\n" + q}], "seed": 1,
+                                                      "temperature": 0, "max_tokens": 256, "cache_prompt": False})
+                    t = r["timings"]; m = r["choices"][0]["message"]
+                    said = (m.get("reasoning_content") or "") + (m.get("content") or "")
+                    with open(out, "a") as f:
+                        f.write(json.dumps({"name": name, "round": n, "ask": ask, "variant": plan[name], "load_s": round(load, 1),
+                                            "timings": t, "reply": hashlib.sha256(said.encode()).hexdigest()[:12],
+                                            "start": said[:160], "before": before, "after": env()}) + "\n")
+                    seen.setdefault(("read", name), []).append(t["prompt_per_second"])
+                    seen.setdefault(("write " + ask, name), []).append(t["predicted_per_second"])
+            except Exception as e:
+                print(f"FAIL {name}: {e}", flush=True)
+    subprocess.run(["podman", "rm", "-f", NAME], capture_output=True)
+    for (test, name), v in sorted(seen.items(), key=lambda x: (x[0][0], -statistics.median(x[1]))):
+        print(f"{test:14} {name:36} {statistics.median(v):8.2f} tok/s   {min(v):.2f} to {max(v):.2f}  n={len(v)}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
