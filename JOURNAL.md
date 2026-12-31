@@ -178,3 +178,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Next: shared-memory staging of K and V (used for Honeykrisp and NVIDIA), with larger workgroups: `GGML_VK_FA_TILE=ROWS,SPLIT,COLS,STAGING,WORKGROUP`. If the scalar shader stays below matrix speed: do large batches inside the flash attention operation with the matrix shaders, in bounded pieces, and keep the scalar shader for writing.
 - Staging K and V in shared memory is slower too (1.07 to 2.28 s against 0.81 for 8,4,32), so block shapes are exhausted. Now: matrix shaders inside `FLASH_ATTN_EXT` for large batches on Intel without coopmat (K x Q, softmax, V x P, in pieces of bounded size); scalar shader stays for small batches.
 - Written: `ggml_vk_flash_attn_matmul` in `src-drain` (on by default for Intel without coopmat, 64 or more queries, f16 K/V; `GGML_VK_DISABLE_FA_MATMUL=1` turns it off, `GGML_VK_FA_MATMUL_MB` sets the memory for scores, 256 by default), with 25 new correctness cases. Being built and tested; then the long prompt.
+
+## 2026-12-31, flash attention out of the matrix shaders: 5 times faster (step alone, one run each)
+- Batch 2,048, K/V 4,096: 0.217 s (634 GFLOPS) against 1.14 with the old path and 0.81 with the best tile. K/V 16,384: 0.889 against 4.27. With 64 MB for scores instead of 256: 0.216 and 1.31, so keep 256.
+- New correctness cases: 25 of 25 pass. Running: all f16 attention tests, then plan `14-matmul` on the long and short texts for both models.
