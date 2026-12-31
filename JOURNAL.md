@@ -265,3 +265,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-31 05:15, the app's new image passes end to end (`webui-local-models:tuned`)
 - Through llama-swap, nothing cancelled, all four replies sensible: qwen36-iq4 2,178 tokens 80.6 / 6.32 and 23,997 tokens 65.9 / 5.26; lfm25 2,171 tokens 124.2 / 11.03 and 24,016 tokens 89.9 / 9.24 (lfm25 ran last, on a warm chip).
 - Not live: the running app still uses `:latest` (= `:original`). The user decides when to switch.
+
+## 2026-12-31 05:20, where writing time goes at 23,000 tokens (`results/profile-*-write.txt`)
+- qwen36-iq4, one step of 3 tokens, about 394 ms plus 90 ms for the drafts: flash attention about 100 ms (8.9 ms a layer), experts about 90, output layer 28, the other q8_0 matrices about 65.
+- lfm25, one step of 1 token, 82 ms: flash attention about 26 ms, experts about 48, output layer 15.
+- So the old shader at small batches is the target. Ideal is about 2 ms a layer (50 MB of K and V at about 25 to 50 GB/s). First a sweep of its block shape at 1 and 3 queries.
