@@ -135,3 +135,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Queued after stage 8: `bench/profile.sh` with `-ub 2048`, flash attention on and off, to see which operation it is. Then split that one, or cut pieces by measured time.
 - The user wants `-ub 2048` to work for `qwen36-iq4` as well (2026-12-31). Order now: profile, fix, stage 8 (N=1), and small batches (stage 6) last, as the fallback.
 - Profile of `qwen36-iq4`, first 2,048 tokens on graphics: 22.5 s in all, no single operation over 0.31 s (flash attention, which grows with the context: about 4 s by 24K). So no step is slow enough to be cancelled; something stalls. The patch now logs waits (`GGML_VK_DRAIN_LOG=MS`) with the operations concerned; plan `11-stall-qwen36-iq4`.
+
+## 2026-12-31 01:05, FOUND: flash attention
+- `qwen36-iq4`, `-ub 2048`, waiting after every piece: single `FLASH_ATTN_EXT` operations take 0.31 s at 2K tokens of context and 8 to 14 s at 22K to 24K. Context grew 11 times, time about 37 times. There are 11 per batch, so late in a long prompt they are nearly all of the time. Two of them waiting together pass 20 s, which is why N=4 failed.
+- With N=1 nothing was cancelled in 22K tokens, so 2048 can be correct; the reply is still to be checked. It reads only 27 tokens a second there.
+- Next: plan `12-attention-qwen36-iq4` (attention without flash, and the shader's "flip" switch). Then, if useful: flash attention for writing only, or a fix in the shader for long contexts.
