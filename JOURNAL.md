@@ -182,3 +182,4 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-31, flash attention out of the matrix shaders: 5 times faster (step alone, one run each)
 - Batch 2,048, K/V 4,096: 0.217 s (634 GFLOPS) against 1.14 with the old path and 0.81 with the best tile. K/V 16,384: 0.889 against 4.27. With 64 MB for scores instead of 256: 0.216 and 1.31, so keep 256.
 - New correctness cases: 25 of 25 pass. Running: all f16 attention tests, then plan `14-matmul` on the long and short texts for both models.
+- The user wants power tracked in the final tests (see `ABLATION.md`). The energy counters need read access from the user; not given yet. Write the sampler and check it before the freeze.

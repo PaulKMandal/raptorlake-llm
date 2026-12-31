@@ -26,6 +26,12 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 - Main: reading speed, writing speed, and total time for a fixed-length reply.
 - Validity: work cancelled in the kernel log, and whether the reply is sound by a rule written before the runs. Invalid runs are reported as failures, never dropped or repeated until they pass.
 - Answers: perplexity on a held-out text for each setup, and llama.cpp's own operation tests.
+- Power (asked for by the user), from the processor's energy counters (`/sys/class/powercap/intel-rapl:*/energy_uj`): whole chip, cores, graphics, and the platform counter (`psys`) if it gives plausible values.
+  - Energy in joules and average watts, separately for reading and writing; joules per token read and per token written; joules per whole request.
+  - Idle power is measured for 60 seconds with the model loaded, before and after each block. Report energy both as measured and with idle taken off.
+  - Counters are read about once a second and at the start and end of each phase, allowing for wraparound at `max_energy_range_uj`. Log how often the power limits are active.
+  - The counters are Intel's own estimate for the chip. They leave out the screen, the storage and the power supply's losses, so this is not wall power.
+  - They can only be read by an administrator by default. The user has to give their own account read access once per restart. Without it, report watts from the battery sensor in separate runs on battery, and say that the laptop may limit itself differently there.
 - Also logged: clock, temperature, memory, swap.
 
 ## Number of runs and order
@@ -36,6 +42,6 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 
 ## Analysis
 - Headline: Full against each out-of-the-box setup that gives valid replies, as total speedup. Then the leave-one-out comparisons.
-- Compare Full with each other setup within blocks, as a ratio, with a 95% bootstrap confidence interval over blocks. Paired permutation test, Holm correction over all comparisons for a model.
+- Compare Full with each other setup within blocks, as a ratio, for speed and for joules per token, with a 95% bootstrap confidence interval over blocks. Paired permutation test, Holm correction over all comparisons for a model.
 - Report every setup, including those that do not help. Publish raw data, scripts, versions and the random seed.
 - Limits to state: one computer, two models, one system version.
