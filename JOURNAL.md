@@ -199,3 +199,15 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Power: 15.3 W while reading, 15.1 W while writing (graphics 9.4 and 9.0), idle 1.25 W. 0.243 J per token read, 3.10 J per token written, 6,622 J for the request. The chip is at its 15 W limit, so fewer joules per token now also means more speed.
 - Source prepared, NOT built yet (benchmark running): `GGML_VK_FA_MATMUL_MIN` (default 64) and timing cases with row lists for 1 to 2,048 queries at 2K, 8K and 24K; `op_flops` added so that the tool repeats less and stays under 20 s. After `14-matmul`: `~/llm-work/check-fa.sh`-style build, then time each batch size with MIN=1 against MIN=100000.
 - App integration, next: a clean patch without the experiments (no `GGML_VK_FA_TILE`, no logging) as `patches/llama-*.patch` in WebUI-Local, applied in `server/Containerfile`; `GGML_VK_DISABLE_ASYNC=1 GGML_VK_DRAIN_SUBMITS=4` only for Intel graphics, from `server/models.py`; `-ub 2048`. Then rebuild (the original image is kept as `:original`) and chat with both models.
+
+## 2026-12-31 02:40, `14-matmul` complete (one run each, nothing cancelled, all replies sensible)
+| Model, tokens in, waiting | read | write | J per token read / written |
+|---|---|---|---|
+| qwen36-iq4, 24,003, N=4 | 63.0 | 4.86 | 0.243 / 3.10 |
+| qwen36-iq4, 24,003, N=1 | 62.9 | 4.46 | 0.243 / 3.32 |
+| qwen36-iq4, 2,184, N=4 | 78.7 | 6.25 | 0.233 / 2.47 |
+| qwen36-iq4, 2,184, N=1 | 76.2 | 5.63 | 0.233 / 2.64 |
+| lfm25, 24,022, N=4 | 95.3 | 9.16 | 0.164 / 1.65 |
+| lfm25, 2,177, N=4 | 142.5 | 11.61 | 0.150 / 1.46 |
+- lfm25 long: 95.3 against 84.5 with the old attention and the same waiting.
+- Short prompts are slower than without waiting (same question: qwen about 85, lfm25 about 155). Running: `results/switchover.txt`. Then `15-waits`: how much waiting is needed (short text, 2 rounds), to win that back.

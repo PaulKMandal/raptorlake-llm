@@ -1,0 +1,113 @@
+{
+ "no waiting": {
+  "build": "drain",
+  "env": {},
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "2048",
+   "-b",
+   "2048"
+  ]
+ },
+ "async off": {
+  "build": "drain",
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1"
+  },
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "2048",
+   "-b",
+   "2048"
+  ]
+ },
+ "async off N4": {
+  "build": "drain",
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_DRAIN_SUBMITS": "4"
+  },
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "2048",
+   "-b",
+   "2048"
+  ]
+ },
+ "async off N8": {
+  "build": "drain",
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_DRAIN_SUBMITS": "8"
+  },
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "2048",
+   "-b",
+   "2048"
+  ]
+ },
+ "async off N12": {
+  "build": "drain",
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_DRAIN_SUBMITS": "12"
+  },
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-fa",
+   "on",
+   "-ub",
+   "2048",
+   "-b",
+   "2048"
+  ]
+ }
+}
