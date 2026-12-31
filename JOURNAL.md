@@ -256,3 +256,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - 24,000 tokens, one run each, nothing cancelled, same replies: qwen36-iq4 limit 2 63.5 / 5.01, limit 3 63.1 / 5.08; lfm25 limit 2 95.4 / 9.40, limit 3 95.3 / 9.40. Limit 2 has the shorter waits.
 - Running: short prompts. Then `bench/stage11.sh`: builds `webui-local-models:tuned` and tests both models through llama-swap. The live app is not touched.
 - Asked the user to give access to the 15 W limit (`intel-rapl-mmio:0/constraint_0_power_limit_uw`); no answer yet. Do not change it without their answer. Test when given: 15 against 20 W, long text, both models, watch temperatures, put 15 W back.
+
+## 2026-12-31 05:06
+- `17-flight` short (about 2,180 tokens, one run): qwen36-iq4 limit 2 78.6 / 6.42, limit 3 84.3 / 6.41; lfm25 143.3 / 12.36 and 144.1 / 12.36. Nothing cancelled. Whether limit 3 really reads short prompts faster on qwen needs repeats.
+- `webui-local-models:tuned` builds, starts and answers the short question with qwen36-iq4 (80.6 / 6.32). Rest of `stage11` running.
+- NEXT TARGET, writing with a long context (6.4 falls to 5.0 for qwen36-iq4, 12.4 to 9.4 for lfm25 from 2K to 24K). One attention step for 3 queries takes 12.3 ms at 24K. Reading its 50 MB of K and V twice over would take about 2 ms, so there may be room. First measure the share of each operation while writing at 24K (perf logger, `-ub 512` so that a batch as one job stays under 20 s), then decide.
