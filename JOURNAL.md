@@ -140,3 +140,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - `qwen36-iq4`, `-ub 2048`, waiting after every piece: single `FLASH_ATTN_EXT` operations take 0.31 s at 2K tokens of context and 8 to 14 s at 22K to 24K. Context grew 11 times, time about 37 times. There are 11 per batch, so late in a long prompt they are nearly all of the time. Two of them waiting together pass 20 s, which is why N=4 failed.
 - With N=1 nothing was cancelled in 22K tokens, so 2048 can be correct; the reply is still to be checked. It reads only 27 tokens a second there.
 - Next: plan `12-attention-qwen36-iq4` (attention without flash, and the shader's "flip" switch). Then, if useful: flash attention for writing only, or a fix in the shader for long contexts.
+
+## 2026-12-31 01:10, the strictest setting also FAILS; go after the cause
+- `11-stall` finished: 24,003 tokens, reads 24.2, writes 4.64, 2 cancelled, reply starts with a stray `#!`. A single flash attention operation took 19.9 s at 24K, so waiting after every piece cannot be enough.
+- The user asked for the cause to be found and fixed, not worked around. Dropped plan `12-attention`: the "flip" switch only exists on the coopmat path, and this chip has no coopmat, so those two runs would have measured nothing.
+- Not throttling: 1250 MHz, no throttle reasons, 69 C.
+- This chip uses the scalar shader, with `block_rows` limited to 8 on Intel: every 8 rows of each head read all of K and V again. Idea to test: beyond the 12 MB cache each of those passes comes from memory. Next: measure that one operation with test-backend-ops at several context sizes and block sizes.
