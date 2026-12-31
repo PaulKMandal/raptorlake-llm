@@ -246,3 +246,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 
 ## 2026-12-31 04:05
 - `16-waits-long`: N=12 is not safe either (qwen36-iq4 14 cancelled, lfm25 20), nor async off alone for lfm25 (20). Replies are garbage, so the speeds of this plan are void. lfm25 with N=8 is running, then `bench/stage10.sh` (build, tests, `17-flight`) starts by itself.
+
+## 2026-12-31 04:28
+- lfm25, 24,000 tokens, N=8: 6 cancelled, garbage. Only N=4 or less was ever clean.
+- `GGML_VK_MAX_IN_FLIGHT`: 3749 of 3749 f16 attention tests pass, nothing cancelled. `17-flight`, qwen36-iq4, 24,000 tokens, limit 3: reads 63.1, writes 5.08, nothing cancelled, reply uses drafts normally (155 of 199). Limit 2 and lfm25 running. App branch now has this patch with limit 2 (not built).
+- **The graphics chip is held back by a power limit.** While reading: 1,050 of 1,250 MHz, `throttle_reason_pl1` = 1, chip 14.9 W although `intel-rapl:0` allows 20 W. The earlier "throttling ruled out" was for the slow attention alone, not for this workload. Looking for the source of the 15 W. llama-server itself uses no processor time while reading; the cores draw 2.35 W, other programs (Proton, terminal) are awake.
