@@ -146,3 +146,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - The user asked for the cause to be found and fixed, not worked around. Dropped plan `12-attention`: the "flip" switch only exists on the coopmat path, and this chip has no coopmat, so those two runs would have measured nothing.
 - Not throttling: 1250 MHz, no throttle reasons, 69 C.
 - This chip uses the scalar shader, with `block_rows` limited to 8 on Intel: every 8 rows of each head read all of K and V again. Idea to test: beyond the 12 MB cache each of those passes comes from memory. Next: measure that one operation with test-backend-ops at several context sizes and block sizes.
+
+## 2026-12-31, attention step alone (`bench/attn.sh`, batch 2,048)
+- K/V 2048 / 4096 / 8192 / 16384: 0.44 / 1.12 / 2.21 / 4.36 s, about 125 GFLOPS from 4K on. So it scales linearly; the "reads fall out of cache" idea does not explain the slowdown. Larger blocks do not clearly help (rows,split,cols at 8K: 16,8,32 2.07 s; 16,16,32 3.74; 8,8,64 3.22; 32,16,32 3.35).
+- In the server the same step took about 7.6 s at 16K and 19.9 s at 24K. Something differs there: clock (one sample said 500 MHz, later ones 1250), memory pressure (4.3 GB of swap in use), or the test's mask letting blocks be skipped.
+- Next: `bench/sustain.sh`, which logs clock and temperature beside the step time over a long run; then a causal mask in the test.
