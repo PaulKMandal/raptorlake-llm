@@ -9,3 +9,9 @@
 0.07.233.550 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
 0.07.233.570 E srv    load_model: failed to create_context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
 0.07.234.118 E srv  server_run_i: exiting due to model loading error
+##### C app as shipped, new Mesa, round 0
+0.50.101.696 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  11.99 s / 141.93 tokens per second
+0.52.530.121 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  14.42 s / 153.53 tokens per second
+##### E newest llama.cpp, graphics, round 0
+0.50.702.813 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1702, progress = 0.77, t =  11.03 s / 154.37 tokens per second
+0.52.916.802 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   2214, progress = 1.00, t =  13.24 s / 167.23 tokens per second
