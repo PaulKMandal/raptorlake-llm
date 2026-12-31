@@ -188,3 +188,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - `14-matmul` stopped: same speed as before. llama-server passes a list of K/V rows with flash attention (`ggml_flash_attn_ext_rows`), and the new path only took plain K/V. The single-step test had no list either; reading through the list inside the shader may be why the step was always about 1.7 times slower in the server.
 - The new path now gathers the listed rows first (existing `fa_kv_rows_copy` shader). 18 correctness cases and 3 timings with row lists added; `GGML_VK_FA_MATMUL_LOG=1` says why the path is skipped. Checking with `~/llm-work/check-fa.sh`.
 - Energy counters are readable (the user ran the command; until the next restart). While reading a prompt: chip 10.3 W, cores 2.2, graphics 5.9, psys 15.8.
+
+## 2026-12-31 02:15, power is logged in every server test
+- `bench/power.py` (energy counters) is built into `bench/serve.py`: joules and watts for reading and writing, joules per token, idle watts for 10 s before each question. `bench/show.py` prints them. Results from before this have no power data; the out-of-the-box setups will be measured again in the final tests, with power.
+- 42 of 42 correctness checks pass for the matmul path with row lists. The single-step timings with row lists are NOT valid: the tool puts many repeats into one job and the driver cancelled 68 pieces. Judge by the server runs.

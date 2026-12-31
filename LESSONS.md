@@ -44,6 +44,7 @@ Waiting only helps while every single step is well under 20 seconds.
 - **Test one operation by itself** (`bench/attn.sh`, seconds) before running whole prompts (10 to 15 minutes).
 - **Look at the whole log before naming a cause.** Two theories here were wrong: that attention slows down disproportionately with length (it grows in line with it), and that reads falling out of the cache cause it (larger blocks did not help).
 - **Test an operation the way the program uses it.** llama-server gives flash attention a list of K/V rows. Our first single-step test did not, so a fix looked five times faster there and changed nothing in the server.
+- **`test-backend-ops perf` can run into the 20-second limit too:** it repeats an operation in one job. Check for cancelled work there as well before believing a timing.
 - **Check that a switch applies to this chip.** The flash attention "flip" switch only works with matrix cores.
 - **Ask the compiler early:** `GGML_VK_PIPELINE_STATS=flash_attn` shows spills and width at once.
 - **Timings vary:** the same step took 4.4 or 6.9 seconds at the same clock speed, cause unknown. Repeat before trusting small differences. Overheating was ruled out over five minutes (1250 MHz, about 70 C).

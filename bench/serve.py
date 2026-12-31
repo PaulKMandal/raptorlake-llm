@@ -9,6 +9,7 @@ Each round starts every variant once in shuffled order, and asks for prose, code
 The hash of every reply is kept: a faster variant with other replies at temperature 0 needs a look at its quality.
 """
 import argparse, hashlib, json, os, random, statistics, subprocess, time, urllib.request
+import power
 from run import cool, env, here
 
 PORT, NAME, HOME = 18080, "llm-bench-server", os.path.expanduser("~")
@@ -53,7 +54,10 @@ def main():
     a = argparse.ArgumentParser(); a.add_argument("plan"); a.add_argument("--rounds", type=int, default=3)
     a.add_argument("--asks", default="prose,code,quote", help="which questions to ask")
     a.add_argument("--text", default=here + "/text.txt", help="file to ask about")
+    a.add_argument("--idle", type=float, default=10, help="seconds of idle power to measure before each question")
     a = a.parse_args()
+    if not power.Meter().zones:
+        print("NO POWER DATA: run  sudo chown \"$USER\" /sys/class/powercap/intel-rapl:*/energy_uj", flush=True)
     with open(a.plan) as f:
         plan = json.load(f)
     with open(a.text) as f:
@@ -71,9 +75,14 @@ def main():
                 load = start(plan[name])
                 for ask, q in asks.items():
                     cool(55)
-                    before, began = env(), time.time()
+                    with power.Meter() as rest:  # model loaded, nothing to do
+                        time.sleep(a.idle)
+                    idle = rest.watts(rest.t[0], rest.t[-1]) if rest.zones else None
+                    before, meter = env(), power.Meter()
+                    meter.__enter__(); began = time.time()
                     r = call("/v1/chat/completions", {"messages": [{"role": "user", "content": text + "\n\n" + q}], "seed": 1,
                                                       "temperature": 0, "max_tokens": 256, "cache_prompt": False})
+                    ended = time.time(); meter.__exit__()
                     t = r["timings"]; m = r["choices"][0]["message"]
                     said = (m.get("reasoning_content") or "") + (m.get("content") or "")
                     lost = cancelled(began)
@@ -82,7 +91,8 @@ def main():
                     with open(out, "a") as f:
                         f.write(json.dumps({"name": name, "round": n, "ask": ask, "variant": plan[name], "load_s": round(load, 1),
                                             "timings": t, "reply": hashlib.sha256(said.encode()).hexdigest()[:12],
-                                            "said": said, "cancelled": lost, "before": before, "after": env()}) + "\n")
+                                            "said": said, "cancelled": lost, "before": before, "after": env(),
+                                            "power": power.request(meter, began, ended, t, idle)}) + "\n")
                     seen.setdefault(("read", name), []).append(t["prompt_per_second"])
                     seen.setdefault(("write " + ask, name), []).append(t["predicted_per_second"])
             except Exception as e:

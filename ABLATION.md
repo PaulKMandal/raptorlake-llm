@@ -26,7 +26,7 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 - Main: reading speed, writing speed, and total time for a fixed-length reply.
 - Validity: work cancelled in the kernel log, and whether the reply is sound by a rule written before the runs. Invalid runs are reported as failures, never dropped or repeated until they pass.
 - Answers: perplexity on a held-out text for each setup, and llama.cpp's own operation tests.
-- Power (asked for by the user), from the processor's energy counters (`/sys/class/powercap/intel-rapl:*/energy_uj`): whole chip, cores, graphics, and the platform counter (`psys`) if it gives plausible values.
+- Power (asked for by the user) **in every run of every setup: out of the box (A to E), Full, and each Full-minus-one**, from the processor's energy counters (`/sys/class/powercap/intel-rapl:*/energy_uj`): whole chip, cores, graphics, and the platform counter (`psys`) if it gives plausible values.
   - Energy in joules and average watts, separately for reading and writing; joules per token read and per token written; joules per whole request.
   - Idle power is measured for 60 seconds with the model loaded, before and after each block. Report energy both as measured and with idle taken off.
   - Counters are read about once a second and at the start and end of each phase, allowing for wraparound at `max_energy_range_uj`. Log how often the power limits are active.
@@ -39,6 +39,12 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 - Then enough runs to detect a 5% difference with 80% power after correcting for the number of comparisons; at least 10 per setup for short texts and 5 for long ones. If that takes too long, report the smallest difference we could detect instead.
 - Fresh server for each run, one discarded warm-up request, prompt cache off, temperature 0, fixed seed and reply length.
 - Randomized blocks: every setup once per block, in random order, so that drift hits all of them alike. Nothing else running, mains power, start only below a fixed temperature.
+
+## Checklist before the first run
+- [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
+- [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)
+- [ ] plans exist for A to E, Full and every Full-minus-one, for both models, and each has passed one trial run
+- [ ] `--idle 60`; held-out texts in place; nothing else running
 
 ## Analysis
 - Headline: Full against each out-of-the-box setup that gives valid replies, as total speedup. Then the leave-one-out comparisons.

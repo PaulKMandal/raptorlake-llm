@@ -15,5 +15,14 @@ for plan in sys.argv[1:]:
     for name, v in sorted(rows.items(), key=lambda x: -S.median(r[1] for r in x[1])):
         r, w, a, n = zip(*v)
         print(f"{name:30} read {S.median(r):6.1f} ({min(r):.1f}-{max(r):.1f})  write {S.median(w):5.2f} ({min(w):.2f}-{max(w):.2f})  drafts {sum(a)}/{sum(n)}  n={len(v)}")
+    joules = collections.defaultdict(list)
+    for line in open(path):
+        d = json.loads(line)
+        if d.get("power"):
+            joules[d["name"]].append(d["power"])
+    for name, p in joules.items():
+        m = lambda f: S.median(f(x) for x in p)
+        print(f"{name:30} joules/token read {m(lambda x: x['read_j_per_token']):.3f} write {m(lambda x: x['write_j_per_token']):.2f}  "
+              f"chip watts read {m(lambda x: x['read_w']['chip']):.1f} write {m(lambda x: x['write_w']['chip']):.1f} idle {m(lambda x: x['idle_w']['chip']):.1f}  n={len(p)}")
     for ask, groups in replies.items():
         print(f"  same reply to {ask}:", " | ".join(", ".join(sorted(g)) for g in groups.values()))
