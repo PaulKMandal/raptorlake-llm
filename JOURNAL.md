@@ -97,3 +97,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Mixed "read on graphics, write on the CPU", pinning, `--poll`: dropped for both models.
 - On `raptorlake-tuning`: settings of a model now override the general ones, and `qwen36-iq4` has the winner. `lfm25` follows when `06-gpu-lfm25` is done.
 - Queued: `bench/stage5.sh`, a prompt of nearly 32K. If `-ub 2048` fails there, use 1024. Then rebuild the image, start the app from the branch and chat with both models.
+
+## 2026-12-30, `06-gpu-lfm25` finished (2 rounds, three questions, medians, reading / writing)
+- `-fa on`: `-ub 2048` 167.8 / 11.63 WINNER, 1024 150.7 / 11.30, 512 116.9 / 11.22. `-fa off -ub 512` (app) 117.4 / 10.91. On `raptorlake-tuning` now.
+- Left: `bench/stage5.sh` (long prompt, running), then rebuild the image and check the app from start to finish.
