@@ -243,3 +243,6 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - A fixed count is fragile: the time of a submission depends on model, batch and context. Next: let the patch decide from measured time.
 - Margin of the fixed count N=4 at 24,000 tokens: longest wait 12.3 s (qwen36-iq4), 15.6 s (lfm25) of the 20 s allowed. Too thin for the full 32K context.
 - New in `src-app` (not built yet): `GGML_VK_MAX_IN_FLIGHT=N`, at most N unfinished submissions, one fence each. With 2 the graphics chip always has the next piece ready, and the longest wait is two pieces (one piece took at most 3.7 s for qwen). Replaces `GGML_VK_DRAIN_SUBMITS` there. To do after stage9: build, all f16 attention tests, `17-flight` on long and short text; then use it in the app branch, whose variable and patch still are the old ones.
+
+## 2026-12-31 04:05
+- `16-waits-long`: N=12 is not safe either (qwen36-iq4 14 cancelled, lfm25 20), nor async off alone for lfm25 (20). Replies are garbage, so the speeds of this plan are void. lfm25 with N=8 is running, then `bench/stage10.sh` (build, tests, `17-flight`) starts by itself.
