@@ -24,3 +24,6 @@
 5.44.006.455 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  20480, progress = 0.85, t = 294.65 s / 69.51 tokens per second
 6.16.106.154 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  21955, progress = 0.91, t = 327.04 s / 67.13 tokens per second
 7.01.816.395 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  23999, progress = 1.00, t = 371.87 s / 64.54 tokens per second
+##### in flight 2, round 0
+0.55.093.447 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    136, progress = 0.06, t =   4.33 s / 31.43 tokens per second
+1.15.465.550 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2180, progress = 1.00, t =  24.67 s / 88.38 tokens per second

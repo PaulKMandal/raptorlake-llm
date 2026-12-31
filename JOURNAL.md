@@ -251,3 +251,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - lfm25, 24,000 tokens, N=8: 6 cancelled, garbage. Only N=4 or less was ever clean.
 - `GGML_VK_MAX_IN_FLIGHT`: 3749 of 3749 f16 attention tests pass, nothing cancelled. `17-flight`, qwen36-iq4, 24,000 tokens, limit 3: reads 63.1, writes 5.08, nothing cancelled, reply uses drafts normally (155 of 199). Limit 2 and lfm25 running. App branch now has this patch with limit 2 (not built).
 - **The graphics chip is held back by a power limit.** While reading: 1,050 of 1,250 MHz, `throttle_reason_pl1` = 1, chip 14.9 W although `intel-rapl:0` allows 20 W. The earlier "throttling ruled out" was for the slow attention alone, not for this workload. Looking for the source of the 15 W. llama-server itself uses no processor time while reading; the cores draw 2.35 W, other programs (Proton, terminal) are awake.
+
+## 2026-12-31 04:46, `GGML_VK_MAX_IN_FLIGHT=2` is the choice
+- 24,000 tokens, one run each, nothing cancelled, same replies: qwen36-iq4 limit 2 63.5 / 5.01, limit 3 63.1 / 5.08; lfm25 limit 2 95.4 / 9.40, limit 3 95.3 / 9.40. Limit 2 has the shorter waits.
+- Running: short prompts. Then `bench/stage11.sh`: builds `webui-local-models:tuned` and tests both models through llama-swap. The live app is not touched.
+- Asked the user to give access to the 15 W limit (`intel-rapl-mmio:0/constraint_0_power_limit_uw`); no answer yet. Do not change it without their answer. Test when given: 15 against 20 W, long text, both models, watch temperatures, put 15 W back.
