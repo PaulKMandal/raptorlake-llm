@@ -40,6 +40,11 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 - Fresh server for each run, one discarded warm-up request, prompt cache off, temperature 0, fixed seed and reply length.
 - Randomized blocks: every setup once per block, in random order, so that drift hits all of them alike. Nothing else running, mains power, start only below a fixed temperature.
 
+## Changes to this plan, all made before the first run
+- 2026-12-31: main test is the paired t test on logarithms instead of the permutation test. Reason: with 5 to 10 pairs the permutation test cannot give p below 0.002 to 0.06, so after correcting for about 45 comparisons nothing could ever count as shown. The permutation test is reported beside it. Holm covers the main measures (reading speed, writing speed, joules per request); the others are descriptive.
+- 2026-12-31: one text per round, taken in turn (prose, code, chat), instead of all three in each round, to keep a block short. Rounds are therefore multiples of three: 12 for short texts, 6 for long ones.
+- 2026-12-31: a reply is sound if it has at least 100 characters and 20 different words and no word makes up more than 30% of it (`sound` in `bench/analyse.py`).
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)
