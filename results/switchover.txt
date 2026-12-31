@@ -23,3 +23,50 @@ nb=128	24 runs	60001.88 us/run
 nb=512	6 runs	223925.33 us/run
 cancelled: 0
 == kv 8192, new code from 1 queries
+nb=1	746 runs	16617.88 us/run
+nb=2	373 runs	16500.85 us/run
+nb=3	249 runs	16412.45 us/run
+nb=4	187 runs	16359.91 us/run
+nb=8	94 runs	16246.37 us/run
+nb=16	94 runs	11332.10 us/run
+nb=32	96 runs	12419.98 us/run
+nb=64	60 runs	19075.53 us/run
+nb=128	30 runs	37994.97 us/run
+nb=512	8 runs	145692.25 us/run
+cancelled: 0
+== kv 8192, new code from 100000 queries
+nb=1	746 runs	1599.82 us/run
+nb=2	373 runs	2720.34 us/run
+nb=3	249 runs	4165.13 us/run
+nb=4	374 runs	5373.56 us/run
+nb=8	94 runs	10846.87 us/run
+nb=16	47 runs	35027.28 us/run
+nb=32	24 runs	72783.33 us/run
+nb=64	12 runs	146843.42 us/run
+nb=128	6 runs	297567.17 us/run
+nb=512	2 runs	1145371.50 us/run
+cancelled: 0
+== kv 24576, new code from 1 queries
+nb=1	249 runs	52872.24 us/run
+nb=2	125 runs	52978.05 us/run
+nb=3	83 runs	52888.34 us/run
+nb=4	63 runs	52671.33 us/run
+nb=8	32 runs	52872.91 us/run
+nb=16	32 runs	37648.22 us/run
+nb=32	24 runs	42699.50 us/run
+nb=64	16 runs	66928.81 us/run
+nb=128	8 runs	141377.38 us/run
+nb=512	2 runs	639513.50 us/run
+cancelled: 0
+== kv 24576, new code from 100000 queries
+nb=1	249 runs	4729.37 us/run
+nb=2	125 runs	8198.25 us/run
+nb=3	83 runs	12306.86 us/run
+nb=4	63 runs	16078.10 us/run
+nb=8	32 runs	32028.28 us/run
+nb=16	16 runs	105049.62 us/run
+nb=32	8 runs	219614.75 us/run
+nb=64	4 runs	440360.00 us/run
+nb=128	2 runs	889691.00 us/run
+nb=512	1 runs	3389702.00 us/run
+cancelled: 0

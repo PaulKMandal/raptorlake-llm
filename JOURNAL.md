@@ -211,3 +211,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 | lfm25, 2,177, N=4 | 142.5 | 11.61 | 0.150 / 1.46 |
 - lfm25 long: 95.3 against 84.5 with the old attention and the same waiting.
 - Short prompts are slower than without waiting (same question: qwen about 85, lfm25 about 155). Running: `results/switchover.txt`. Then `15-waits`: how much waiting is needed (short text, 2 rounds), to win that back.
+
+## 2026-12-31 03:00, switch-over point (`results/switchover.txt`, one attention step with row lists, nothing cancelled)
+- ms, new/old code. 24K context: 1 query 52.9/4.7, 3: 52.9/12.3, 8: 52.9/32.0, 16: 37.7/105, 64: 66.9/440, 512: 640/3390. Same picture at 2K and 8K.
+- So the old code wins up to 8 queries and the new one from 16 on, by 3 times at once. The old code also loses its grouped mode above 8. Default changed from 64 to 9 in the source (not built yet; check 9 and 12, and the new correctness cases).
+- Writing stays on the old code. At 24K with 3 queries it costs 11 x 12 ms = 135 ms per step: a target for later.
