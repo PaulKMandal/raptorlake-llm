@@ -3,7 +3,8 @@
 Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on an i5-1334U (2P+8E, AVX-VNNI, UHD graphics, 31 GB).
 
 ## State
-- 2026-12-30: models downloading, WebUI-Local image building.
+- 2026-12-30: both models downloaded, WebUI-Local running on port 8082. No benchmark results yet.
+- BLOCKED: auto mode denied launching `bench/pipeline.sh`. Do not launch it, or the same work another way, until the user approves in chat. A heartbeat is not approval. Until then: read code and write kernels.
 
 ## Queue
 1. Baseline: stock WebUI-Local settings, prompt reading and generation, both models.
