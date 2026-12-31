@@ -55,3 +55,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Why neither model loads in the app: its Mesa 25.0.7 offers 15.5 GiB for graphics, Mesa 26.1.6 (trixie-backports) 23.3 GiB. Same chip, same image otherwise. Containerfile changed on `raptorlake-tuning`; image not yet rebuilt, loading not yet tested.
 - Next, after `bench/pipeline.sh`: build the image under a test tag, load both models at 32K context on graphics, then compare `-fa on/off`, `-ub`, draft depth.
 - Then the CPU: `qwen36-iq4` with its draft model at `-t 2` and `-t 6`, `-tb 12`.
+
+## 2026-12-30 19:45, patch comparison, `lfm25`, FIRST ROUND ONLY (of 3), tokens a second
+- Dynamic sharing (`hybrid`), same binary off / on: writing at 10 threads 8.52 / 15.62, at 6 threads 16.04 / 17.09; reading at 12 threads 68.9 / 75.2. So equal shares were most of the loss at 10 threads.
+- #30991 (`vnni`), reading at 12 threads: 75.2 against 69.1; with `--repack 0` 93.3, while `--repack 0` alone gives 69.0. As expected, the tiled code only reaches the Q4_K experts without repacking.
+- `mmid`: no change without speculative decoding, as expected. `clang-pin` writes at 3.9 with 6 threads: check whether that repeats.
+- `src-best` = `vnni` + `hybrid`, prepared, not built. When `bench/pipeline.sh` is done: build it, check that replies at temperature 0 match with the patches on and off, then time it with `--repack 0` and 1.
