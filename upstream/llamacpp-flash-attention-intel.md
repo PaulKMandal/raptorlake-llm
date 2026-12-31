@@ -37,6 +37,13 @@ The chip uses the scalar shader (`flash_attn.comp`). In `get_fa_tuning_params_sc
 
 All of them compile to 8 lanes. More results are added to `results/tiles.txt`.
 
+## Our fix
+Changing the block shape gave at most 1.9 times. Narrower blocks and staging K and V in shared memory were slower. What worked: `ggml_vk_flash_attn_matmul` in `patches/src-drain.patch`. For 64 or more queries on Intel without cooperative matrix it gathers the listed K/V rows, then runs K x Q, softmax and V x scores with the existing matmul and softmax shaders, in chunks of queries so that the scores take at most 256 MB.
+
+- 24,003 tokens in llama-server: reads 63.0 tokens/s, writes 4.86, nothing cancelled (one run, waiting after every 4 submissions).
+- llama.cpp's f16 attention tests pass: 3160 of 3160 for plain K/V, and 42 of 42 new cases, 18 of them with row lists.
+- llama-server passes row lists (`ggml_flash_attn_ext_rows`), so test with those.
+
 ## Not proven
 - Whether the cause is llama.cpp's block shape, the way the shader is written, or Mesa's compiler. If it is Mesa, the report belongs there.
 - Timings of the built-in shape vary a lot between runs, cause unknown.

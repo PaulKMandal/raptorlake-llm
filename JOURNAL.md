@@ -193,3 +193,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - `bench/power.py` (energy counters) is built into `bench/serve.py`: joules and watts for reading and writing, joules per token, idle watts for 10 s before each question. `bench/show.py` prints them. Results from before this have no power data; the out-of-the-box setups will be measured again in the final tests, with power.
 - 42 of 42 correctness checks pass for the matmul path with row lists. The single-step timings with row lists are NOT valid: the tool puts many repeats into one job and the driver cancelled 68 pieces. Judge by the server runs.
 - To measure: where the matmul path starts to pay. The limit of 64 queries is a guess. Try 1, 4, 8, 16, 32, 64, 128 queries at several context lengths, with row lists, one operation per job (question from the user: why not use it for everything?).
+
+## 2026-12-31 02:20, TARGET BEATEN: the new flash attention in the server (one run)
+- `14-matmul`, `qwen36-iq4`, `-ub 2048 -fa on`, N=4, 24,003 tokens: reads **63.0**, writes **4.86**, nothing cancelled, sensible reply. Old flash attention 24.2 / 4.64 (N=1, 2 cancelled); flash attention off 59.5 / 2.34 (N=1).
+- Power: 15.3 W while reading, 15.1 W while writing (graphics 9.4 and 9.0), idle 1.25 W. 0.243 J per token read, 3.10 J per token written, 6,622 J for the request. The chip is at its 15 W limit, so fewer joules per token now also means more speed.
