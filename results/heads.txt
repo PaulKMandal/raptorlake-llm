@@ -61,3 +61,10 @@ from 1 hs=256	kv=16384,nb=512	225359.60 us/run
 from 1 hs=64	kv=16384,nb=2048	780474.00 us/run
 from 1 hs=256	kv=16384,nb=2048	1266723.00 us/run
 from 1 kv=16384 cancelled 0
+from 100000 hs=64	kv=16384,nb=128	141500.58 us/run
+from 100000 hs=256	kv=16384,nb=128	836237.00 us/run
+from 100000 hs=64	kv=16384,nb=512	606112.00 us/run
+from 100000 hs=256	kv=16384,nb=512	3811769.00 us/run
+from 100000 hs=64	kv=16384,nb=2048	2537185.00 us/run
+from 100000 hs=256	kv=16384,nb=2048	9189617.00 us/run
+from 100000 kv=16384 cancelled 0
