@@ -1,7 +1,7 @@
 # Bugs hit and lessons learned
 
 A reference for later work. Hardware: Core i5-1334U with its built-in Intel graphics (no matrix cores), 32 GB, Fedora 45, `i915` driver.
-Dates and raw numbers are in `JOURNAL.md` and `results/`. Add to this file whenever something new turns up. Status is as of 2026-12-31.
+Dates and raw numbers are in `JOURNAL.md` and `results/`. Add to this file whenever something new turns up. Fuller reports on bugs in other projects are in `upstream/`. Status is as of 2026-12-31.
 
 ## Bugs
 

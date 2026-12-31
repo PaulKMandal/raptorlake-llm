@@ -1,6 +1,7 @@
 # Work journal
 
 Bugs and lessons go in `LESSONS.md`: the user wants every one logged there, so update it with each finding.
+Bugs in other projects (llama.cpp, Mesa, the kernel) also get a report in `upstream/` that stands by itself, with steps, evidence and what is not proven. Nothing is posted upstream without the user's go-ahead.
 
 Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on an i5-1334U (2P+8E, AVX-VNNI, UHD graphics, 31 GB).
 
