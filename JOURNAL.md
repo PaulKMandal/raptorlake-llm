@@ -25,3 +25,11 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - ggml-org #30991 (open): AVX-VNNI tiled matmul for all K and IQ formats, about +25% reading on an i9-12900K. Build `vnni`.
 - unslothai #470 (open, AGPL): several rows at once per expert, for speculative decoding on MoE. Build `mmid`. Tested locally only; do not copy it into this repo or WebUI-Local without a licence decision by the user.
 - Our own idea: x86 repack kernels for IQ3_S, IQ4_XS and Q5_K, the formats without one.
+
+## Findings from reading the code (not measured yet)
+- Expert matmul (`MUL_MAT_ID`) gives every thread an equal, fixed share when an expert has one row, which is the case when writing. With 2 fast and 8 slow cores the fast ones wait. `patches/src-hybrid.patch` hands out 32-row chunks dynamically instead; `GGML_MMID_DYN=0` switches it off, so one binary can be compared with itself. Compiles; not yet built in full, tested for correctness or timed.
+- The repacked expert path (`repack.cpp`, `forward_mul_mat_id`) also uses equal shares, and only ever calls the one-row GEMV, even with many rows. So the AVX-VNNI Q4_K GEMM (#33343) does NOT reach the experts of `lfm25`, contrary to the note above.
+- To test, once benchmarks are allowed:
+  1. `src-hybrid` with GGML_MMID_DYN=0 and 1, both models, writing speed.
+  2. `lfm25` with `--no-repack`, which lets the tiled code with #30991 handle its experts: reading speed.
+  3. If 2 helps: GEMM and dynamic shares in the repacked expert path.

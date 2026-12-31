@@ -1,0 +1,78 @@
+llama.cpp base: c3aa3983ecec069004a99e3f7828754ffcdeb5cb
+
+diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
+index b9f67bab7..b8ac7544e 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -1730,6 +1730,19 @@ static void ggml_compute_forward_mul_mat_id_scale(
+     }
+ }
+ 
++// Processors with fast and slow cores: hand out small chunks of each expert to whichever thread is free, instead of
++// one equal share per thread. GGML_MMID_DYN=0 restores equal shares, for comparison.
++static bool ggml_mmid_dynamic(void) {
++    static atomic_int state = 0; // 0 unknown, 1 off, 2 on
++    int v = atomic_load_explicit(&state, memory_order_relaxed);
++    if (v == 0) {
++        const char * e = getenv("GGML_MMID_DYN");
++        v = (e && e[0] == '0') ? 1 : 2;
++        atomic_store_explicit(&state, v, memory_order_relaxed);
++    }
++    return v == 2;
++}
++
+ static void ggml_compute_forward_mul_mat_id(
+         const struct ggml_compute_params * params,
+               struct ggml_tensor * dst) {
+@@ -1855,10 +1868,12 @@ static void ggml_compute_forward_mul_mat_id(
+         }
+     }
+ 
+-    // reset current_chunk
++    const bool dynamic = ggml_mmid_dynamic() && !ggml_is_numa() && nth > 1;
++
++    // reset current_chunk; with equal shares every thread starts at its own chunk, so the counter starts after those
+     for (int cur_a = ith; cur_a < n_as; cur_a += nth) {
+         atomic_int * current_chunk_ctr = (atomic_int *)(atomic_current_chunk + cur_a);
+-        *current_chunk_ctr = nth;
++        *current_chunk_ctr = dynamic ? 0 : nth;
+     }
+ 
+     ggml_barrier(params->threadpool);
+@@ -1893,18 +1908,22 @@ static void ggml_compute_forward_mul_mat_id(
+         int64_t nchunk0 = (nr0 + chunk_size - 1) / chunk_size;
+         int64_t nchunk1 = (nr1 + chunk_size - 1) / chunk_size;
+ 
+-        if (nchunk0 * nchunk1 < nth * 4 || disable_chunking) {
++        if (dynamic) {
++            // 32 rows: a multiple of the 16 floats in a cache line, so threads do not share lines of dst
++            nchunk0 = (nr0 + 31) / 32;
++            nchunk1 = (nr1 + 15) / 16;
++        } else if (nchunk0 * nchunk1 < nth * 4 || disable_chunking) {
+             nchunk0 = nr0 > nr1 ? nth : 1;
+             nchunk1 = nr0 > nr1 ? 1 : nth;
+         }
+ 
+-        const int64_t dr0 = (nr0 + nchunk0 - 1) / nchunk0;
+-        const int64_t dr1 = (nr1 + nchunk1 - 1) / nchunk1;
+-
+-        int current_chunk = ith;
++        const int64_t dr0 = dynamic ? 32 : (nr0 + nchunk0 - 1) / nchunk0;
++        const int64_t dr1 = dynamic ? 16 : (nr1 + nchunk1 - 1) / nchunk1;
+ 
+         atomic_int * current_chunk_ctr = (atomic_int *)(atomic_current_chunk + cur_a);
+ 
++        int current_chunk = dynamic ? atomic_fetch_add_explicit(current_chunk_ctr, 1, memory_order_relaxed) : ith;
++
+         while (current_chunk < nchunk0 * nchunk1) {
+             const int64_t ith0 = current_chunk % nchunk0;
+             const int64_t ith1 = current_chunk / nchunk0;
+@@ -1921,7 +1940,7 @@ static void ggml_compute_forward_mul_mat_id(
+                 src0_cur, matrix_rows, row_size, src1_cont, wdata
+             );
+ 
+-            if (nth >= nchunk0 * nchunk1) {
++            if (!dynamic && nth >= nchunk0 * nchunk1) {
+                 break;
+             }
+ 
