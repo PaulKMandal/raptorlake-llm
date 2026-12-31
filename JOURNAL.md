@@ -324,3 +324,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Profile, 1,889 tokens at 2,048 cells: one attention step 98 ms old, 203 ms new. The old shader skips blocks the causal mask hides, about half in a first batch. The new path also looks slow at exactly 1,024 and 2,048 cells (117 ms at 2,304), probably cache conflicts at powers of two; not looked into.
 - Fix in both trees: with heads under 128 the new path is used only if the context has at least twice as many cells as the batch has tokens. qwen36-iq4 is not affected (7 to 13 times faster with the new path).
 - Running: `bench/stage19.sh` (build, image, all attention tests, repeat, one long run). Then `bench/final.sh`.
+
+## 2026-12-31 08:47, FREEZE; the final tests start by themselves
+- lfm25 short with the new rule: 156.6 against 156.0 without the new path (was 139.9). 3797 of 3797 attention tests pass.
+- `bench/start-final.sh` waits for the long run of `stage19`, checks it, tags the images `:final` and `:final-oldmesa`, and starts `bench/final.sh` as user service `llm-final` (log `results/final.log`, about 30 to 35 hours). Data: `results/final-{short,long}-{qwen36-iq4,lfm25}.jsonl`.
+- WHILE IT RUNS: no builds, no other benchmarks, no rebuilding of images, no change to `bench/serve.py`, `power.py`, `run.py`, the plans or `ABLATION.md`. Heartbeats only look: `systemctl --user status llm-final`, `tail results/final.log`. If it stopped (restart, crash): get power access from the user if needed, then `bench/final.sh TURN` with the first unfinished turn; remove no data, note the interruption.
+- Afterwards: `bench/analyse.py results/final-*.jsonl`, perplexity for each setup, report, 20 W test if the user allowed it, then delete the heartbeat job.
