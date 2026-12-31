@@ -7,7 +7,12 @@ Fix this plan, the code (commit and image) and the settings before the first run
 How much does each optimization add to the finished setup, for each model, and does it change the answers?
 
 ## Setups compared, for each model
-1. **Stock:** WebUI-Local `main` as it was, with its pinned llama.cpp. Its image cannot load these models on graphics, so also **stock + new Mesa**.
+1. **Out of the box** (asked for by the user; no tuning, no patches, default options):
+   - **A. WebUI-Local as shipped:** `main` at `dbb17a47571053cc5b8814055a561cacc3353da5`, image `234cf0526258c0e867b`. It cannot load either model on graphics here, so that is reported as a failure to load, not as a speed.
+   - **B. WebUI-Local as shipped, on the processor only,** which is what a user could fall back to.
+   - **C. A with only the newer Mesa,** the smallest change that makes it load.
+   - **D. Plain llama.cpp,** the same commit as the app (`5f7397193`), only the model named, once on graphics and once on the processor.
+   - **E. The newest llama.cpp release** on the day of the freeze, run like D, so that we do not claim gains that upstream already has.
 2. **Full:** everything we ship.
 3. **Full minus one,** once for each optimization, putting only that one back to stock. Expected list, to be settled at the freeze: new Mesa, fixed flash attention shader, flash attention on, waiting between submissions, batch size, number of draft tokens (`qwen36-iq4` only).
 
@@ -24,12 +29,13 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 - Also logged: clock, temperature, memory, swap.
 
 ## Number of runs and order
-- Pilot: 5 runs of Full and of Stock per model and length, to measure the spread. The pilot is not reused as data.
+- Pilot: 5 runs of Full and of C per model and length, to measure the spread. The pilot is not reused as data.
 - Then enough runs to detect a 5% difference with 80% power after correcting for the number of comparisons; at least 10 per setup for short texts and 5 for long ones. If that takes too long, report the smallest difference we could detect instead.
 - Fresh server for each run, one discarded warm-up request, prompt cache off, temperature 0, fixed seed and reply length.
 - Randomized blocks: every setup once per block, in random order, so that drift hits all of them alike. Nothing else running, mains power, start only below a fixed temperature.
 
 ## Analysis
+- Headline: Full against each out-of-the-box setup that gives valid replies, as total speedup. Then the leave-one-out comparisons.
 - Compare Full with each other setup within blocks, as a ratio, with a 95% bootstrap confidence interval over blocks. Paired permutation test, Holm correction over all comparisons for a model.
 - Report every setup, including those that do not help. Publish raw data, scripts, versions and the random seed.
 - Limits to state: one computer, two models, one system version.
