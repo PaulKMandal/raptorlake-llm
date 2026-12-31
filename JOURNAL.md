@@ -109,3 +109,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Checked every graphics run against the kernel log: all runs with about 2,200 tokens are clean, so those speeds stand. The long prompt had cancelled work with `-ub 2048` (50 messages) AND `-ub 512` (80 messages, although its reply looked fine). So WebUI-Local's own settings are unsafe with long prompts too.
 - Queued: `bench/stage6.sh`, long prompts with `GGML_VK_DISABLE_ASYNC=1`. `bench/serve.py` now prints INVALID and stores `cancelled` when the driver drops work.
 - Other ways out, both need the user: boot option `i915.request_timeout_ms=0`, or the `xe` driver. A kernel fix is under review upstream.
+
+## 2026-12-31 00:10
+- `lfm25`, 24,022 tokens: `-ub 512` clean (0 cancelled), reads 66.6, writes 9.33. `-ub 2048` 22 cancelled, reply only blank lines.
+- `src-drain` (from the version the app uses): `GGML_VK_DRAIN_SUBMITS=N` lets the queue empty after every N submissions within a graph. Queued as `bench/stage7.sh` with N=4 and `-ub 2048`. If replies are right and nothing is cancelled, it can go into the app as a patch in `patches/`.

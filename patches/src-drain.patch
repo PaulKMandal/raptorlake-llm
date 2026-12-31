@@ -1,0 +1,35 @@
+llama.cpp base: 5f73971935fcf0c8a5fbd422d6423b9213c26948
+
+diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+index 4dff192e0..91ccfe9bd 100644
+--- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
++++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+@@ -19046,6 +19046,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+     uint64_t flops_per_submit = ctx->last_total_flops < 1'000'000'000ULL ? 0 :
+         std::clamp(ctx->last_total_flops / 40u, std::min<uint64_t>(100'000'000ULL, flops_cap), flops_cap);
+ 
++    int undrained_submits = 0;
+     auto const submit_after = [&](int start, int end) {
+         if (ctx->device->serialize_submissions && !ctx->device->device_lost) {
+             try {
+@@ -19068,6 +19069,20 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+             ctx->device->diag_prev_start = start;
+             ctx->device->diag_prev_end = end;
+         }
++        // Linux's i915 driver cancels work that has not finished 20 seconds after it was submitted, and reports success
++        // (https://github.com/ggml-org/llama.cpp/issues/32370). GGML_VK_DRAIN_SUBMITS=N waits after every N submissions,
++        // so that a graph can take longer than that. Use it with GGML_VK_DISABLE_ASYNC=1, which waits between graphs.
++        static const int drain_submits = [] { const char * e = getenv("GGML_VK_DRAIN_SUBMITS"); return e ? atoi(e) : 0; }();
++        if (drain_submits > 0 && !ctx->device->serialize_submissions && !ctx->device->device_lost && ctx->submit_pending &&
++            ++undrained_submits >= drain_submits) {
++            if (ctx->active_capture_graph) {
++                ctx->active_capture_graph->disabled = true; // a replay would submit the whole graph at once
++            }
++            ctx->device->compute_queue->handle->submit({}, ctx->fence);
++            VK_CHECK(ctx->device->device.waitForFences({ ctx->fence }, true, UINT64_MAX), "drain waitForFences", ctx->device);
++            ctx->device->device.resetFences({ ctx->fence });
++            undrained_submits = 0;
++        }
+         first_node_in_batch = true;
+         submitted_nodes = 0;
+         batch_flops = 0;
