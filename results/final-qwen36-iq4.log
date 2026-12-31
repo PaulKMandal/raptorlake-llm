@@ -7,3 +7,16 @@
 ##### E newest llama.cpp, processor, round 0
 1.39.688.298 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1675, progress = 0.76, t =  62.49 s / 26.81 tokens per second
 2.01.051.584 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2187, progress = 1.00, t =  83.85 s / 26.08 tokens per second
+##### C app as shipped, new Mesa, round 0
+1.11.616.381 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   1675, progress = 0.76, t =  15.89 s / 105.41 tokens per second
+1.18.059.473 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2187, progress = 1.00, t =  19.21 s / 113.85 tokens per second
+##### E newest llama.cpp, graphics, round 0
+1.08.965.449 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1675, progress = 0.76, t =  17.14 s / 97.70 tokens per second
+1.11.720.529 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2187, progress = 1.00, t =  19.90 s / 109.90 tokens per second
+##### A app as shipped, round 0
+0.01.277.090 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1070256128
+0.01.328.160 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.01.328.164 E llama_model_load_from_file_impl: failed to load model
+0.01.328.168 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.328.172 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.328.963 E srv  server_run_i: exiting due to model loading error
