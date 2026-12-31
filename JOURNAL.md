@@ -349,3 +349,9 @@ On this laptop, in this order:
 Later, anywhere: `bench/analyse.py`, the report, tidying the patch, texts for upstream (posting only with the user's go-ahead).
 - 11:07: first processor-only long run took 1,508 s (17.9 read, 3.18 write). New estimate: first long round done about 13:30, turn 1 about 16:00, all about 23:30 on Jan 1 (told the user). Request timeout raised to 5,400 s for the next parts; check the running round for "timed out" (D and E on the processor).
 - 13:55: rule added for setups that fail on all three long texts: not run in long rounds 4 to 6 (see `ABLATION.md`, changes after the start). First long round of qwen36-iq4 done: cancelled were D and E on graphics, "minus attention fix", "minus waiting".
+
+## 2026-12-31, PUBLISHING (the user wants an ACADEMIC paper)
+- Open calls found: EuroMLSys 2027 (paper February 10, 2027 AoE, answer March 2, workshop April 19 in Rabat, one author must attend and present; AI use must be disclosed) and ICPE 2027 Emerging Research (listed as February 1, 2027 AoE; May 24-28, Gothenburg, one author must attend). Closed: ISPASS, ICPE research, MLSys, AccML 2027.
+- arXiv: new submitters need an endorsement; significant AI use must be reported, AI is not an author.
+- The user is the author, submits and answers for every line. Nothing is submitted or posted without their go-ahead.
+- Angle: a driver time limit silently turns replies into garbage; cause, fix, controlled measurements. Weakness: one laptop, two models. Related work to read: arXiv 2612.41490 (energy meters), 2612.28002 (tokens per second), 2609.08307 (edge hardware), 2608.08730 (WebGPU dispatch), 2612.43328 (Vulformer, Vulkan), 2610.22520 (soft errors).
