@@ -1,0 +1,63 @@
+from 1 hs=64	kv=1024,nb=128	11039.34 us/run
+from 1 hs=256	kv=1024,nb=128	3865.03 us/run
+from 1 hs=64	kv=1024,nb=512	12061.54 us/run
+from 1 hs=256	kv=1024,nb=512	15225.74 us/run
+from 1 hs=64	kv=1024,nb=2048	122704.42 us/run
+from 1 hs=256	kv=1024,nb=2048	54279.05 us/run
+from 1 kv=1024 cancelled 0
+from 100000 hs=64	kv=1024,nb=128	8181.56 us/run
+from 100000 hs=256	kv=1024,nb=128	29551.38 us/run
+from 100000 hs=64	kv=1024,nb=512	31133.75 us/run
+from 100000 hs=256	kv=1024,nb=512	112918.33 us/run
+from 100000 hs=64	kv=1024,nb=2048	122865.67 us/run
+from 100000 hs=256	kv=1024,nb=2048	447726.33 us/run
+from 100000 kv=1024 cancelled 0
+from 1 hs=64	kv=2304,nb=128	8174.52 us/run
+from 1 hs=256	kv=2304,nb=128	8816.45 us/run
+from 1 hs=64	kv=2304,nb=512	29449.25 us/run
+from 1 hs=256	kv=2304,nb=512	36378.87 us/run
+from 1 hs=64	kv=2304,nb=2048	117097.44 us/run
+from 1 hs=256	kv=2304,nb=2048	127130.88 us/run
+from 1 kv=2304 cancelled 0
+from 100000 hs=64	kv=2304,nb=128	17267.43 us/run
+from 100000 hs=256	kv=2304,nb=128	69537.95 us/run
+from 100000 hs=64	kv=2304,nb=512	66972.27 us/run
+from 100000 hs=256	kv=2304,nb=512	254555.50 us/run
+from 100000 hs=64	kv=2304,nb=2048	265766.00 us/run
+from 100000 hs=256	kv=2304,nb=2048	1014207.50 us/run
+from 100000 kv=2304 cancelled 0
+from 1 hs=64	kv=4096,nb=128	15641.43 us/run
+from 1 hs=256	kv=4096,nb=128	14707.51 us/run
+from 1 hs=64	kv=4096,nb=512	48853.46 us/run
+from 1 hs=256	kv=4096,nb=512	61147.44 us/run
+from 1 hs=64	kv=4096,nb=2048	232506.33 us/run
+from 1 hs=256	kv=4096,nb=2048	287151.50 us/run
+from 1 kv=4096 cancelled 0
+from 100000 hs=64	kv=4096,nb=128	30455.69 us/run
+from 100000 hs=256	kv=4096,nb=128	131987.58 us/run
+from 100000 hs=64	kv=4096,nb=512	118129.58 us/run
+from 100000 hs=256	kv=4096,nb=512	531196.33 us/run
+from 100000 hs=64	kv=4096,nb=2048	472085.75 us/run
+from 100000 hs=256	kv=4096,nb=2048	2084756.00 us/run
+from 100000 kv=4096 cancelled 0
+from 1 hs=64	kv=8192,nb=128	26925.27 us/run
+from 1 hs=256	kv=8192,nb=128	28859.42 us/run
+from 1 hs=64	kv=8192,nb=512	95200.67 us/run
+from 1 hs=256	kv=8192,nb=512	132738.25 us/run
+from 1 hs=64	kv=8192,nb=2048	485051.33 us/run
+from 1 hs=256	kv=8192,nb=2048	578381.50 us/run
+from 1 kv=8192 cancelled 0
+from 100000 hs=64	kv=8192,nb=128	69545.92 us/run
+from 100000 hs=256	kv=8192,nb=128	373943.67 us/run
+from 100000 hs=64	kv=8192,nb=512	287803.83 us/run
+from 100000 hs=256	kv=8192,nb=512	1517183.50 us/run
+from 100000 hs=64	kv=8192,nb=2048	1144857.00 us/run
+from 100000 hs=256	kv=8192,nb=2048	6231050.00 us/run
+from 100000 kv=8192 cancelled 0
+from 1 hs=64	kv=16384,nb=128	54014.83 us/run
+from 1 hs=256	kv=16384,nb=128	58587.56 us/run
+from 1 hs=64	kv=16384,nb=512	198618.67 us/run
+from 1 hs=256	kv=16384,nb=512	225359.60 us/run
+from 1 hs=64	kv=16384,nb=2048	780474.00 us/run
+from 1 hs=256	kv=16384,nb=2048	1266723.00 us/run
+from 1 kv=16384 cancelled 0

@@ -313,3 +313,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 ## 2026-12-31 08:03, trials done, final tests NOT started
 - All 30 setups tried once on a short held-out text: A and "minus new Mesa" cannot load either model; everything else runs, gives sound replies of 256 tokens and has power data. Held-out texts: 1,808 to 2,191 and 20,842 to 25,892 tokens.
 - One trial gave a reason to look again before freezing: lfm25, short, reads 158 without the attention fix and 142 with it. The tuning runs had the same sign (old attention 150 to 155, new 142 to 147), which I had put down to the waiting. To be decided by the operation timings (`bench/stage18.sh`, `results/heads.txt`) and `bench/text.txt`, not by held-out texts. This use of a held-out trial has to be stated in the report.
+
+## 2026-12-31 08:10, one attention step, new against old, with row lists (`results/heads.txt`, nothing cancelled)
+- Small heads (lfm25's layout): new is 2.0 to 3.0 times faster from 2,304 cells on at every batch size; at 1,024 cells equal for 2,048 queries and slower for 128 (11.0 against 8.2 ms). Large heads (qwen36-iq4's): 7 to 13 times faster everywhere. So "small heads do not profit" was wrong.
+- But these tests use random masks. In the server the mask of a first batch is a triangle, and the old shader skips blocks that are fully hidden (`flash_attn_mask_opt.comp`), about half of the work; the new path does not. That could make them equal on short prompts, not slower.
+- Next: `20-heads-lfm25` on `bench/text.txt`, 4 rounds, to see whether the trial's difference is real.
