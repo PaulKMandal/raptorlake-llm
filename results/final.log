@@ -87,3 +87,4 @@ write prose    E newest llama.cpp, processor            6.21 tok/s   6.19 to 6.2
 write prose    minus all draft tokens                   6.07 tok/s   5.99 to 6.15  n=2
 write prose    D llama.cpp, graphics                    5.95 tok/s   5.87 to 6.03  n=2
 write prose    C app as shipped, new Mesa               5.47 tok/s   5.46 to 5.49  n=2
+INVALID D llama.cpp, graphics, prose: the driver cancelled work 92 times; reply starts '............................................................'
