@@ -3,7 +3,8 @@
 
     bench/serve.py PLAN.json [--rounds N]
 
-PLAN is {"name": {"build": BUILD or "stock", "args": [...]}}. "stock" is the image of WebUI-Local.
+PLAN is {"name": {"build": BUILD or "stock", "args": [...], "image": ..., "env": {...}}}. "stock" is the image of WebUI-Local,
+or the one named in "image".
 Each round starts every variant once in shuffled order, and asks for prose, code and a quotation of the text.
 The hash of every reply is kept: a faster variant with other replies at temperature 0 needs a look at its quality.
 """
@@ -21,9 +22,10 @@ def call(path, body=None, timeout=1800):
 
 def start(v):
     common = ["podman", "run", "-d", "--name", NAME, "--security-opt", "label=disable", "--device", "/dev/dri", "--group-add",
-              "keep-groups", "-p", f"127.0.0.1:{PORT}:8080", "-v", f"{HOME}/.local/share/webui-local/models:/models:ro"]
+              "keep-groups", "-p", f"127.0.0.1:{PORT}:8080", "-v", f"{HOME}/.local/share/webui-local/models:/models:ro",
+              *(x for k, val in v.get("env", {}).items() for x in ("-e", f"{k}={val}"))]
     if v["build"] == "stock":
-        cmd = [*common, "localhost/webui-local-models", "/opt/llama/llama-server"]
+        cmd = [*common, v.get("image", "localhost/webui-local-models"), "/opt/llama/llama-server"]
     else:
         cmd = [*common, "-v", f"{HOME}/llm-work:/w:ro", "localhost/llm-dev", f"/w/build/{v['build']}/bin/llama-server"]
     subprocess.run([*cmd, *v["args"], "--host", "0.0.0.0", "--port", "8080"], check=True, capture_output=True)
@@ -68,7 +70,7 @@ def main():
                     with open(out, "a") as f:
                         f.write(json.dumps({"name": name, "round": n, "ask": ask, "variant": plan[name], "load_s": round(load, 1),
                                             "timings": t, "reply": hashlib.sha256(said.encode()).hexdigest()[:12],
-                                            "start": said[:160], "before": before, "after": env()}) + "\n")
+                                            "said": said, "before": before, "after": env()}) + "\n")
                     seen.setdefault(("read", name), []).append(t["prompt_per_second"])
                     seen.setdefault(("write " + ask, name), []).append(t["predicted_per_second"])
             except Exception as e:

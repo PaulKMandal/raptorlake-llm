@@ -61,3 +61,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - #30991 (`vnni`), reading at 12 threads: 75.2 against 69.1; with `--repack 0` 93.3, while `--repack 0` alone gives 69.0. As expected, the tiled code only reaches the Q4_K experts without repacking.
 - `mmid`: no change without speculative decoding, as expected. `clang-pin` writes at 3.9 with 6 threads: check whether that repeats.
 - `src-best` = `vnni` + `hybrid`, prepared, not built. When `bench/pipeline.sh` is done: build it, check that replies at temperature 0 match with the patches on and off, then time it with `--repack 0` and 1.
+
+## 2026-12-30 20:05, `lfm25` patch comparison complete (3 rounds, medians)
+- Reading, 12 threads: base 69.0; dynamic sharing 75.2; #30991 75.4; #30991 with `--repack 0` 93.2.
+- Writing, 6 threads: base 16.0; dynamic sharing 17.1; `--repack 0` alone 17.1. At 10 threads: sharing off 7.8, on 15.6. Clang once gave 3.9, then 17.3 and 17.4: an outlier.
+- `qwen36-iq4`, nearly complete: writing at 6 threads 7.4 without sharing, 8.5 with it; reading at 12 threads 38.5 base, 47.2 with #30991.
+- Queued: `bench/stage2.sh` (build `src-best`, app image with newer Mesa as `:mesa26`, plans `04-real-*`). Compare the `said` field of "cpu best" with "cpu best, sharing off" to check that replies are the same.
