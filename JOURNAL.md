@@ -281,3 +281,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - The catch: these products need K in plain order and V transposed. Copying them costs too much for each step (the present matmul path takes 53 ms at 1 query, mostly fixed cost). So: use K straight from the cache when the row list is simply 0, 1, 2, ..., and a new shader for V x scores that reads the cache through the list, without a transposed copy. Next: write and time that shader alone; stop if the whole step is not under 9 ms.
 - Running: `17-flight` on short text, 3 rounds, to choose between limits 2 and 3.
 - Why the matmul path takes 53 ms at 1 query: it runs 16 products with one column each. `~/llm-work/fold.py` (applied to `src-drain`, not built yet) packs all heads of a K/V head into one product. `bench/stage15.sh` builds, checks and times it after `18-flight-short`.
+
+## 2026-12-31 06:10, limit 2 or 3
+- `18-flight-short`, medians of 3: qwen36-iq4 limit 2 78.8 / 6.46, limit 3 79.4 / 6.47; lfm25 143.2 / 12.08 and 144.1 / 12.21. Within 1%, same replies: limit 2 stays, for its shorter waits.
+- The packed version (`fold.py`) had a compile error; fixed, `stage15` started again.
