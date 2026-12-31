@@ -347,3 +347,4 @@ On this laptop, in this order:
 4. Writing speed: real memory speed for processor and graphics, and what a writing step waits for. If a gain comes out of it: build, all checks, and the same tests for the changed setup.
 5. Collect what only this laptop knows: memory modules, versions, logs, kernel messages.
 Later, anywhere: `bench/analyse.py`, the report, tidying the patch, texts for upstream (posting only with the user's go-ahead).
+- 11:07: first processor-only long run took 1,508 s (17.9 read, 3.18 write). New estimate: first long round done about 13:30, turn 1 about 16:00, all about 23:30 on Jan 1 (told the user). Request timeout raised to 5,400 s for the next parts; check the running round for "timed out" (D and E on the processor).

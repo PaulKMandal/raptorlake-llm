@@ -15,7 +15,7 @@ from run import cool, env, here
 PORT, NAME, HOME = 18080, "llm-bench-server", os.path.expanduser("~")
 
 
-def call(path, body=None, timeout=1800):
+def call(path, body=None, timeout=5400):
     r = urllib.request.Request(f"http://127.0.0.1:{PORT}{path}", json.dumps(body).encode() if body else None,
                                {"Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(r, timeout=timeout))

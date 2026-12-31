@@ -50,6 +50,9 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 - 2026-12-31: order: six turns of two short rounds and one long round per model (`bench/final.sh`), so that the data stay balanced if the tests have to stop early.
 - 2026-12-31: the package power limit stays at the computer's own 15 W. A test at 20 W, if the user allows it, is reported separately.
 
+## Changes after the start
+- 2026-12-31 11:07: the script waits up to 90 minutes for a reply instead of 30 (`call` in `bench/serve.py`). Reason: the processor-only setups need about 25 minutes for the longest text, and a slow valid run must not count as a failure. It takes effect with the next part of turn 1; the running part (first long round of `qwen36-iq4`) keeps 30 minutes. If a run there ends with a timeout, it is repeated and both are reported. Nothing that is measured changes.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)
