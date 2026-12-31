@@ -1,0 +1,4 @@
+# Toolchain for building and profiling llama.cpp variants. Fedora 45, like the host, for a recent GCC, Clang and Mesa.
+FROM registry.fedoraproject.org/fedora:45
+RUN dnf -yq install git gcc gcc-c++ clang lld llvm cmake ninja-build glslc glslang vulkan-headers vulkan-loader-devel \
+      spirv-headers-devel openssl-devel perf numactl vulkan-tools mesa-vulkan-drivers python3 procps-ng util-linux && dnf clean all
