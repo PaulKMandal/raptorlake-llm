@@ -318,3 +318,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Small heads (lfm25's layout): new is 2.0 to 3.0 times faster from 2,304 cells on at every batch size; at 1,024 cells equal for 2,048 queries and slower for 128 (11.0 against 8.2 ms). Large heads (qwen36-iq4's): 7 to 13 times faster everywhere. So "small heads do not profit" was wrong.
 - But these tests use random masks. In the server the mask of a first batch is a triangle, and the old shader skips blocks that are fully hidden (`flash_attn_mask_opt.comp`), about half of the work; the new path does not. That could make them equal on short prompts, not slower.
 - Next: `20-heads-lfm25` on `bench/text.txt`, 4 rounds, to see whether the trial's difference is real.
+
+## 2026-12-31 08:50, lfm25 on short prompts: the loss is real and explained
+- `20-heads-lfm25`, `bench/text.txt`, 4 rounds: reads 156.6 (156.0 to 156.7) without the new path, 139.9 (139.4 to 140.5) with it.
+- Profile, 1,889 tokens at 2,048 cells: one attention step 98 ms old, 203 ms new. The old shader skips blocks the causal mask hides, about half in a first batch. The new path also looks slow at exactly 1,024 and 2,048 cells (117 ms at 2,304), probably cache conflicts at powers of two; not looked into.
+- Fix in both trees: with heads under 128 the new path is used only if the context has at least twice as many cells as the batch has tokens. qwen36-iq4 is not affected (7 to 13 times faster with the new path).
+- Running: `bench/stage19.sh` (build, image, all attention tests, repeat, one long run). Then `bench/final.sh`.

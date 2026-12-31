@@ -7,7 +7,7 @@ if [ "$log" != - ]; then until grep -q '^\[exited with code' "$log"; do sleep 5;
 name=llm-bench-profile; out=results/profile-$(basename "$model" .gguf)-ub$ub-fa$fa$TAG.txt
 podman rm -f $name >/dev/null 2>&1
 podman run -d --name $name --security-opt label=disable --device /dev/dri --group-add keep-groups -p 127.0.0.1:18081:8080 \
-  -e GGML_VK_PERF_LOGGER=1 -e GGML_VK_DISABLE_ASYNC=1 -v $W:/w:ro -v $HOME/.local/share/webui-local/models:/models:ro localhost/llm-dev \
+  -e GGML_VK_PERF_LOGGER=1 -e GGML_VK_DISABLE_ASYNC=1 $EXTRA -v $W:/w:ro -v $HOME/.local/share/webui-local/models:/models:ro localhost/llm-dev \
   /w/build/${BUILD:-drain}/bin/llama-server -m "/models/$model" -ngl 99 --fit on -c 32768 -b $ub -ub $ub -fa $fa "$@" --host 0.0.0.0 --port 8080 >/dev/null
 for i in $(seq 1 120); do curl -fs -m 2 http://127.0.0.1:18081/health >/dev/null 2>&1 && break; sleep 1; done
 since=$(date +%s)
