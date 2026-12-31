@@ -104,7 +104,7 @@
  },
  "Full": {
   "build": "stock",
-  "image": "localhost/webui-local-models:tuned",
+  "image": "localhost/webui-local-models:final",
   "args": [
    "-m",
    "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
@@ -130,7 +130,7 @@
  },
  "minus new Mesa": {
   "build": "stock",
-  "image": "localhost/webui-local-models:tuned-oldmesa",
+  "image": "localhost/webui-local-models:final-oldmesa",
   "args": [
    "-m",
    "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
@@ -156,7 +156,7 @@
  },
  "minus attention fix": {
   "build": "stock",
-  "image": "localhost/webui-local-models:tuned",
+  "image": "localhost/webui-local-models:final",
   "args": [
    "-m",
    "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
@@ -183,7 +183,7 @@
  },
  "minus flash attention": {
   "build": "stock",
-  "image": "localhost/webui-local-models:tuned",
+  "image": "localhost/webui-local-models:final",
   "args": [
    "-m",
    "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
@@ -209,7 +209,7 @@
  },
  "minus waiting": {
   "build": "stock",
-  "image": "localhost/webui-local-models:tuned",
+  "image": "localhost/webui-local-models:final",
   "args": [
    "-m",
    "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
@@ -232,7 +232,7 @@
  },
  "minus large batches": {
   "build": "stock",
-  "image": "localhost/webui-local-models:tuned",
+  "image": "localhost/webui-local-models:final",
   "args": [
    "-m",
    "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
@@ -258,7 +258,7 @@
  },
  "minus large batches and waiting": {
   "build": "stock",
-  "image": "localhost/webui-local-models:tuned",
+  "image": "localhost/webui-local-models:final",
   "args": [
    "-m",
    "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
@@ -281,7 +281,7 @@
  },
  "minus second draft token": {
   "build": "stock",
-  "image": "localhost/webui-local-models:tuned",
+  "image": "localhost/webui-local-models:final",
   "args": [
    "-m",
    "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
@@ -307,7 +307,7 @@
  },
  "minus all draft tokens": {
   "build": "stock",
-  "image": "localhost/webui-local-models:tuned",
+  "image": "localhost/webui-local-models:final",
   "args": [
    "-m",
    "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",

@@ -8,7 +8,7 @@ WAIT = {"GGML_VK_DISABLE_ASYNC": "1", "GGML_VK_MAX_IN_FLIGHT": "2"}
 
 
 def app(tag, args, env=None):
-    return {"build": "stock", "image": IMAGE + tag, "args": args, "env": env or {}}
+    return {"build": "stock", "image": IMAGE + {"tuned": "final", "tuned-oldmesa": "final-oldmesa"}.get(tag, tag), "args": args, "env": env or {}}
 
 
 for name, file in FILES.items():
