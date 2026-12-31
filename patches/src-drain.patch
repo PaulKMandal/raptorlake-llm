@@ -1,7 +1,7 @@
 llama.cpp base: 5f73971935fcf0c8a5fbd422d6423b9213c26948
 
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index 4dff192e0..58964c6b9 100644
+index 4dff192e0..0462a3c89 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 @@ -1370,6 +1370,20 @@ static vk_fa_tuning_params get_fa_tuning_params_scalar(const vk_device& device,
@@ -33,7 +33,169 @@ index 4dff192e0..58964c6b9 100644
  
  #if VK_HEADER_VERSION >= 287
      // Honeykrisp: with row split, K/V loads from the buffer are the bottleneck. Staging them and 8 subgroups for 16-row blocks is 1.4x to 2.5x faster (M3 Max).
-@@ -19046,6 +19061,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -11391,6 +11406,145 @@ static vk_fa_fp8_sel ggml_vk_fa_fp8_select(ggml_backend_vk_context * ctx, const
+     return sel;
+ }
+ 
++// Flash attention for large batches out of the matmul and softmax shaders. Without cooperative matrix, the scalar flash attention
++// shader runs out of registers on Intel and reaches about a tenth of the matmul speed.
++// Queries are processed in chunks, so that the scores (KV x queries x heads) take a bounded amount of memory.
++static bool ggml_vk_flash_attn_matmul(ggml_backend_vk_context * ctx, vk_context& subctx, const ggml_tensor * q, const ggml_tensor * k, const ggml_tensor * v, const ggml_tensor * mask, ggml_tensor * dst, float scale) {
++    const uint32_t HSK = k->ne[0];
++    const uint32_t HSV = v->ne[0];
++    const uint32_t KV  = k->ne[1];
++    const uint32_t nq  = q->ne[1];
++    const uint32_t nh  = q->ne[2];
++    const uint32_t nhk = k->ne[2];
++    const auto & limits = ctx->device->properties.limits;
++
++    static const uint64_t max_scores = [] { const char * e = getenv("GGML_VK_FA_MATMUL_MB"); return (e ? strtoull(e, nullptr, 10) : 256ull) * 1024 * 1024; }();
++
++    // mask, query and result offsets of a chunk have to be valid binding offsets
++    const uint64_t align = limits.minStorageBufferOffsetAlignment;
++    const uint64_t row_scores = (uint64_t)KV * nh * sizeof(float);
++    const uint32_t chunk = std::min<uint64_t>(nq, std::max<uint64_t>(32, std::min<uint64_t>(max_scores, limits.maxStorageBufferRange) / row_scores / 32 * 32));
++    if (nq > chunk && ((chunk * mask->nb[1]) % align != 0 || (chunk * q->nb[1]) % align != 0 || (chunk * dst->nb[2]) % align != 0)) {
++        return false;
++    }
++
++    const uint64_t vt_size     = ROUNDUP_POW2((uint64_t)KV * HSV * nhk * sizeof(ggml_fp16_t), 256);
++    const uint64_t scores_size = row_scores * chunk;
++    if (vt_size > limits.maxStorageBufferRange || scores_size > limits.maxStorageBufferRange || chunk * nh > limits.maxComputeWorkGroupCount[1]) {
++        return false;
++    }
++
++    const auto * map = ggml_vk_get_mul_mat_mat_pipeline_map(ctx, GGML_TYPE_F16, GGML_TYPE_F32, GGML_PREC_F32);
++    vk_pipeline transpose = ctx->device->pipeline_cpy_16;
++    if (map == nullptr || transpose == nullptr) {
++        return false;
++    }
++
++    const uint32_t stride_q       = q->nb[1] / sizeof(float);
++    const uint32_t batch_stride_q = q->nb[2] / sizeof(float);
++    const uint32_t stride_k       = k->nb[1] / sizeof(ggml_fp16_t);
++    const uint32_t batch_stride_k = k->nb[2] / sizeof(ggml_fp16_t);
++
++    auto select = [&](uint32_t m, uint32_t n, uint32_t kk, uint32_t strides) {
++        const uint32_t a = ggml_vk_guess_matmul_pipeline_align_map(ctx, *map, GGML_TYPE_F32, m, n, false);
++        const bool aligned = m > 8 && n > 8 && kk == ggml_vk_align_size(kk, a) && strides % 16 == 0;
++        return ggml_vk_guess_matmul_pipeline_map(ctx, *map, GGML_TYPE_F32, m, n, aligned, false);
++    };
++
++    // softmax over more than 16384 columns goes through three passes with partial results in prealloc_y
++    const bool large = KV > 16384;
++    const uint32_t sm_wgs = CEIL_DIV(KV, 128 * 4);
++    const uint64_t sm_tmp = large ? ROUNDUP_POW2((uint64_t)sm_wgs * chunk * nh * sizeof(float), 256) : 0;
++
++    const uint64_t x_size = ROUNDUP_POW2(vt_size + scores_size, 16 * 1024 * 1024);
++    if (ctx->prealloc_size_x < x_size) {
++        ctx->prealloc_size_x = x_size;
++        ggml_vk_preallocate_buffers(ctx, subctx);
++    }
++    if (ctx->prealloc_size_y < 2 * sm_tmp) {
++        ctx->prealloc_size_y = 2 * sm_tmp;
++        ggml_vk_preallocate_buffers(ctx, subctx);
++    }
++    if (ctx->prealloc_x_need_sync || (large && ctx->prealloc_y_need_sync)) {
++        ggml_vk_sync_buffers(ctx, subctx);
++    }
++    if (large) {
++        ctx->prealloc_y_last_pipeline_used = nullptr;
++        ctx->prealloc_y_last_tensor_used = nullptr;
++    }
++
++    const vk_subbuffer q_buf    = ggml_vk_tensor_subbuffer(ctx, q);
++    const vk_subbuffer k_buf    = ggml_vk_tensor_subbuffer(ctx, k);
++    const vk_subbuffer v_buf    = ggml_vk_tensor_subbuffer(ctx, v);
++    const vk_subbuffer mask_buf = ggml_vk_tensor_subbuffer(ctx, mask);
++    const vk_subbuffer dst_buf  = ggml_vk_tensor_subbuffer(ctx, dst);
++    const vk_subbuffer vt_buf     = { ctx->prealloc_x, 0, vt_size };
++    const vk_subbuffer scores_buf = { ctx->prealloc_x, vt_size, scores_size };
++    auto advance = [](vk_subbuffer b, uint64_t bytes) { b.offset += bytes; b.size -= bytes; return b; };
++
++    // V with KV as the inner dimension, so that the matmul shader can sum over it
++    ggml_tensor vt = *v;
++    vt.ne[0] = KV;
++    vt.ne[1] = HSV;
++    vt.nb[0] = v->nb[1];
++    vt.nb[1] = v->nb[0];
++    ggml_pipeline_request_descriptor_sets(ctx, transpose, 1);
++    ggml_vk_cpy_to_contiguous(ctx, subctx, transpose, &vt, v_buf, vt_buf);
++
++    for (uint32_t q0 = 0; q0 < nq; q0 += chunk) {
++        const uint32_t n    = std::min(chunk, nq - q0);
++        const uint32_t rows = n * nh;
++
++        // scores [KV, n, nh] = K * Q
++        vk_pipeline mm_kq = select(KV, n, HSK, stride_q | batch_stride_q | stride_k | batch_stride_k);
++        ggml_vk_matmul(ctx, subctx, mm_kq,
++            vk_subbuffer(k_buf), advance(q_buf, (uint64_t)q0 * q->nb[1]), vk_subbuffer(scores_buf), vk_subbuffer{},
++            KV, n, HSK, stride_k, stride_q, KV, batch_stride_k, batch_stride_q, KV * n,
++            1, 0, nh, nhk, nh, nh / nhk, 1, n, q->nb[1], KV * sizeof(float), GGML_TYPE_F32, {}, {});
++        ggml_vk_sync_buffers(ctx, subctx);
++
++        // softmax in place, with scale and mask
++        const vk_subbuffer m_buf = advance(mask_buf, (uint64_t)q0 * mask->nb[1]);
++        const vk_op_soft_max_push_constants pc = {
++            KV, n, KV, n, nh, 1, 1,
++            (uint32_t)(mask->nb[1] / mask->nb[0]), 0, 0,
++            scale, 0.0f, 0.0f, 0.0f, 1, rows, 0, 0, 0, 0, 0,
++        };
++        if (large) {
++            const vk_subbuffer t_buf  = { ctx->prealloc_y, 0, sm_tmp };
++            vk_pipeline passes[3] = { ctx->device->pipeline_soft_max_large1_f32_f16, ctx->device->pipeline_soft_max_large2_f32_f16, ctx->device->pipeline_soft_max_large3_f32_f16 };
++            const vk_subbuffer t2_buf = { ctx->prealloc_y, sm_tmp, sm_tmp };
++            for (auto & pass : passes) {
++                ggml_pipeline_request_descriptor_sets(ctx, pass, 1);
++                ggml_vk_dispatch_pipeline(ctx, subctx, pass, { scores_buf, m_buf, scores_buf, scores_buf, t_buf, t2_buf }, pc, { sm_wgs, rows, 1 });
++                ggml_vk_sync_buffers(ctx, subctx);
++            }
++        } else {
++            vk_pipeline sm = KV > 1024 ? ctx->device->pipeline_soft_max_f32_f16_wg512 : ctx->device->pipeline_soft_max_f32_f16;
++            const std::array<uint32_t, 3> elements = rows > 262144 ? std::array<uint32_t, 3>{ 512, 512, CEIL_DIV(rows, 262144) } :
++                                                     rows > 512    ? std::array<uint32_t, 3>{ 512, CEIL_DIV(rows, 512), 1 } :
++                                                                     std::array<uint32_t, 3>{ rows, 1, 1 };
++            ggml_pipeline_request_descriptor_sets(ctx, sm, 1);
++            ggml_vk_dispatch_pipeline(ctx, subctx, sm, { scores_buf, m_buf, scores_buf, scores_buf }, pc, elements);
++            ggml_vk_sync_buffers(ctx, subctx);
++        }
++
++        // result [HSV, nh, n] = V^T * scores
++        vk_pipeline mm_vp = select(HSV, n, KV, KV);
++        ggml_vk_matmul(ctx, subctx, mm_vp,
++            vk_subbuffer(vt_buf), vk_subbuffer(scores_buf), advance(dst_buf, (uint64_t)q0 * dst->nb[2]), vk_subbuffer{},
++            HSV, n, KV, KV, KV, HSV * nh, KV * HSV, KV * n, HSV,
++            1, 0, nh, nhk, nh, nh / nhk, 1, n, KV * sizeof(float), dst->nb[2], GGML_TYPE_F32, {}, {});
++        ggml_vk_sync_buffers(ctx, subctx);
++    }
++
++    ctx->prealloc_x_need_sync = true;
++    if (large) {
++        ctx->prealloc_y_need_sync = true;
++    }
++    return true;
++}
++
+ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const ggml_tensor * q, const ggml_tensor * k, const ggml_tensor * v, const ggml_tensor * mask, const ggml_tensor * sinks, ggml_tensor * dst) {
+     VK_LOG_DEBUG("ggml_vk_flash_attn((" << q << ", name=" << q->name << ", type=" << q->type << ", ne0=" << q->ne[0] << ", ne1=" << q->ne[1] << ", ne2=" << q->ne[2] << ", ne3=" << q->ne[3] << ", nb0=" << q->nb[0] << ", nb1=" << q->nb[1] << ", nb2=" << q->nb[2] << ", nb3=" << q->nb[3];
+     std::cerr << "), (" << k << ", name=" << k->name << ", type=" << k->type << ", ne0=" << k->ne[0] << ", ne1=" << k->ne[1] << ", ne2=" << k->ne[2] << ", ne3=" << k->ne[3] << ", nb0=" << k->nb[0] << ", nb1=" << k->nb[1] << ", nb2=" << k->nb[2] << ", nb3=" << k->nb[3];
+@@ -11599,6 +11753,15 @@ void ggml_vk_flash_attn(ggml_backend_vk_context * ctx, vk_context& subctx, const
+     memcpy(&max_bias,      (const float *) dst->op_params + 1, sizeof(float));
+     memcpy(&logit_softcap, (const float *) dst->op_params + 2, sizeof(float));
+ 
++    static const bool disable_fa_matmul = getenv("GGML_VK_DISABLE_FA_MATMUL") != nullptr;
++    if (!disable_fa_matmul && is_intel && tuning_params.path == FA_SCALAR && neq1 >= 64 && KV >= 512 &&
++        k->type == GGML_TYPE_F16 && v->type == GGML_TYPE_F16 && !kv_rows && !sinks && !bias && max_bias == 0.0f && logit_softcap == 0.0f &&
++        mask && mask->type == GGML_TYPE_F16 && nem0 == KV && nem1 >= neq1 && nem2 == 1 && nem3 == 1 &&
++        neq3 == 1 && nek3 == 1 && nev3 == 1 && nek2 == nev2 && neq2 % nek2 == 0 &&
++        ggml_vk_flash_attn_matmul(ctx, subctx, q, k, v, mask, dst, scale)) {
++        return;
++    }
++
+     if (logit_softcap != 0) {
+         scale /= logit_softcap;
+     }
+@@ -19046,6 +19209,7 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
      uint64_t flops_per_submit = ctx->last_total_flops < 1'000'000'000ULL ? 0 :
          std::clamp(ctx->last_total_flops / 40u, std::min<uint64_t>(100'000'000ULL, flops_cap), flops_cap);
  
@@ -41,7 +203,7 @@ index 4dff192e0..58964c6b9 100644
      auto const submit_after = [&](int start, int end) {
          if (ctx->device->serialize_submissions && !ctx->device->device_lost) {
              try {
-@@ -19068,6 +19084,34 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
+@@ -19068,6 +19232,34 @@ static ggml_status ggml_backend_vk_graph_compute(ggml_backend_t backend, ggml_cg
              ctx->device->diag_prev_start = start;
              ctx->device->diag_prev_end = end;
          }
@@ -77,10 +239,27 @@ index 4dff192e0..58964c6b9 100644
          submitted_nodes = 0;
          batch_flops = 0;
 diff --git a/tests/test-backend-ops/attention.cpp b/tests/test-backend-ops/attention.cpp
-index ded54f5b6..ae8772428 100644
+index ded54f5b6..6e42d0729 100644
 --- a/tests/test-backend-ops/attention.cpp
 +++ b/tests/test-backend-ops/attention.cpp
-@@ -2194,6 +2194,12 @@ void add_eval_cases_attention(std::vector<std::unique_ptr<test_case>> & test_cas
+@@ -1264,6 +1264,16 @@ bool run_fa_vec_slice(ggml_backend_t backend, ggml_backend_t backend_cpu, const
+ #endif
+ 
+ void add_eval_cases_attention(std::vector<std::unique_ptr<test_case>> & test_cases) {
++    // large batches with K/V laid out as in the cache
++    for (int64_t kv : { 512, 1000, 2048, 17408 }) {
++        for (int64_t nb : { 64, 100, 512 }) {
++            for (int64_t hs : { 64, 256 }) {
++                test_cases.emplace_back(new test_flash_attn_ext(hs, hs, 2, {8, 1}, kv, nb, true, false, 0, 0, GGML_PREC_F32, GGML_TYPE_F16, GGML_TYPE_F16, {0, 2, 1, 3}));
++            }
++        }
++    }
++    test_cases.emplace_back(new test_flash_attn_ext(128, 128, 4, {1, 1}, 1024, 128, true, false, 0, 0, GGML_PREC_F32, GGML_TYPE_F16, GGML_TYPE_F16, {0, 1, 2, 3}));
++
+     std::default_random_engine rng(0);
+ 
+     for (ggml_type type : {GGML_TYPE_F16, GGML_TYPE_F32}) {
+@@ -2194,6 +2204,12 @@ void add_eval_cases_attention(std::vector<std::unique_ptr<test_case>> & test_cas
  #endif
  
  void add_perf_cases_attention(std::vector<std::unique_ptr<test_case>> & test_cases) {
