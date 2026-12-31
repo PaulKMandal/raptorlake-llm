@@ -45,6 +45,7 @@ def start(v):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument("plan"); a.add_argument("--rounds", type=int, default=3)
+    a.add_argument("--asks", default="prose,code,quote", help="which questions to ask")
     a = a.parse_args()
     with open(a.plan) as f:
         plan = json.load(f)
@@ -53,6 +54,7 @@ def main():
     asks = {"prose": "Explain in plain words what the text above is about and what stands out in it.",
             "code": "Write a Python program that parses the settings described above from a file and prints them as a table.",
             "quote": "Repeat the first forty lines of the text above exactly."}
+    asks = {k: asks[k] for k in a.asks.split(",")}
     out, seen = os.path.join(here, "../results", os.path.basename(a.plan)[:-5] + ".jsonl"), {}
     for n in range(a.rounds):
         order = list(plan); random.shuffle(order)

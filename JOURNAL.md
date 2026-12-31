@@ -75,3 +75,7 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
   - CPU, `src-best`, `-t 6 -tb 12 --no-repack`: 68.5 / 13.0. With repacking 56.3 / 13.0. Stock app on the CPU was 48.6 / 6.7.
   - Dynamic sharing on or off: same replies, all three questions. But NO gain here (13.04 / 13.03 writing, 68.5 / 69.9 reading). The short test's +7% does not carry over to `lfm25` with `--no-repack`; #30991 and the thread counts do the work.
 - To test after stage 2: why short and long runs differ (context depth, heat, core placement); pinning (`-C`, `--cpu-strict`), `--poll`, `--prio`; `-fa on` as the app's default on Intel; smaller `-ub`; Q8_0 for `lfm25`'s token embedding is irrelevant.
+
+## 2026-12-30 20:35
+- `lfm25` on graphics, all three questions: `-fa off` reads 113.9 and writes 10.95, `-fa on` 111.5 and 11.24. A wash; the earlier note that `-fa off` is slower rested on one question.
+- Queued after stage 2: `bench/stage3.sh`, thread placement and "read on graphics, write on the CPU" (`-ngl 0` with Vulkan: batches of 32 or more tokens are sent there, weights are copied each time, hence `-ub 2048`; needs `--no-repack`).
