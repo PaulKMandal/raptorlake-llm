@@ -231,3 +231,8 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 | N=4 | 78.3 | 6.28 |
 - Waiting costs at most 7% when reading. Writing differs by up to 7% without a clear order, so two runs do not settle it.
 - Next: build and test `src-app`, then `16-waits-long` (24,000 tokens, build `app`): which of async off, N=8, N=12 is safe on long prompts.
+
+## 2026-12-31 03:28
+- `15-waits`, lfm25 (2,177 tokens, 2 runs, all replies the same): none 147.1 / 12.14, async off 146.7 / 12.08, N=12 144.8 / 12.07, N=8 144.0 / 11.99, N=4 142.0 / 11.59.
+- `src-app` compiles; `bench/stage9.sh` is checking all f16 attention cases, then long prompts.
+- WebUI-Local branch prepared, NOT built or run: `patches/llama-intel-attention.patch`, applied in `server/Containerfile`; waiting variables for Intel graphics only (`DRAIN_SUBMITS`, provisional 8, to be set from `16-waits-long`); `-ub 2048` for the two models. Build the image only when no benchmark runs.
