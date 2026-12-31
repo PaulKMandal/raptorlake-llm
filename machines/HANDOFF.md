@@ -20,7 +20,7 @@ Fedora 45 Workstation on the whole internal drive, encrypted, Secure Boot on, GN
 6. At the end: check that every setup has 12 short and 6 long results, or was skipped by the rule in `ABLATION.md`, push, tell the owner. The analysis happens later, for both computers together.
 
 ## Expected, not errors
-- "A app as shipped" and "minus new Mesa" could not load `qwen36-iq4` on the first laptop. Such failures are results.
+- "A app as shipped" and "minus new Mesa" could not load `qwen36-iq4` on the first laptop. With `lfm25`, A could not load either; "minus new Mesa" managed short prompts very slowly and ran out of graphics memory on the long one (HTTP 500). Such failures are results.
 - Long prompts: setups without our fixes had their work cancelled by the i915 driver after 20 seconds (`Fence expiration` in the kernel log) and replied with garbage. serve.py marks these as INVALID. Whether this happens on the faster i7 is one of the main questions, so do not work around it.
 - "B app as shipped, processor" uses 14 threads here instead of 10, as the app itself would choose.
 
