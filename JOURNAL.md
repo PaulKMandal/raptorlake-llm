@@ -85,3 +85,9 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - CPU, `src-best`, 6 and 12 threads: 1 draft 34.6 / 7.76, none 36.6 / 6.76. Stock app on the CPU at 10 threads: 27.6 / 7.4 to 7.8.
 - Dynamic sharing on or off: same replies to all three questions, and NO gain on real text (7.76 / 7.79 writing), as with `lfm25`. The gains in `03-patches` (+14%, +7%) were from 32-token runs. Not worth proposing for the app unless stage 3 shows a gain with 10 pinned threads.
 - Queued: `bench/stage4.sh`, graphics with 2 to 4 drafts, `-ub` 256 to 1024, both models. `bench/show.py PLAN` prints any plan.
+
+## 2026-12-30 21:25, placement, `lfm25`, real text, FIRST ROUND, reading / writing
+- Pinning: no pinning 68.6 / 13.00; 2 fast + 4 slow 69.8 / 13.16; all 10 cores 69.8 / 13.15 (sharing on); fast cores only 69.7 / 11.44. Waiting style (`--poll`): no effect.
+- Writing on the CPU levels off at 13 whatever the threads do, which points to memory speed as the limit. More CPU work on writing is unlikely to pay.
+- Reading on graphics, writing on the CPU: 116 / 11.6 with `-ub 2048`, 76.5 / 11.6 with 512. Loses the CPU's writing speed and does not beat plain graphics. Drop it unless `qwen36-iq4` differs.
+- Plain graphics with `-ub 1024`: 134.8 / 11.6, against about 112 / 11.2 with 512. The app uses 512 on Intel. `06-gpu-*` now tests 1024 and 2048 instead of 256.

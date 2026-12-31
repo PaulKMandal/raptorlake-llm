@@ -109,7 +109,7 @@
    "2"
   ]
  },
- "gpu fa-on draft 2 ub256": {
+ "gpu fa-on draft 2 ub2048": {
   "build": "stock",
   "image": "localhost/webui-local-models:mesa26",
   "args": [
@@ -124,11 +124,13 @@
    "-fa",
    "on",
    "-ub",
-   "256",
+   "2048",
    "--spec-type",
    "draft-mtp",
    "--spec-draft-n-max",
-   "2"
+   "2",
+   "-b",
+   "2048"
   ]
  }
 }
