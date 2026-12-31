@@ -348,3 +348,4 @@ On this laptop, in this order:
 5. Collect what only this laptop knows: memory modules, versions, logs, kernel messages.
 Later, anywhere: `bench/analyse.py`, the report, tidying the patch, texts for upstream (posting only with the user's go-ahead).
 - 11:07: first processor-only long run took 1,508 s (17.9 read, 3.18 write). New estimate: first long round done about 13:30, turn 1 about 16:00, all about 23:30 on Jan 1 (told the user). Request timeout raised to 5,400 s for the next parts; check the running round for "timed out" (D and E on the processor).
+- 13:55: rule added for setups that fail on all three long texts: not run in long rounds 4 to 6 (see `ABLATION.md`, changes after the start). First long round of qwen36-iq4 done: cancelled were D and E on graphics, "minus attention fix", "minus waiting".
