@@ -154,3 +154,5 @@ Goal: the fastest prompt reading and generation for `qwen36-iq4` and `lfm25` on 
 - Correction from `results/11-stall-qwen36-iq4.log`: in the server one attention step also grows about linearly, 2.0 s at 6K to 9.7 s at 20K. Only the last batch (24K) jumped, to 12 to 20 s per step. So there are two things: the step is slow at every length, and something made the last batch up to twice as slow.
 - Slow at every length: 70 to 125 GFLOPS, while plain matrix products reach about 1,000 on the same chip (profile above). That gap is the thing to fix. Attention without flash uses matrix products: plan `12-attention` now holds only `-fa off -ub 2048`.
 - The step alone at 16K now takes 6.3 to 6.9 s (4.36 earlier) at the same 1250 MHz, so speed varies between runs; unexplained.
+- `sustain.sh` 300 s at 16K: steady at 4.3 to 4.5 s, 1250 MHz, 70 C, power limit touched only twice. The first minute took 6.0 to 6.9 s at the same clock. So no throttling; the slow spells look like something else competing (memory or CPU), not confirmed. The server's 7.6 s at 16K is still 1.7 times slower than the step alone.
+- Running: plan `12-attention` (`-fa off -ub 2048`).
