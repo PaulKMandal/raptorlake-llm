@@ -251,3 +251,18 @@ write prose    B app as shipped, processor              4.84 tok/s   4.84 to 4.8
 write prose    D llama.cpp, processor                   3.14 tok/s   3.14 to 3.14  n=1
 write prose    E newest llama.cpp, processor            3.11 tok/s   3.11 to 3.11  n=1
 /home/fedoraframework/bin/raptorlake-llm: 1d04044 pushed
+FAIL minus new Mesa: 0.00.247.436 I srv  llama_server: initializing ...
+0.00.247.481 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.311.760 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.313.423 I srv    load_model: loading model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.141.866 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+ggml_vulkan: Device memory allocation of size 1070256128 failed.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.01.334.955 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1070256128
+0.01.381.783 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.01.381.787 E llama_model_load_from_file_impl: failed to load model
+0.01.381.792 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.381.796 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.381.810 I srv    operator(): operator(): cleaning up before exit...
+0.01.382.807 E srv  server_run_i: exiting due to model loading error
+
