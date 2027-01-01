@@ -1,0 +1,111 @@
+# Recorded 2026-12-31T21:22:23-08:00
+## system
+VERSION_ID=45
+PRETTY_NAME="Fedora Linux 45 (Workstation Edition)"
+VARIANT="Workstation Edition"
+VARIANT_ID=workstation
+
+## kernel
+Linux 7.3.11-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Wed Dec 23 15:59:35 UTC 2026 x86_64
+
+## kernel options
+BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=(removed) ro rootflags=subvol=root rd.luks.uuid=(removed) rhgb quiet
+
+## processor
+CPU(s):                                  20
+Model name:                              13th Gen Intel(R) Core(TM) i7-1370P
+Thread(s) per core:                      2
+Core(s) per socket:                      14
+Stepping:                                2
+CPU(s) scaling MHz:                      18%
+CPU max MHz:                             5200.0000
+CPU min MHz:                             400.0000
+L1d cache:                               544 KiB (14 instances)
+L1i cache:                               704 KiB (14 instances)
+L2 cache:                                11.5 MiB (8 instances)
+L3 cache:                                24 MiB (1 instance)
+Vulnerability L1tf:                      Not affected
+microcode	: 0x6134
+
+## memory
+               total        used        free      shared  buff/cache   available
+Mem:           31722        2926         921         508       28861       28796
+Swap:           8191           0        8191
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	8388604		0		100
+
+## machine and firmware
+sys_vendor: LENOVO
+product_name: 21F7S2GQ00
+bios_version: N3PET33W (1.24 )
+bios_date: 04/30/2026
+
+## graphics
+00:02.0 VGA compatible controller [0300]: Intel Corporation Raptor Lake-P [Iris Xe Graphics] [8086:a7a0] (rev 04)
+	Subsystem: Lenovo Device [17aa:230b]
+	Kernel driver in use: i915
+	Kernel modules: i915, xe
+/sys/class/drm/card1/gt_min_freq_mhz: 100
+/sys/class/drm/card1/gt_max_freq_mhz: 1500
+/sys/class/drm/card1/gt_boost_freq_mhz: 1500
+/sys/class/drm/card1/gt_RP0_freq_mhz: 1500
+/sys/class/drm/card1/gt_RPn_freq_mhz: 100
+
+## graphics time limits
+      5 1
+      5 2500
+      4 640
+      1 7500
+
+## graphics firmware
+i915 0000:00:02.0: [drm] Finished loading DMC firmware i915/adlp_dmc.bin (v2.20)
+i915 0000:00:02.0: [drm] GT0: GuC firmware i915/adlp_guc_70.bin version 70.49.5
+i915 0000:00:02.0: [drm] GT0: HuC firmware i915/tgl_huc.bin version 7.9.3
+i915 0000:00:02.0: [drm] GT0: HuC: authenticated for all workloads
+i915 0000:00:02.0: [drm] GT0: GUC: submission enabled
+i915 0000:00:02.0: [drm] GT0: GUC: SLPC enabled
+i915 0000:00:02.0: [drm] GT0: GUC: RC enabled
+i915 0000:00:02.0: [drm] GT0: GuC firmware i915/adlp_guc_70.bin version 70.49.5
+
+## power
+Current active profile: balanced
+intel_pstate
+powersave
+balance_performance
+/sys/class/powercap/intel-rapl:0 long_term 55000000
+/sys/class/powercap/intel-rapl:0 short_term 55000000
+/sys/class/powercap/intel-rapl:0 peak_power 114000000
+/sys/class/powercap/intel-rapl:0:0 long_term 0
+/sys/class/powercap/intel-rapl-mmio:0 long_term 14000000
+/sys/class/powercap/intel-rapl-mmio:0 short_term 55000000
+/sys/class/powercap/intel-rapl-mmio:0 peak_power 114000000
+
+## packages
+kernel-core-7.2.11-300.fc45.x86_64
+kernel-core-7.3.11-300.fc45.x86_64
+linux-firmware-20261124-1.fc45.noarch
+intel-gpu-firmware-20261124-1.fc45.noarch
+microcode_ctl-2.1-76.fc45.x86_64
+mesa-vulkan-drivers-26.3.2-2.fc45.x86_64
+podman-6.2.1-1.fc45.x86_64
+crun-1.32-1.fc45.x86_64
+conmon-2.2.1-2.fc45.x86_64
+container-selinux-2.251.0-1.fc45.noarch
+gnome-shell-51.0-1.fc45.x86_64
+thermald-2.5.13-3.fc45.x86_64
+tuned-2.29.0-1.fc45.noarch
+tuned-ppd-2.29.0-1.fc45.noarch
+python3-3.15.3-1.fc45.x86_64
+glibc-2.44-3.fc45.x86_64
+
+## security
+Enforcing
+SecureBoot disabled
+
+## desktop
+GNOME wayland
+
+## disk
+Filesystem                                             Size  Used Avail Use% Mounted on
+/dev/mapper/luks-79d52603-9cf0-46da-9f79-be4151d2b75f  475G   41G  434G   9% /home
+
