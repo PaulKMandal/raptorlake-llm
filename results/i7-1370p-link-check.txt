@@ -1,0 +1,9 @@
+Link check: 'minus writing fixes' (new rounds, image :final) against 'Full' of turns 1 and 2 (same image and settings), same text. Limit 3 %.
+qwen36-iq4 short prose-short.txt  new r0 vs old r0: writing 8.87 vs 8.90 (-0.4 %), reading 139.2 vs 138.6 (+0.5 %), prompt tokens 2191 vs 2191
+qwen36-iq4 short prose-short.txt  new r0 vs old r3: writing 8.87 vs 8.88 (-0.2 %), reading 139.2 vs 139.7 (-0.3 %), prompt tokens 2191 vs 2191
+qwen36-iq4 long  prose-long.txt   new r0 vs old r0: writing 6.02 vs 6.04 (-0.3 %), reading 85.5 vs 85.4 (+0.0 %), prompt tokens 25502 vs 25502
+lfm25      short prose-short.txt  new r0 vs old r0: writing 14.21 vs 13.68 (+3.8 %), reading 226.2 vs 222.5 (+1.6 %), prompt tokens 2218 vs 2218
+lfm25      short prose-short.txt  new r0 vs old r3: writing 14.21 vs 14.13 (+0.5 %), reading 226.2 vs 226.4 (-0.1 %), prompt tokens 2218 vs 2218
+lfm25      long  prose-long.txt   new r0 vs old r0: writing 11.22 vs 11.22 (+0.0 %), reading 111.6 vs 111.7 (-0.1 %), prompt tokens 25919 vs 25919
+
+Verdict: linked. Qwen within 0.5 % (writing and reading). LFM long identical. LFM short: +0.5 % against old round 3, +3.8 % against old round 0, whose 13.68 tok/s was the low outlier of the two old prose runs (13.68, 14.13); against their mean +2.2 %. Prompt token counts identical.

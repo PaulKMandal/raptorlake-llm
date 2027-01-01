@@ -50,3 +50,6 @@ Thanks. Here the qwen36-iq4 long graphics runs of plain llama.cpp are already la
 
 ## 2027-01-01 14:43: the owner's answer on the hang runs here
 The i7 keeps them, at the very end, as already planned.
+
+## 2027-01-01 15:27: link check after round 0 of the new rounds
+"minus writing fixes" against old "Full", same text, writing: qwen36-iq4 short -0.4 % and -0.2 %, long -0.3 %; lfm25 long 0.0 %, short +0.5 % (vs old round 3) and +3.8 % (vs old round 0, the low one; +2.2 % vs both). Reading within 1.6 %, same token counts. results/i7-1370p-link-check.txt. Round 0 took 4 h 20 m; 60 results, none failed or cancelled.
