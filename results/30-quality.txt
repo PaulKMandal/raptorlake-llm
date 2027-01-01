@@ -1,1 +1,2 @@
 ### Fri Jan  1 01:54:40 AM PST 2027
+Qwen3.6-35B-A3B-UD-IQ4_XS, 1 at a time, app: [1]7.2401,[2]7.2937,[3]6.3122, 3.46.142.894 I Final estimate: PPL = 6.3122 +/- 0.55795 (227 s)
