@@ -1,5 +1,5 @@
 # What limits writing speed on the i7-1370P (ThinkPad T14s Gen 4)?
-Task: `machines/WRITING.md`. Measured 2026-12-31 from 22:00 Pacific, charger in, final runs paused, nothing else running. Raw data in `results/i7-1370p-writing-*` and `results/profile-*-write-i7-1370p.txt`. Status: **in progress**; this file is updated after every step.
+Task: `machines/WRITING.md`. Measured 2026-12-31 from 22:00 Pacific, charger in, final runs paused, nothing else running. Raw data in `results/i7-1370p-writing-*` and `results/profile-*-write-i7-1370p.txt`. Status: **done** (22:30); the 540 runs continue after this.
 
 ## What is tested, and why
 Writing (one token after another) is the slow part for the owner. On paper the i7 should write much faster than the Framework: twice the memory width (128 instead of 64 bits) and a bigger graphics unit. In the first final runs it wrote only 9 to 20 % faster, and its chip drew 13.9 to 14.0 W while writing, right at a 14 W limit. So the question is which of four things sets the pace:
@@ -35,12 +35,24 @@ Build `app` = llama.cpp 5f73971 + `patches/src-app.patch` (identical to `patches
 
 ### Time per token without the profiler
 - **lfm25**, 64 tokens, 3 runs: 78.4, 74.3, 75.2 ms per token (12.8 to 13.5 tokens/s). Graphics steps in the profile: 67.2 ms. **Lead 1 on the i7: about 7 to 11 ms per token outside the graphics steps** (Framework: about 15).
-- qwen36-iq4 and the long runs: running.
+- **qwen36-iq4** (draft tokens as in the final tests), 64 tokens, 3 runs: 164.2 (first run after loading), 130.1, 130.2 ms per token. Its profile: a check step of 204.6 ms for 3 tokens plus draft steps of 26.4 ms; how many tokens each cycle yields depends on how many drafts are accepted, so lead 1 is not computed for qwen.
+- Long runs: lfm25 2000 tokens at 73.7 ms per token, **the same from the first to the last 400 tokens** (73.6 to 73.8); qwen36-iq4 1200 tokens at 101.1 ms (105 first half, 97 second half, a different part of the text). No slowdown when the 128 s window of the 14 W limit runs out.
+
+### Graphics clock and power while writing (`bench/writephase.py`, `results/i7-1370p-writing-phase.txt`)
+Only the writing phase, after the first token:
+- Graphics clock about **1100 MHz of 1500 possible**, in every run, short or long, both models.
+- The graphics throttle flag `throttle_reason_pl1` is on in 94 to 100 % of the samples (71 % in one short run).
+- But the chip's energy counter shows only **8 to 11 W** while writing (graphics 4.5 to 7 W), below the 14 W limit. While reading the prompt the chip goes to 17 to 33 W and the clock to 1300 to 1400 MHz.
+- The per-half-second power readings of the long runs rise from about 7.5 to 13.9 W and drop back every ~70 s; not explained (meter or a real control cycle). The final runs' 13.9 to 14.0 W per request cover a whole request; this is worth checking against these readings.
 
 ## Bug found: `bench/membw.c` measured nothing
 The result of the read loop went into a `static` array that is never read, so GCC -O3 removed the whole loop (`work()` compiled to `xor eax,eax; ret`) and printed up to 196,818 GB/s. Fixed by declaring the array `volatile`; the loop is back (checked with objdump). **Any membw numbers from the first laptop are invalid and need a rerun with the fixed file.**
 
-## Still to do
-- Time per token for qwen36-iq4; long runs of both models with clock, throttle flags and power, to see whether writing slows when the 14 W limit starts.
-- Conclusion: memory, graphics code, processor side or power, and the most each lead could gain.
-- Then the 540 runs continue (last section of `machines/WRITING.md`).
+## Conclusion
+- **Not memory.** The processor reads the same memory at 57 GB/s; the graphics reach 30 to 34 GB/s (44 % of 77), hardly more than the Framework with half the width.
+- **Power: likely, not proven.** The graphics run at 1100 of 1500 MHz with the PL1 throttle flag on all the time, but the measured chip power while writing is 8 to 11 W, under the 14 W limit, and the speed does not change over time. Proving it needs a higher limit (here: the Performance profile), which the 540 runs forbid. **The Framework's planned 15 against 20 W test decides it for both laptops.** If the clock were the limit and the steps scaled with it, 1500 MHz would give about 34 x 1500/1100 = 46 GB/s, about a quarter less time per token.
+- **Graphics code, two slow steps, worth fixing either way** (they are slow next to other steps of the same run, at the same clock):
+  - lfm25 expert down with fused sum, q5_K: 23.3 GB/s against 34.5 for q5_K without the sum. At 34 GB/s: 13.8 ms becomes about 9.4 ms per token, **about 6 % faster writing**.
+  - qwen36-iq4 output layer, q6_K 248320x2048: 18.7 GB/s against 34 for q8_0 of similar size. At 34 GB/s it saves about 10 ms per draft step and per check step, **about 10 to 12 % faster writing**.
+- **Processor side (lead 1):** lfm25 74 to 78 ms per token against 67.2 ms of graphics steps, so 7 to 11 ms (10 to 14 %) at most, less than on the Framework (about 15 ms). The profiler runs without async submission, so part of this may be profiler effect.
+- No fix was made here; the fixes belong on the first laptop, so that both test the same version.

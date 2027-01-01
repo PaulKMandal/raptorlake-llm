@@ -1,0 +1,8 @@
+lfm25-2000.jsonl        2000 tok   73.7 ms/tok | writing:  1100 MHz (min 1000, max 1350)  pl1  99%  chip  10.6 W  graphics   6.3 W
+lfm25-64.jsonl            64 tok   78.4 ms/tok | writing:  1100 MHz (min 1050, max 1150)  pl1  71%  chip   8.3 W  graphics   4.8 W
+lfm25-64.jsonl            64 tok   74.3 ms/tok | writing:  1100 MHz (min 1100, max 1100)  pl1 100%  chip   7.7 W  graphics   4.6 W
+lfm25-64.jsonl            64 tok   75.2 ms/tok | writing:  1100 MHz (min 1050, max 1100)  pl1 100%  chip   7.9 W  graphics   4.5 W
+qwen36-1200.jsonl       1200 tok  101.1 ms/tok | writing:  1150 MHz (min 700, max 1400)  pl1  99%  chip  10.8 W  graphics   6.9 W
+qwen36-64.jsonl           64 tok  164.2 ms/tok | writing:  1100 MHz (min 600, max 1200)  pl1  94%  chip   9.5 W  graphics   5.7 W
+qwen36-64.jsonl           64 tok  130.1 ms/tok | writing:  1100 MHz (min 1100, max 1150)  pl1 100%  chip   8.9 W  graphics   5.8 W
+qwen36-64.jsonl           64 tok  130.2 ms/tok | writing:  1150 MHz (min 1100, max 1150)  pl1 100%  chip   8.7 W  graphics   5.6 W
