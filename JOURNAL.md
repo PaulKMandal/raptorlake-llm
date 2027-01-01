@@ -478,7 +478,7 @@ See `ABLATION.md` (same time) for numbers and reasons. `bench/image2.sh` builds 
 
 ### 2027-01-01 03:46 Handover of this laptop, January 2
 
-The owner's priority: this laptop must work properly when its user gets it at 06:00. The i7 has more time.
-- No test may be running after **05:00**. Don't start one that can't finish by then; the six moved runs go first, then Gemma, then Qwen3.5.
-- 05:00 to 05:30: stop what I started (`llm-awake`, `llm-autosave.timer`, waiting services), limit at 15 W, push, ask each model one question through the live app, then `bench/handover.sh` until every line says ok.
+The owner's priority: this laptop must work properly when it is handed to its user. The i7 has more time.
+- Hard stop for tests: **06:00** (set by the owner, 2027-01-01 03:47; I had written 05:00). Don't start one that can't finish by then; the six moved runs go first, then Gemma, then Qwen3.5.
+- Right after the last test, at 06:00 at the latest: stop what I started (`llm-awake`, `llm-autosave.timer`, waiting services), limit at 15 W, push, ask each model one question through the live app, then `bench/handover.sh` until every line says ok.
 - The live app keeps its version (`:tuned`) unless the owner decides otherwise.
