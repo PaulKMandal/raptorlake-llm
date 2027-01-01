@@ -70,6 +70,8 @@ Optimizations can depend on each other (large batches need the waiting). Where r
   - If time runs out, whole rounds are cut (6 long rounds to 3, each text once), never single setups because of their results.
   - The unequal numbers of runs are stated in the report; each comparison is paired within rounds.
 
+- 2026-12-31, during turn 2, decided by the user: the final tests may be paused on the user's word so that the laptop can be used, and go on later. A pause comes between two runs; a run stopped in the middle is dropped and repeated. This replaces cutting rounds at 06:00 on January 2. Times of pauses and restarts are in `results/final.log`. `bench/serve.py` skips setups that already have a result for the round.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)

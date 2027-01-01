@@ -61,6 +61,27 @@ def hopeless(path):
     return {n for n, r in seen.items() if len(r) == 2 and all(r.values())}
 
 
+PAUSE = HOME + "/llm-work/PAUSE"
+
+
+def finished(path, n):
+    """Setups that already have a result for round n, so that an interrupted final test goes on where it stopped."""
+    if not os.path.exists(path):
+        return set()
+    with open(path) as f:
+        return {d["name"] for d in map(json.loads, f) if d["round"] == n}
+
+
+def wait_if_paused():
+    """While the file ~/llm-work/PAUSE exists, no setup is started and no model is in memory (bench/pause.sh)."""
+    if os.path.exists(PAUSE):
+        subprocess.run(["podman", "rm", "-f", NAME], capture_output=True)
+        print("PAUSED", time.ctime(), flush=True)
+        while os.path.exists(PAUSE):
+            time.sleep(5)
+        print("GOES ON", time.ctime(), flush=True)
+
+
 def main():
     a = argparse.ArgumentParser(); a.add_argument("plan"); a.add_argument("--rounds", type=int, default=3)
     a.add_argument("--asks", default="prose,code,quote", help="which questions to ask")
@@ -89,8 +110,10 @@ def main():
     for n in range(a.first, a.first + a.rounds):
         with open(texts[n % len(texts)]) as f:
             text = f.read()
-        order = list(plan); random.shuffle(order)
+        done = finished(out, n) if a.out.startswith("final-") else set()
+        order = [k for k in plan if k not in done]; random.shuffle(order)
         for name in order:
+            wait_if_paused()
             subprocess.run(["podman", "rm", "-f", NAME], capture_output=True)
             try:
                 load = start(plan[name])

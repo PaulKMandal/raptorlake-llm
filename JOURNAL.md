@@ -382,3 +382,7 @@ Later, anywhere: `bench/analyse.py`, the report, tidying the patch, texts for up
   - **Lead 2, experts DOWN matrices:** at 32 instead of 20 GB/s they would save about 5.5 ms (7%). Look at the `MUL_MAT_ID_VEC` shader for q5_K and q6_K.
   - Order: membw with 1, 2, 4, 6, 10 threads; profile both models writing 64 tokens on a short text (BUILD=app, MAX_IN_FLIGHT=2); wall time per token against the sum; graphics clock and throttle flags while writing.
 - Writing on the processor after reading on graphics was already tried without gain (`LESSONS.md`); do not repeat it without a new reason.
+
+## ORDER from the user, 2026-12-31 evening (replaces earlier rules about 06:00)
+- Substantial gain found: validate it, then go straight on with the planned tests (shorter design). Do NOT pause by yourself: go on until the user says pause, probably about 06:00. No substantial gain: go on with turn 3.
+- Pause: `bench/pause.sh after` (finish the current run) or `now`. Go on: `bench/pause.sh go`, after a stop or restart `bench/go.sh TURN`.
