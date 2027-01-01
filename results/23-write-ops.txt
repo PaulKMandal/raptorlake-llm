@@ -84,3 +84,48 @@ cancelled: 0
  MOE_DOWN_SUM(type=iq4_xs,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=3,scale=0,w_layout=0): 253673 runs - 3.96 us/run - 120 kB/run - [1;34m 31.96 GB/s[0m
 cancelled: 0
 == GGML_VK_RM_KQ_INT=2
+ MUL_MAT(type_a=q6_K,type_b=f32,m=248320,n=1,k=2048,bs=[1,1],nr=[1,1],per=[0,1,2,3],k_v=0,o=1,src_overlap=0,m_v=0,pad=0,offset_a=0,scale_gran=0,scale_view=0): 99 runs - 26151.16 us/run - 1.02 GFLOP/run - [1;34m 38.89 GFLOPS[0m
+ MUL_MAT(type_a=q6_K,type_b=f32,m=248320,n=2,k=2048,bs=[1,1],nr=[1,1],per=[0,1,2,3],k_v=0,o=1,src_overlap=0,m_v=0,pad=0,offset_a=0,scale_gran=0,scale_view=0): 50 runs - 24153.20 us/run - 2.03 GFLOP/run - [1;34m 84.22 GFLOPS[0m
+ MUL_MAT(type_a=q6_K,type_b=f32,m=248320,n=3,k=2048,bs=[1,1],nr=[1,1],per=[0,1,2,3],k_v=0,o=1,src_overlap=0,m_v=0,pad=0,offset_a=0,scale_gran=0,scale_view=0): 66 runs - 28085.52 us/run - 3.05 GFLOP/run - [1;34m108.65 GFLOPS[0m
+ MOE_DOWN_SUM(type=q4_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=1,scale=0,w_layout=0): 261600 runs - 3.84 us/run - 24 kB/run - [1;34m 10.46 GB/s[0m
+ MOE_DOWN_SUM(type=q4_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=1,scale=0,w_layout=0): 270039 runs - 3.74 us/run - 24 kB/run - [1;34m 9.57 GB/s[0m
+ MOE_DOWN_SUM(type=q5_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=1,scale=0,w_layout=0): 269775 runs - 3.73 us/run - 24 kB/run - [1;34m 11.78 GB/s[0m
+ MOE_DOWN_SUM(type=q5_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=1,scale=0,w_layout=0): 270039 runs - 3.74 us/run - 24 kB/run - [1;34m 10.33 GB/s[0m
+ MOE_DOWN_SUM(type=q6_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=1,scale=0,w_layout=0): 269775 runs - 3.74 us/run - 24 kB/run - [1;34m 12.84 GB/s[0m
+ MOE_DOWN_SUM(type=q6_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=1,scale=0,w_layout=0): 270039 runs - 3.77 us/run - 24 kB/run - [1;34m 11.07 GB/s[0m
+ MOE_DOWN_SUM(type=iq4_xs,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=1,scale=0,w_layout=0): 269775 runs - 3.76 us/run - 24 kB/run - [1;34m 10.41 GB/s[0m
+ MOE_DOWN_SUM(type=iq4_xs,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=1,scale=0,w_layout=0): 270039 runs - 3.71 us/run - 24 kB/run - [1;34m 9.45 GB/s[0m
+ MOE_DOWN_SUM(type=q4_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=3,scale=0,w_layout=0): 253425 runs - 3.95 us/run - 184 kB/run - [1;34m 48.87 GB/s[0m
+ MOE_DOWN_SUM(type=q4_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=3,scale=0,w_layout=0): 253673 runs - 3.98 us/run - 120 kB/run - [1;34m 32.05 GB/s[0m
+ MOE_DOWN_SUM(type=q5_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=3,scale=0,w_layout=0): 253425 runs - 3.96 us/run - 184 kB/run - [1;34m 49.66 GB/s[0m
+ MOE_DOWN_SUM(type=q5_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=3,scale=0,w_layout=0): 261856 runs - 3.89 us/run - 120 kB/run - [1;34m 33.53 GB/s[0m
+ MOE_DOWN_SUM(type=q6_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=3,scale=0,w_layout=0): 253425 runs - 3.98 us/run - 184 kB/run - [1;34m 50.48 GB/s[0m
+ MOE_DOWN_SUM(type=q6_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=3,scale=0,w_layout=0): 253673 runs - 4.02 us/run - 120 kB/run - [1;34m 33.19 GB/s[0m
+ MOE_DOWN_SUM(type=iq4_xs,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=3,scale=0,w_layout=0): 261600 runs - 3.90 us/run - 184 kB/run - [1;34m 49.26 GB/s[0m
+ MOE_DOWN_SUM(type=iq4_xs,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=3,scale=0,w_layout=0): 261856 runs - 3.92 us/run - 120 kB/run - [1;34m 32.28 GB/s[0m
+cancelled: 0
+== GGML_VK_RM_KQ_INT=4
+ MUL_MAT(type_a=q6_K,type_b=f32,m=248320,n=1,k=2048,bs=[1,1],nr=[1,1],per=[0,1,2,3],k_v=0,o=1,src_overlap=0,m_v=0,pad=0,offset_a=0,scale_gran=0,scale_view=0): 99 runs - 22882.09 us/run - 1.02 GFLOP/run - [1;34m 44.45 GFLOPS[0m
+ MUL_MAT(type_a=q6_K,type_b=f32,m=248320,n=2,k=2048,bs=[1,1],nr=[1,1],per=[0,1,2,3],k_v=0,o=1,src_overlap=0,m_v=0,pad=0,offset_a=0,scale_gran=0,scale_view=0): 50 runs - 22469.40 us/run - 2.03 GFLOP/run - [1;34m 90.53 GFLOPS[0m
+ MUL_MAT(type_a=q6_K,type_b=f32,m=248320,n=3,k=2048,bs=[1,1],nr=[1,1],per=[0,1,2,3],k_v=0,o=1,src_overlap=0,m_v=0,pad=0,offset_a=0,scale_gran=0,scale_view=0): 66 runs - 23635.56 us/run - 3.05 GFLOP/run - [1;34m129.10 GFLOPS[0m
+ MOE_DOWN_SUM(type=q4_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=1,scale=0,w_layout=0): 261600 runs - 3.85 us/run - 24 kB/run - [1;34m 10.42 GB/s[0m
+ MOE_DOWN_SUM(type=q4_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=1,scale=0,w_layout=0): 270039 runs - 3.75 us/run - 24 kB/run - [1;34m 9.54 GB/s[0m
+ MOE_DOWN_SUM(type=q5_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=1,scale=0,w_layout=0): 269775 runs - 3.74 us/run - 24 kB/run - [1;34m 11.76 GB/s[0m
+ MOE_DOWN_SUM(type=q5_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=1,scale=0,w_layout=0): 270039 runs - 3.76 us/run - 24 kB/run - [1;34m 10.29 GB/s[0m
+ MOE_DOWN_SUM(type=q6_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=1,scale=0,w_layout=0): 269775 runs - 3.75 us/run - 24 kB/run - [1;34m 12.80 GB/s[0m
+ MOE_DOWN_SUM(type=q6_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=1,scale=0,w_layout=0): 278222 runs - 3.67 us/run - 24 kB/run - [1;34m 11.36 GB/s[0m
+ MOE_DOWN_SUM(type=iq4_xs,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=1,scale=0,w_layout=0): 277950 runs - 3.68 us/run - 24 kB/run - [1;34m 10.64 GB/s[0m
+ MOE_DOWN_SUM(type=iq4_xs,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=1,scale=0,w_layout=0): 278222 runs - 3.63 us/run - 24 kB/run - [1;34m 9.65 GB/s[0m
+ MOE_DOWN_SUM(type=q4_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=3,scale=0,w_layout=0): 261600 runs - 3.87 us/run - 184 kB/run - [1;34m 49.81 GB/s[0m
+ MOE_DOWN_SUM(type=q4_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=3,scale=0,w_layout=0): 261856 runs - 3.88 us/run - 120 kB/run - [1;34m 32.81 GB/s[0m
+ MOE_DOWN_SUM(type=q5_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=3,scale=0,w_layout=0): 261600 runs - 3.87 us/run - 184 kB/run - [1;34m 50.87 GB/s[0m
+ MOE_DOWN_SUM(type=q5_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=3,scale=0,w_layout=0): 261856 runs - 3.90 us/run - 120 kB/run - [1;34m 33.44 GB/s[0m
+ MOE_DOWN_SUM(type=q6_K,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=3,scale=0,w_layout=0): 253425 runs - 3.95 us/run - 184 kB/run - [1;34m 50.77 GB/s[0m
+ MOE_DOWN_SUM(type=q6_K,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=3,scale=0,w_layout=0): 253673 runs - 4.01 us/run - 120 kB/run - [1;34m 33.27 GB/s[0m
+ MOE_DOWN_SUM(type=iq4_xs,n_mats=256,n_used=8,m=2048,k=512,bias=0,n=3,scale=0,w_layout=0): 261600 runs - 3.88 us/run - 184 kB/run - [1;34m 49.48 GB/s[0m
+ MOE_DOWN_SUM(type=iq4_xs,n_mats=64,n_used=4,m=2048,k=1536,bias=0,n=3,scale=0,w_layout=0): 261856 runs - 3.91 us/run - 120 kB/run - [1;34m 32.41 GB/s[0m
+cancelled: 0
+== GGML_VK_DMMV_WG=2
+ MUL_MAT(type_a=q6_K,type_b=f32,m=248320,n=1,k=2048,bs=[1,1],nr=[1,1],per=[0,1,2,3],k_v=0,o=1,src_overlap=0,m_v=0,pad=0,offset_a=0,scale_gran=0,scale_view=0): 99 runs - 27378.01 us/run - 1.02 GFLOP/run - [1;34m 37.15 GFLOPS[0m
+ MUL_MAT(type_a=q6_K,type_b=f32,m=248320,n=2,k=2048,bs=[1,1],nr=[1,1],per=[0,1,2,3],k_v=0,o=1,src_overlap=0,m_v=0,pad=0,offset_a=0,scale_gran=0,scale_view=0): 50 runs - 27808.80 us/run - 2.03 GFLOP/run - [1;34m 73.15 GFLOPS[0m
+ MUL_MAT(type_a=q6_K,type_b=f32,m=248320,n=3,k=2048,bs=[1,1],nr=[1,1],per=[0,1,2,3],k_v=0,o=1,src_overlap=0,m_v=0,pad=0,offset_a=0,scale_gran=0,scale_view=0): 66 runs - 32362.56 us/run - 3.05 GFLOP/run - [1;34m 94.29 GFLOPS[0m
