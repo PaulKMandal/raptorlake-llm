@@ -508,3 +508,5 @@ Replaces every "hard stop" above. Queue: rounds and failed variants (`llm-final`
 - 2027-01-01 04:28: `bench/final2-turn3.sh graphics` has 12 runs now (newest llama.cpp, qwen36-iq4, long chat text added). End of all tests here about 07:25 on January 2 without pauses.
 
 - 2027-01-01 04:33: `llm-queue` (`bench/queue.sh start`, log `results/queue.log`) starts experiments 3 to 6 after the 237 runs. After `bench/pause.sh now`: `bench/go2.sh`, then `bench/queue.sh start`.
+
+- 2027-01-01 10:05: link check on the short chat text is off by +6.0 % (qwen36-iq4) and +6.3 % (lfm25) in writing for the unchanged old setup, reading within 2.5 %. Looked into: "C app as shipped, new Mesa", also unchanged, moved +3.0 % and -6.6 % on the same text. So it goes both ways and is no common drift. Speed went with the power drawn while writing (lfm25 old setup 18.6 -> 20.1 W, C 17.1 -> 15.1 W): a short reply lasts about 20 to 35 s, partly above 15 W on the short-term allowance, and how much of it is left differs from run to run. Replies are identical (same hash). Consequence: single short writing results can be off by about 6 %; compare averages over the six rounds only.
