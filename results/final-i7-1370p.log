@@ -373,3 +373,19 @@ write prose    C app as shipped, new Mesa               2.81 tok/s   2.81 to 2.8
 write prose    minus waiting                            2.51 tok/s   2.51 to 2.51  n=1
 write prose    minus attention fix                      2.47 tok/s   2.47 to 2.47  n=1
 Fri Jan  1 08:16:58 AM PST 2027 turn 2 of 6, qwen36-iq4 done
+FAIL A app as shipped: 0.00.059.105 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.121.110 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.122.923 I srv    load_model: loading model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.00.298.602 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.05.049.402 W llama_kv_cache: the V embeddings have different sizes across layers and FA is not enabled - padding V cache to 512
+ggml_vulkan: Device memory allocation of size 2147483648 failed.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.05.164.492 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 2277513472
+0.05.164.495 E graph_reserve: failed to allocate compute buffers
+0.05.166.213 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.05.166.217 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.166.220 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.166.223 E srv    load_model: failed to create_context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.166.233 I srv    operator(): operator(): cleaning up before exit...
+0.05.191.963 E srv  server_run_i: exiting due to model loading error
+
