@@ -49,3 +49,4 @@ write prose    minus large batches                     13.55 tok/s   13.55 to 13
 write prose    minus large batches and waiting         13.43 tok/s   13.43 to 13.43  n=1
 write prose    minus writing fixes                     12.59 tok/s   12.59 to 12.59  n=1
 PAUSED Fri Jan  1 04:04:58 2027
+{'chip': 1.52, 'cores': 0.67, 'graphics': 0.01, 'platform': 2.28}
