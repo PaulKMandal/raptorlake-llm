@@ -1,0 +1,100 @@
+# Freeze of 2027-01-01 01:07 (previous boot's journal, last lines). Setup running: D llama.cpp, graphics, qwen36-iq4, long round 0 (prose-long.txt), container started 00:56:41.
+# Journal ends at 01:07:19 with no shutdown; machine was frozen until a manual restart; booted again 02:08.
+# Graphics-driver cancellations in that boot, per minute:
+      4 2026-12-31T23:27
+      9 2026-12-31T23:28
+      7 2026-12-31T23:29
+     10 2026-12-31T23:30
+     11 2026-12-31T23:31
+     11 2026-12-31T23:32
+      9 2026-12-31T23:33
+      7 2026-12-31T23:34
+      2 2027-01-01T00:21
+      4 2027-01-01T00:23
+      6 2027-01-01T00:24
+      2 2027-01-01T00:25
+      1 2027-01-01T00:26
+      6 2027-01-01T00:27
+      2 2027-01-01T00:28
+      8 2027-01-01T00:46
+     11 2027-01-01T00:47
+      4 2027-01-01T00:48
+      2 2027-01-01T01:02
+      7 2027-01-01T01:03
+      8 2027-01-01T01:04
+     12 2027-01-01T01:05
+     12 2027-01-01T01:06
+      4 2027-01-01T01:07
+# Last 80 lines:
+2027-01-01T00:57:01-08:00 fedora llm-bench-server[138879]: 0.19.639.591 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2027-01-01T00:57:01-08:00 fedora llm-bench-server[138879]: 0.19.639.727 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+2027-01-01T00:57:09-08:00 fedora llm-bench-server[138879]: 0.27.525.774 I slot print_timing: id  0 | task 0 | prompt eval time =    3396.57 ms /    19 tokens (  178.77 ms per token,     5.59 tokens per second)
+2027-01-01T00:57:09-08:00 fedora llm-bench-server[138879]: 0.27.525.796 I slot print_timing: id  0 | task 0 |        eval time =    4489.38 ms /    32 tokens (  144.82 ms per token,     6.91 tokens per second)
+2027-01-01T00:57:09-08:00 fedora llm-bench-server[138879]: 0.27.525.799 I slot print_timing: id  0 | task 0 |       total time =    7885.96 ms /    51 tokens
+2027-01-01T00:57:09-08:00 fedora llm-bench-server[138879]: 0.27.525.814 I slot print_timing: id  0 | task 0 |    graphs reused =         31
+2027-01-01T00:57:09-08:00 fedora llm-bench-server[138879]: 0.27.525.817 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2027-01-01T00:57:09-08:00 fedora llm-bench-server[138879]: 0.27.525.904 I slot      release: id  0 | task 0 | stop processing: n_tokens = 50, truncated = 0
+2027-01-01T00:57:32-08:00 fedora llm-bench-server[138879]: 0.50.717.986 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2027-01-01T00:57:32-08:00 fedora llm-bench-server[138879]: 0.50.718.060 I slot launch_slot_: id  1 | task 34 | processing task, is_child = 0
+2027-01-01T00:57:44-08:00 fedora llm-bench-server[138879]: 1.02.454.404 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.08, t =  11.66 s / 175.68 tokens per second
+2027-01-01T00:58:09-08:00 fedora llm-bench-server[138879]: 1.27.332.598 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   4096, progress = 0.16, t =  36.54 s / 112.11 tokens per second
+2027-01-01T00:58:39-08:00 fedora llm-bench-server[138879]: 1.57.542.497 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   6144, progress = 0.24, t =  66.75 s / 92.05 tokens per second
+2027-01-01T00:59:16-08:00 fedora llm-bench-server[138879]: 2.35.095.785 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   8192, progress = 0.32, t = 104.30 s / 78.54 tokens per second
+2027-01-01T01:00:05-08:00 fedora llm-bench-server[138879]: 3.23.813.943 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  10240, progress = 0.40, t = 153.02 s / 66.92 tokens per second
+2027-01-01T01:00:48-08:00 fedora systemd[4279]: Started llm-push.service - [systemd-run] /usr/bin/nice -n 19 /home/user/llm-work/push-results.sh.
+2027-01-01T01:01:00-08:00 fedora CROND[139791]: (root) CMD (run-parts /etc/cron.hourly)
+2027-01-01T01:01:00-08:00 fedora run-parts[139794]: (/etc/cron.hourly) starting 0anacron
+2027-01-01T01:01:00-08:00 fedora anacron[139804]: Anacron started on 2027-01-01
+2027-01-01T01:01:00-08:00 fedora anacron[139804]: Normal exit (0 jobs run)
+2027-01-01T01:01:00-08:00 fedora run-parts[139806]: (/etc/cron.hourly) finished 0anacron
+2027-01-01T01:01:00-08:00 fedora CROND[139790]: (root) CMDEND (run-parts /etc/cron.hourly)
+2027-01-01T01:01:06-08:00 fedora llm-bench-server[138879]: 4.24.319.720 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  12288, progress = 0.48, t = 213.52 s / 57.55 tokens per second
+2027-01-01T01:02:18-08:00 fedora llm-bench-server[138879]: 5.36.520.272 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  14336, progress = 0.56, t = 285.72 s / 50.17 tokens per second
+2027-01-01T01:02:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9012!
+2027-01-01T01:02:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9014!
+2027-01-01T01:03:18-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9032!
+2027-01-01T01:03:18-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9034!
+2027-01-01T01:03:38-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9052!
+2027-01-01T01:03:38-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9050!
+2027-01-01T01:03:38-08:00 fedora llm-bench-server[138879]: 6.56.683.499 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  16384, progress = 0.64, t = 365.89 s / 44.78 tokens per second
+2027-01-01T01:03:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9070!
+2027-01-01T01:03:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9074!
+2027-01-01T01:03:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9072!
+2027-01-01T01:04:18-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9092!
+2027-01-01T01:04:18-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9090!
+2027-01-01T01:04:38-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:90b0!
+2027-01-01T01:04:38-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:90b4!
+2027-01-01T01:04:38-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:90b2!
+2027-01-01T01:04:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:90d0!
+2027-01-01T01:04:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:90ce!
+2027-01-01T01:04:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:90d2!
+2027-01-01T01:04:58-08:00 fedora llm-bench-server[138879]: 8.17.059.161 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.72, t = 446.26 s / 41.30 tokens per second
+2027-01-01T01:05:18-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:90ee!
+2027-01-01T01:05:19-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:90ec!
+2027-01-01T01:05:19-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:90f4!
+2027-01-01T01:05:19-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:90f2!
+2027-01-01T01:05:39-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9110!
+2027-01-01T01:05:39-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:910e!
+2027-01-01T01:05:39-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9114!
+2027-01-01T01:05:39-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9112!
+2027-01-01T01:05:59-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:912e!
+2027-01-01T01:05:59-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:912c!
+2027-01-01T01:05:59-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9134!
+2027-01-01T01:05:59-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9132!
+2027-01-01T01:06:19-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:914e!
+2027-01-01T01:06:19-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:914c!
+2027-01-01T01:06:19-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9154!
+2027-01-01T01:06:19-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9152!
+2027-01-01T01:06:19-08:00 fedora llm-bench-server[138879]: 9.37.500.917 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20480, progress = 0.80, t = 526.70 s / 38.88 tokens per second
+2027-01-01T01:06:39-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:916e!
+2027-01-01T01:06:39-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:916c!
+2027-01-01T01:06:39-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9174!
+2027-01-01T01:06:39-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9172!
+2027-01-01T01:06:59-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:918c!
+2027-01-01T01:06:59-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:918a!
+2027-01-01T01:06:59-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9194!
+2027-01-01T01:06:59-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:9192!
+2027-01-01T01:07:19-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:91ac!
+2027-01-01T01:07:19-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:91aa!
+2027-01-01T01:07:19-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:91b4!
+2027-01-01T01:07:19-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[138881]:91b2!
