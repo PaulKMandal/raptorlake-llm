@@ -57,10 +57,10 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 
 - 2026-12-31, second computer (the user's own i7-1370P laptop, 32 GB), decided before any run on it: all 540 runs with the same plan, texts, images, builds, kernel and package versions (`machines/`). Our settings stay as tuned on the first computer. One argument follows the processor, as in the app itself: "B app as shipped, processor" gets one thread per core. The skipping rule is applied separately, results are analysed separately and not averaged together. The power limits stay as the maker set them and are recorded.
 
-- 2026-12-31 21:35, during turn 2, decided by the user: the final tests pause after turn 3 of 6 for an investigation of writing speed, because tuning may not have levelled off. What raised the question: an estimate that writing uses less than half of the memory speed, and a phone that writes faster (not the results on the held-out texts). One lead did come from these results: a single draft token looks as good as two. The report must say so.
+- 2026-12-31 21:35, during turn 2, decided by the user: the final tests pause after turn 2 of 6 (first said: after turn 3) for an investigation of writing speed, because tuning may not have levelled off. What raised the question: an estimate that writing uses less than half of the memory speed, and a phone that writes faster (not the results on the held-out texts). One lead did come from these results: a single draft token looks as good as two. The report must say so.
   - Only tuning texts are used in the investigation.
-  - If our setup does not change: turns 4 to 6 follow unchanged, and all six turns are the data.
-  - If it changes: the final tests start again from turn 1 with the new setup and its own leave-one-out variants. Turns 1 to 3 are then reported as an earlier stage and not mixed in.
+  - If our setup does not change: turns 3 to 6 follow unchanged, and all six turns are the data.
+  - If it changes: the final tests start again from turn 1 with the new setup and its own leave-one-out variants. Turns 1 and 2 are then reported as an earlier stage and not mixed in.
   - Levelled off means: the largest remaining part could give less than 5% at best, or three ideas in a row gave less than 3%.
 
 ## Checklist before the first run

@@ -374,3 +374,4 @@ Later, anywhere: `bench/analyse.py`, the report, tidying the patch, texts for up
 - Rules for what happens with the final tests afterwards, and when to stop: `ABLATION.md`, changes after the start.
 - 15 against 20 W stays after the final tests; do not touch the limit before.
 - The second laptop: set up, but do NOT start its 540 runs until our setup is final.
+- 21:50: CHANGED by the user: the pause comes after turn 2 (about 22:55 tonight), script `~/llm-work/stop-after-turn2.sh`. Afterwards either pursue what the investigation finds (then final tests again from turn 1) or go on with turn 3: `bench/final.sh 2` as the service `llm-final` (see `bench/start-final.sh` for the command). No approval needed for either; tell the user which one and give a timetable.
