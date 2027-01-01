@@ -404,3 +404,8 @@
 ##### D llama.cpp, graphics, round 3
 1.02.883.596 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  10.96 s / 155.30 tokens per second
 1.05.098.464 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  13.17 s / 168.05 tokens per second
+##### D llama.cpp, processor, round 3
+1.23.394.712 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  41.06 s / 41.46 tokens per second
+1.37.848.421 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  55.51 s / 39.89 tokens per second
+##### minus waiting, round 3
+0.55.107.797 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =   6.13 s / 361.39 tokens per second
