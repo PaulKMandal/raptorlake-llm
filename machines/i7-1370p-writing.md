@@ -6,7 +6,7 @@ Read only, nothing changed. `results/i7-1370p-writing-limit.csv` logs everything
 - Two limit registers: the processor's own (MSR, `intel-rapl:0`) allows 55 W long-term; the memory-mapped one (`intel-rapl-mmio:0`) is 14 W long-term (window 128 s), 55 W short-term. The lower one applies, so about 14 W after two minutes of work.
 - Not lap mode: `dytc_lapmode` = 0. Platform profile `balanced` (choices low-power, balanced, performance), set by GNOME's Balanced mode through tuned-ppd.
 - Not thermald: it exits at boot on this laptop ("dytc_lapmode present: Thermald can't run on this platform").
-- Charger: the USB-C charger offers 5/9/15/20 V at 3 A (60 W). The USB-C driver reports the running contract as 5 V, 3 A (15 W); whether that is true or a reporting quirk is checked under load (battery draining or not).
+- Not the charger: the first charger offers 5/9/15/20 V at 3 A (60 W); the driver reported the contract as 5 V, 3 A. At 21:59:35 the owner swapped in another 60 W charger (same offers): the driver then reported 36.1 V, which USB-C does not have, so its voltage reading is unreliable. The limit stayed at 14 W with both chargers (`results/i7-1370p-writing-limit.csv`). The battery is full (100 %, "Not charging"), which ThinkPads report while on the charger.
 - The first laptop has the same kind of limit: `intel-rapl-mmio:0` long-term 15 W (`machines/framework-i5-1334u.txt`).
 - Most likely source: Lenovo's firmware (DYTC) sets the MMIO long-term limit for the platform profile; 14 W is its value for `balanced`. Not tested, since testing means switching the profile, which changes the limit.
 
