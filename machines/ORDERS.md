@@ -58,3 +58,5 @@ Round out turn 3 of the old tests completely on your side, for plain and newest 
 - **New: short code and chat texts.** Take the D and E entries unchanged from `bench/plans/final-MODEL-i7-1370p.json`, `--first 4 --rounds 2` with the three short texts as `--rotate`, `--out final2-turn3-short-MODEL-i7-1370p`. 16 runs for both models. `bench/final2-turn3.sh` shows how it is done here.
 - qwen36-iq4 on graphics on the long text stays out of this step because of the hang.
 - This laptop leaves out the newest llama.cpp on the processor in turn 3 (6 runs), so yours are the only ones.
+
+- 2027-01-01 04:21: this laptop does run the newest llama.cpp on the processor in turn 3 after all (owner). Nothing changes for you; your runs stay as ordered.

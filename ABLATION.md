@@ -111,6 +111,8 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 
 - 2027-01-01 04:20, decided by the user: on this laptop, turn 3 for the newest llama.cpp on the processor (6 runs) is left out; the i7 does it. In turns 1 and 2 it ran as fast as the pinned version here. So the newest version on the processor has turns 1 and 2 only on this laptop.
 
+- 2027-01-01 04:21, decided by the user: the six turn 3 runs of the newest llama.cpp on the processor are back in on this laptop (takes back the entry before). They stay unless the user removes them.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)
