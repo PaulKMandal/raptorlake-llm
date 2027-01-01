@@ -6,3 +6,11 @@
 1.18.050.871 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2003, progress = 1.00, t =  17.02 s / 117.72 tokens per second
 ##### minus second draft token, round 4
 1.25.124.168 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2003, progress = 1.00, t =  18.44 s / 108.63 tokens per second
+##### minus all draft tokens, round 4
+1.19.764.339 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2003, progress = 1.00, t =  20.49 s / 97.75 tokens per second
+##### minus large batches, round 4
+1.20.982.237 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1491, progress = 0.74, t =  16.91 s / 88.18 tokens per second
+1.26.605.727 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2003, progress = 1.00, t =  23.10 s / 86.73 tokens per second
+##### C app as shipped, new Mesa, round 4
+1.19.410.247 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   1491, progress = 0.74, t =  11.60 s / 128.53 tokens per second
+1.25.016.813 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2003, progress = 1.00, t =  17.24 s / 116.17 tokens per second
