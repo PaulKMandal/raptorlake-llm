@@ -61,3 +61,15 @@
 4.04.995.356 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.83, t = 193.31 s / 95.35 tokens per second
 4.33.848.906 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20123, progress = 0.91, t = 222.16 s / 90.58 tokens per second
 5.11.255.356 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  22167, progress = 1.00, t = 259.57 s / 85.40 tokens per second
+##### Full, round 1
+1.10.220.747 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.09, t =  11.26 s / 181.94 tokens per second
+1.23.237.900 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   4096, progress = 0.18, t =  24.27 s / 168.74 tokens per second
+1.40.527.811 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   6144, progress = 0.28, t =  41.56 s / 147.82 tokens per second
+1.58.708.887 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   8192, progress = 0.37, t =  59.74 s / 137.12 tokens per second
+2.18.297.784 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  10240, progress = 0.46, t =  79.33 s / 129.08 tokens per second
+2.40.239.098 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  12288, progress = 0.55, t = 101.27 s / 121.33 tokens per second
+3.02.944.917 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  14336, progress = 0.65, t = 123.98 s / 115.63 tokens per second
+3.27.120.487 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  16384, progress = 0.74, t = 148.16 s / 110.59 tokens per second
+3.57.206.609 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.83, t = 178.24 s / 103.41 tokens per second
+4.23.521.184 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20123, progress = 0.91, t = 204.56 s / 98.37 tokens per second
+4.55.915.420 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  22167, progress = 1.00, t = 236.95 s / 93.55 tokens per second
