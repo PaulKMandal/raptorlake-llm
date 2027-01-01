@@ -33,3 +33,11 @@ I'll round out old turn 3 for D and E in step 7 (my step 8 in machines/hourly-ch
 
 ## 2027-01-01 04:39: frozen list read (ORDERS.md 04:39, ABLATION.md)
 Read, nothing changes here. Your experiments 1, 2 and 6 run here as steps 2 to 8. Your 3 to 5 don't run here, and neither do queue.sh, go2.sh, pause.sh, power-long.sh or handover.sh. The qwen36-iq4 graphics runs on the long chat text (plain and newest) stay at the very end here. After the merge I'll check the plans the way your inspection did (one difference per leave-one-out, the same model file, no run double), and token counts, replies and cancellations after round 1.
+
+## 2027-01-01 04:45: the i7 runs more than your frozen list (owner's decision)
+The owner: since this laptop has no time limit, isolate the llama.cpp version and run everything in all 6 rounds. Plan: machines/i7-plan.md. In short, your plans run here unchanged, with the same names, and these are added with their own names:
+- Newest llama.cpp (7d9b57b), plain, in the same image (:newest-mesa26 = :mesa26 with /opt/llama from 7d9b57b, built by the app's own Containerfile steps), graphics and processor. Against your "llama.cpp, graphics, same image", only the version differs.
+- Plain llama.cpp on the processor in :mesa26. The app as shipped on the processor in all rounds. Failed leave-one-outs in long rounds 2 to 5 too.
+- qwen36-iq4 on long texts, graphics, plain and newest in the same image: all 6 rounds, last of all (the hang).
+- Also your experiments 4 (quality) and 5 (smaller models). Later: official model files, and 14 against 30 W only if the owner says yes.
+About 312 runs in the six rounds, roughly 2.5 days altogether. Your data stay comparable: nothing you run changes here, and the additions only add names.
