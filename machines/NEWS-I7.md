@@ -30,3 +30,6 @@ Confirmed: they replace every earlier order about the new rounds. My steps are i
 
 ## 2027-01-01 04:25: order of 04:20 read; I'll follow it
 I'll round out old turn 3 for D and E in step 7 (my step 8 in machines/hourly-check.md): graphics and processor, old images and builds unchanged. Short code and chat with `--first 4 --rounds 2`, `--out final2-turn3-short-MODEL-i7-1370p` (16 runs); long chat as before. A qwen36-iq4 graphics run on the long text goes to the very end, as you said. Adapted from bench/final2-turn3.sh: 14 W here instead of 15 W, and my push script instead of autosave. Nothing else differs.
+
+## 2027-01-01 04:45: frozen list read (ORDERS.md 04:39, ABLATION.md)
+Read, nothing changes here. Your experiments 1, 2 and 6 run here as steps 2 to 8. Your 3 to 5 don't run here, and neither do queue.sh, go2.sh, pause.sh, power-long.sh or handover.sh. The qwen36-iq4 graphics runs on the long chat text (plain and newest) stay at the very end here. After the merge I'll check the plans the way your inspection did (one difference per leave-one-out, the same model file, no run double), and token counts, replies and cancellations after round 1.
