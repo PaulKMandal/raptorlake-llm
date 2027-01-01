@@ -482,3 +482,13 @@ The owner's priority: this laptop must work properly when it is handed to its us
 - Hard stop for tests: **06:00** (set by the owner, 2027-01-01 03:47; I had written 05:00). Don't start one that can't finish by then; the six moved runs go first, then Gemma, then Qwen3.5.
 - Right after the last test, at 06:00 at the latest: stop what I started (`llm-awake`, `llm-autosave.timer`, waiting services), limit at 15 W, push, ask each model one question through the live app, then `bench/handover.sh` until every line says ok.
 - The live app keeps its version (`:tuned`) unless the owner decides otherwise.
+
+### 2027-01-01 04:06 Current queue (replaces the earlier ones)
+
+1. `llm-final` = `bench/final2-rounds.sh`: six rounds with the originals, then the variants that failed before (237 runs). `llm-failed-wait` and `llm-plain-wait` are stopped, no longer needed. Pause with `bench/pause.sh`, go on with `bench/go2.sh`.
+2. 15 against 20 W on a long tuning text, about 12 runs; then the limit must read 15000000.
+3. Larger perplexity comparison, with `bench/small-get.sh` at the same time.
+4. `bench/small.sh` (MiniCPM5, Qwen3.5-9B, Gemma 4 E4B), done about 04:35 on January 2. If time is short: leave out Gemma, then Qwen3.5, then MiniCPM5.
+5. Hard stop 06:00, then the handover steps and `bench/handover.sh`.
+
+Not run here: `bench/final2-late.sh` (six moved runs; i7 only).
