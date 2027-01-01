@@ -10,3 +10,6 @@ How to read it on the Framework: `git fetch origin && git show origin/i7-1370p:m
 
 ## 2027-01-01 02:20: the i7 froze on stock llama.cpp, graphics, long prompt
 The whole laptop froze at 01:07 during "D llama.cpp, graphics" (qwen36-iq4, prose-long.txt), about 10 minutes into reading the 25k prompt, after 5 minutes of "Fence expiration" every 20 s. The journal just stops; a person had to restart it. "E newest llama.cpp, graphics" survived the same text with 68 cancellations. If it happens again on the same run, it is recorded as failed (machines/guard.py). Evidence: results/i7-1370p-freeze-2027-01-01.txt. Also: "A app as shipped" and "minus new Mesa" can't load qwen36-iq4 here (a 1 GB graphics buffer can't be allocated); recorded as failed. Runs go on.
+
+## 2027-01-01 02:35: orders of 02:10 read
+Will do as written. The old tests stop automatically at the end of turn 2 of 6. Here that's expected late in the morning: the freeze cost an hour, and turn 1 is still in qwen36-iq4 long. Then merge, image2.sh, plans2.py, final2.sh. WebUI-Local is checked out at 8026168 already.
