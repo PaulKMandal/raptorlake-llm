@@ -17,3 +17,17 @@ write prose    minus attention fix                      7.90 tok/s   7.90 to 7.9
 write prose    minus flash attention                    7.73 tok/s   7.73 to 7.73  n=1
 write prose    minus all draft tokens                   7.51 tok/s   7.51 to 7.51  n=1
 write prose    minus writing fixes                      7.35 tok/s   7.35 to 7.35  n=1
+read           minus all draft tokens                  64.93 tok/s   64.93 to 64.93  n=1
+read           Full                                    64.83 tok/s   64.83 to 64.83  n=1
+read           minus second draft token                64.81 tok/s   64.81 to 64.81  n=1
+read           minus writing fixes                     64.73 tok/s   64.73 to 64.73  n=1
+read           minus flash attention                   60.94 tok/s   60.94 to 60.94  n=1
+read           minus large batches                     55.48 tok/s   55.48 to 55.48  n=1
+read           minus large batches and waiting         55.19 tok/s   55.19 to 55.19  n=1
+write prose    Full                                     5.95 tok/s   5.95 to 5.95  n=1
+write prose    minus large batches                      5.77 tok/s   5.77 to 5.77  n=1
+write prose    minus second draft token                 5.67 tok/s   5.67 to 5.67  n=1
+write prose    minus large batches and waiting          5.51 tok/s   5.51 to 5.51  n=1
+write prose    minus writing fixes                      5.09 tok/s   5.09 to 5.09  n=1
+write prose    minus all draft tokens                   4.61 tok/s   4.61 to 4.61  n=1
+write prose    minus flash attention                    2.73 tok/s   2.73 to 2.73  n=1
