@@ -375,3 +375,23 @@
 ##### minus new Mesa, round 3
 1.41.603.522 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =    170, progress = 0.08, t =  51.07 s / 3.33 tokens per second
 3.57.714.039 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t = 187.18 s / 11.83 tokens per second
+##### minus flash attention, round 3
+0.54.822.968 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =    170, progress = 0.08, t =   3.36 s / 50.59 tokens per second
+1.07.020.169 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  15.56 s / 142.31 tokens per second
+##### minus large batches and waiting, round 3
+1.01.243.536 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  12.53 s / 135.84 tokens per second
+1.03.709.654 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  15.00 s / 147.64 tokens per second
+##### E newest llama.cpp, processor, round 3
+1.20.821.050 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1702, progress = 0.77, t =  41.68 s / 40.84 tokens per second
+1.35.271.440 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   2214, progress = 1.00, t =  56.13 s / 39.44 tokens per second
+##### A app as shipped, round 3
+0.06.461.215 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 2277513472
+0.06.461.225 E graph_reserve: failed to allocate compute buffers
+0.06.467.894 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.06.467.902 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.06.467.909 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.06.467.916 E srv    load_model: failed to create_context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.06.469.885 E srv  server_run_i: exiting due to model loading error
+##### E newest llama.cpp, graphics, round 3
+1.04.643.845 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1702, progress = 0.77, t =  11.05 s / 154.07 tokens per second
+1.06.862.418 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   2214, progress = 1.00, t =  13.27 s / 166.90 tokens per second
