@@ -457,3 +457,11 @@ Third candidate: gate+up of the experts in qwen36-iq4 (iq3_s), 57 of 315 ms per 
 `results/27-write-gateup.txt` (ms per check step of 3 tokens, short text): iq3_s gate and up 56.5 as it is, 809 with the fused kernel (780 with 16 lanes), 53.6 with the float shader instead of the integer one (but q3_K gets slower in draft steps). Correct but rejected: the original limits hold here too.
 The 16-lane down+sum step also helps this model: iq4_xs 25.3 instead of 34.9 ms per check step.
 Next, `bench/write-iq3s.sh`: every workgroup (8 lanes, 8 rows) first copies a 512-entry table, 64 loads per lane, about as much as the rows themselves need. Try 16 and 32 rows and 32 lanes.
+
+### 2027-01-01 01:10 Third fix, attention closed, code frozen for the deciding run
+
+- **Third fix:** iq3_s expert gate and up, integer shader with 32 instead of 8 lanes per workgroup (fewer loads per lane for its 512-entry table): 56.5 to 33.4 ms per check step of 3 tokens. 16 and 32 rows are far slower (108, 301), 4 rows 37.8.
+- **Attention for writing, closed.** Widths and block shapes in `results/29-fa-width.txt`. 16 x 16 threads looked 23 % faster but FAILED 56 of 116 checks: with enforced subgroups and a row split, the threads of one row must be exactly one subgroup, or the rest of the row is dropped. All valid settings are slower than the default. LESSON: check correctness before believing a speed-up; a kernel that skips work is fast.
+- **Level reached:** what is left offers under 5 % each by estimate (q8_0 matrices at 25 to 27 GB/s, iq4_xs down at about 20), except attention with 3 queries, where every idea tried has failed.
+- **Patch:** `patches/llama-intel-writing.patch` on top of `llama-intel-attention.patch`, test cases in `llama-intel-writing-tests.patch`. About 20 lines, only for Intel integrated graphics. Three changes: q6_K matrix-vector (4 rows, float for one column), down+sum with 16 lanes, iq3_s with 32.
+- Running: `bench/decide.sh` (checks, `results/30-*`: short and long tuning text, one and two draft tokens, perplexity fed 1 and 3 tokens at a time). If good: image, end-to-end check, new plans, shorter design, orders for the i7.

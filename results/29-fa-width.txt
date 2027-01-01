@@ -33,3 +33,13 @@ checks: [FLASH_ATTN_EXT] ERR = 0.538159516 > 0.000500000   FLASH_ATTN_EXT(hsk=25
 [FLASH_ATTN_EXT] ERR = 0.560117486 > 0.000500000   FLASH_ATTN_EXT(hsk=256,hsv=256,nh=4,nr23=[1,1],kv=512,nb=3,mask=1,sinks=1,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,per
 [FLASH_ATTN_EXT] ERR = 0.533990544 > 0.000500000   FLASH_ATTN_EXT(hsk=256,hsv=256,nh=4,nr23=[1,1],kv=1024,nb=3,mask=1,sinks=1,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,pe
 [FLASH_ATTN_EXT] ERR = 0.772356669 > 0.000500000   FLASH_ATTN_EXT(hsk=256,hsv=256,nh=4,nr23=[4,1],kv=512,nb=1,mask=1,sinks=1,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,per
+### Fri Jan  1 01:04:18 AM PST 2027
+none: hs256 nb1 4337.29us; hs256 nb3 12414.53us;
+32,8,1/8,8,32: hs256 nb1 11114.98us; hs256 nb3 33681.10us;
+16,8,1/8,8,32: hs256 nb1 5745.25us; hs256 nb3 15840.76us;
+16,8,1/8,8,64: hs256 nb1 6146.51us; hs256 nb3 19540.84us;
+32,4,0/8,8,64: hs256 nb1 4962.31us; hs256 nb3 15989.17us;
+32,8,0/8,8,64: hs256 nb1 6319.75us; hs256 nb3 20192.25us;
+32,4,1/8,4,32: hs256 nb1 28558.41us; hs256 nb3 84631.37us;
+16,16,1/8,1,64: hs256 nb1 19666.69us; hs256 nb3 48442.17us;
+### INVALID above: all lines with enforced subgroups (third number 1) where the number of subgroups differs from the row split (8): 16,16 / 16,32 / 16,64 / 8,16 / 8,32 / 8,64 / 32,4, and "new default". They skip part of each row (56 of 116 checks fail). Valid settings are all slower than the default.
