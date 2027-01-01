@@ -373,3 +373,31 @@ ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
 0.01.165.805 E srv  server_run_i: exiting due to model loading error
 
 INVALID minus waiting, prose: the driver cancelled work 58 times; reply starts '\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+read           minus waiting                           92.05 tok/s   92.05 to 92.05  n=1
+read           Full                                    67.96 tok/s   67.96 to 67.96  n=1
+read           minus second draft token                67.89 tok/s   67.89 to 67.89  n=1
+read           minus all draft tokens                  67.61 tok/s   67.61 to 67.61  n=1
+read           minus flash attention                   63.80 tok/s   63.80 to 63.80  n=1
+read           minus large batches                     56.18 tok/s   56.18 to 56.18  n=1
+read           minus large batches and waiting         55.96 tok/s   55.96 to 55.96  n=1
+read           C app as shipped, new Mesa              52.96 tok/s   52.96 to 52.96  n=1
+read           E newest llama.cpp, graphics            31.19 tok/s   31.19 to 31.19  n=1
+read           D llama.cpp, graphics                   31.10 tok/s   31.10 to 31.10  n=1
+read           minus attention fix                     26.61 tok/s   26.61 to 26.61  n=1
+read           B app as shipped, processor             18.46 tok/s   18.46 to 18.46  n=1
+read           D llama.cpp, processor                  16.63 tok/s   16.63 to 16.63  n=1
+read           E newest llama.cpp, processor           16.61 tok/s   16.61 to 16.61  n=1
+write prose    minus second draft token                 4.93 tok/s   4.93 to 4.93  n=1
+write prose    E newest llama.cpp, graphics             4.66 tok/s   4.66 to 4.66  n=1
+write prose    minus large batches and waiting          4.63 tok/s   4.63 to 4.63  n=1
+write prose    minus large batches                      4.62 tok/s   4.62 to 4.62  n=1
+write prose    Full                                     4.51 tok/s   4.51 to 4.51  n=1
+write prose    D llama.cpp, graphics                    4.37 tok/s   4.37 to 4.37  n=1
+write prose    minus all draft tokens                   3.95 tok/s   3.95 to 3.95  n=1
+write prose    B app as shipped, processor              3.33 tok/s   3.33 to 3.33  n=1
+write prose    E newest llama.cpp, processor            2.71 tok/s   2.71 to 2.71  n=1
+write prose    D llama.cpp, processor                   2.70 tok/s   2.70 to 2.70  n=1
+write prose    minus flash attention                    2.67 tok/s   2.67 to 2.67  n=1
+write prose    C app as shipped, new Mesa               2.24 tok/s   2.24 to 2.24  n=1
+write prose    minus attention fix                      2.00 tok/s   2.00 to 2.00  n=1
+write prose    minus waiting                            1.99 tok/s   1.99 to 1.99  n=1
