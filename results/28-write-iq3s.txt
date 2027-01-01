@@ -14,3 +14,18 @@
     0.77 ms  MUL_MAT_ID_VEC q3_K m=512 n=8 k=2048 n_expert=256
 ## 11 steps of this kind, 171.9 ms each
    33.42 ms  MUL_MAT_ID_VEC iq3_s m=512 n=8 k=2048 n_expert=256 batch=3
+== GGML_VK_ID_WG=2 GGML_VK_RM_IQ3S_ID=16 | tokens 334 read 36.4 cancelled: 0
+## 24 steps of this kind, 17.7 ms each
+    0.75 ms  MUL_MAT_ID_VEC q3_K m=512 n=8 k=2048 n_expert=256
+## 11 steps of this kind, 228.6 ms each
+   89.87 ms  MUL_MAT_ID_VEC iq3_s m=512 n=8 k=2048 n_expert=256 batch=3
+== GGML_VK_ID_WG=2 GGML_VK_RM_IQ3S_ID=32 | tokens 334 read 35.5 cancelled: 0
+## 24 steps of this kind, 19.7 ms each
+    0.76 ms  MUL_MAT_ID_VEC q3_K m=512 n=8 k=2048 n_expert=256
+## 11 steps of this kind, 365.3 ms each
+  223.01 ms  MUL_MAT_ID_VEC iq3_s m=512 n=8 k=2048 n_expert=256 batch=3
+== A=1 | tokens 334 read 37.0 cancelled: 0
+## 24 steps of this kind, 17.7 ms each
+    0.76 ms  MUL_MAT_ID_VEC q3_K m=512 n=8 k=2048 n_expert=256
+## 11 steps of this kind, 195.0 ms each
+   56.45 ms  MUL_MAT_ID_VEC iq3_s m=512 n=8 k=2048 n_expert=256 batch=3
