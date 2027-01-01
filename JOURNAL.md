@@ -396,3 +396,12 @@ Later, anywhere: `bench/analyse.py`, the report, tidying the patch, texts for up
 - CHANGED: the i7 does not wait. It does `machines/WRITING.md` first (about 2 hours), then goes on with the 540 runs by itself. News for it goes into `machines/ORDERS.md` on main; if our setup changes, write there what to build and which runs follow.
 - `patches/src-app.patch` had never been committed (no `src-app.base`, so autosave skipped it), found by the session on the i7. Now saved as `patches/llama-intel-attention.patch` (as in the app) and `llama-intel-attention-tests.patch` (the added test cases); together identical to `~/llm-work/src-app`.
 - News from the i7 session: `machines/NEWS-I7.md` on branch `i7-1370p` (`git fetch origin && git show origin/i7-1370p:machines/NEWS-I7.md`). The user wants it read about once an hour and before any memory optimization. Our news for it: `machines/ORDERS.md` on main. Neither writes to the other's branch.
+
+### 2026-12-31 22:26 Writing: what the i7 found, and the first candidates
+
+Turn 2 is still running, so nothing heavy has run for this yet. From the i7's news: writing is mostly held back by power (to be checked here at 15 and 20 W), and two graphics steps read memory well below what the chip manages.
+
+1. `qwen36-iq4`, output layer (q6_K, 248320 x 2048). In the profile here (long text, draft of two): 24.2 of 31.1 ms per draft step and 31.6 of 315 ms per check step. That is about 80 of 380 ms per cycle, more than the 10 to 12% first estimated.
+2. `lfm25`, expert down projection with the sum (q5_K).
+
+`~/llm-work/src-write` is the app's source plus switches (environment variables) for both steps: integer or float version, rows per group, group size, subgroup size. `bench/write-ops.sh` times them. Not built or run yet. `bench/membw.c` is the i7's corrected version, `bench/opbw.py` and `bench/writephase.py` are also from there.
