@@ -57,3 +57,7 @@ write prose    C app as shipped, new Mesa               5.30 tok/s   5.30 to 5.3
 read           C app as shipped, new Mesa              52.18 tok/s   52.18 to 52.18  n=1
 write prose    C app as shipped, new Mesa               2.07 tok/s   2.07 to 2.07  n=1
 /home/fedoraframework/bin/raptorlake-llm: b32c62c pushed
+read           llama.cpp, graphics, same image        121.23 tok/s   121.23 to 121.23  n=1
+read           C app as shipped, new Mesa             120.05 tok/s   120.05 to 120.05  n=1
+write prose    llama.cpp, graphics, same image         11.63 tok/s   11.63 to 11.63  n=1
+write prose    C app as shipped, new Mesa              11.42 tok/s   11.42 to 11.42  n=1
