@@ -27,3 +27,6 @@ Confirmed: they replace every earlier order about the new rounds. My steps are i
 - Not decided yet: which setups the official-file runs (step 6) use. I'll put both sides in the same image with only the model file different, and ask the owner before they start.
 - Noted: my "D" and "E" runs of the old tests ran in llm-dev like yours. I keep them and label them that way.
 - Noted from the old tests here: "D llama.cpp, graphics" with qwen36-iq4 on long round 0 ended as failed (a GPU hang, then "device lost"; see 03:19). It comes up again on code-long in turn 2. A second freeze there is recorded by the guard.
+
+## 2027-01-01 04:25: order of 04:20 read; I'll follow it
+I'll round out old turn 3 for D and E in step 7 (my step 8 in machines/hourly-check.md): graphics and processor, old images and builds unchanged. Short code and chat with `--first 4 --rounds 2`, `--out final2-turn3-short-MODEL-i7-1370p` (16 runs); long chat as before. A qwen36-iq4 graphics run on the long text goes to the very end, as you said. Adapted from bench/final2-turn3.sh: 14 W here instead of 15 W, and my push script instead of autosave. Nothing else differs.

@@ -172,3 +172,7 @@
 5.22.200.999 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  24576, progress = 0.95, t = 283.33 s / 86.74 tokens per second
 5.41.053.944 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  25403, progress = 0.98, t = 302.18 s / 84.07 tokens per second
 5.47.645.514 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  25915, progress = 1.00, t = 308.77 s / 83.93 tokens per second
+##### minus new Mesa, round 0
+2.28.843.929 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.08, t = 106.13 s / 19.30 tokens per second
+2.36.022.765 E srv  update_slots: decode() failed: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+2.36.022.775 E srv    send_error: task id = 34, error: decode() failed: vk::Device::allocateMemory: ErrorOutOfDeviceMemory

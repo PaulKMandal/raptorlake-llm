@@ -10,7 +10,10 @@ Owner's instructions of 2026-12-31 ~22:00 apply; stop only for things that truly
    5. Point llm-final.service's ExecStart at `machines/final2-rounds.sh i7-1370p` (keep ExecStartPre guard.py boot), daemon-reload, enable, start. Within a few minutes check that ~/llm-work/running.json names the new plan's runs.
    6. After round 1: link check ("minus writing fixes" of round 1 against "Full" of turns 1 and 2 on the same text; limit 3 %). Report it in the news.
    7. When final2-rounds.sh is done: the official-file runs (log 02:45). Both sides must be in the same kind of image, with only the model file different. The owner still has to choose the setups; ask if nothing is decided by then.
-   8. Then the D and E runs on the long chat text: `final2-long-box-late-*`, `--rounds 1 --first 2`, `--out final2-long-box-MODEL-i7-1370p`.
+   8. Then round out old turn 3 for D and E (ORDERS.md 03:45 and 04:20), old images and builds unchanged, as bench/final2-turn3.sh does, but on this laptop: graphics and processor, both D and E, 14 W, no 15 W check, no autosave (use machines/push-results.sh).
+      - Short code and chat: the D and E entries unchanged from bench/plans/final-MODEL-i7-1370p.json, `--first 4 --rounds 2`, the three short texts as --rotate, `--out final2-turn3-short-MODEL-i7-1370p`. 16 runs for both models. E on the processor runs only here.
+      - Long chat: `final2-long-box-late-MODEL-i7-1370p.json`, `--rounds 1 --first 2`, `--out final2-long-box-MODEL-i7-1370p`. A qwen36-iq4 graphics run among them (the hang) goes to the end, just before step 9.
+      Run it as llm-final with the guard, and push before each long qwen36-iq4 graphics run.
    9. Last of all, with everything pushed: `bench/plans/final2-plain-qwen36-iq4.json`, `--rounds 3`, `--out final2-long-qwen36-iq4-i7-1370p`. First make sure guard.py recognises the run. A second freeze or "device lost" is the result: no more tries.
    No tuning, no change of power limits, and failures are recorded, never repeated. Log each step in machines/i7-1370p-log.md and post to machines/NEWS-I7.md.
 4. Commit and push to i7-1370p (never main).
