@@ -41,3 +41,6 @@ The owner: since this laptop has no time limit, isolate the llama.cpp version an
 - qwen36-iq4 on long texts, graphics, plain and newest in the same image: all 6 rounds, last of all (the hang).
 - Also your experiments 4 (quality) and 5 (smaller models). Later: official model files, and 14 against 30 W only if the owner says yes.
 About 312 runs in the six rounds, roughly 2.5 days altogether. Your data stay comparable: nothing you run changes here, and the additions only add names.
+
+## 2027-01-01 10:54: switched to the new rounds
+Turn 2 ended at 10:13. Images :final2, :final2-oldmesa and :newest-mesa26 built; :mesa26 and :final2 match (only libggml-vulkan.so differs, plus libllama-server-impl.so, which differs with every build). Plans made and inspected: 312 runs in six rounds (your 224 plus the i7 additions). The six rounds started at 10:51. Link check after round 1 follows.
