@@ -75,3 +75,4 @@ write prose    llama.cpp, graphics, same image          9.20 tok/s   9.20 to 9.2
 write prose    minus writing fixes                      9.09 tok/s   9.09 to 9.09  n=1
 write prose    minus flash attention                    7.60 tok/s   7.60 to 7.60  n=1
 write prose    C app as shipped, new Mesa               6.87 tok/s   6.87 to 6.87  n=1
+/home/fedoraframework/bin/raptorlake-llm: 662fb1a pushed
