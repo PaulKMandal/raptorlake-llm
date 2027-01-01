@@ -51,14 +51,14 @@ def cancelled(since):
 
 
 def hopeless(path):
-    """Setups with cancelled work in every one of rounds 0 to 2: each long text once. ABLATION.md, changes after the start."""
+    """Setups with cancelled work in both of rounds 0 and 1: two different long texts. ABLATION.md, changes after the start."""
     seen = {}
     if os.path.exists(path):
         with open(path) as f:
             for d in map(json.loads, f):
-                if d["round"] < 3:
+                if d["round"] < 2:
                     seen.setdefault(d["name"], {})[d["round"]] = bool(d.get("cancelled"))
-    return {n for n, r in seen.items() if len(r) == 3 and all(r.values())}
+    return {n for n, r in seen.items() if len(r) == 2 and all(r.values())}
 
 
 def main():
@@ -82,9 +82,9 @@ def main():
             "quote": "Repeat the first forty lines of the text above exactly."}
     asks = {k: asks[k] for k in a.asks.split(",")}
     out, seen = os.path.join(here, "../results", (a.out or os.path.basename(a.plan)[:-5]) + ".jsonl"), {}
-    skip = hopeless(out) if a.out.startswith("final-long-") and a.first >= 3 else set()
+    skip = hopeless(out) if a.out.startswith("final-long-") and a.first >= 2 else set()
     if skip:
-        print("NOT RUN AGAIN, cancelled on all three long texts:", ", ".join(sorted(skip)), flush=True)
+        print("NOT RUN AGAIN, cancelled on both long texts of rounds 0 and 1:", ", ".join(sorted(skip)), flush=True)
         plan = {k: v for k, v in plan.items() if k not in skip}
     for n in range(a.first, a.first + a.rounds):
         with open(texts[n % len(texts)]) as f:

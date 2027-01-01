@@ -375,3 +375,4 @@ Later, anywhere: `bench/analyse.py`, the report, tidying the patch, texts for up
 - 15 against 20 W stays after the final tests; do not touch the limit before.
 - The second laptop: set up, but do NOT start its 540 runs until our setup is final.
 - 21:28: CHANGED by the user: the pause comes after turn 2 (about 22:55 tonight), script `~/llm-work/stop-after-turn2.sh`. Afterwards either pursue what the investigation finds (then final tests again from turn 1) or go on with turn 3: `bench/final.sh 2` as the service `llm-final` (see `bench/start-final.sh` for the command). No approval needed for either; tell the user which one and give a timetable.
+- 21:45: the user agreed to a shorter design if our setup changes, and to dropping garbage runs: see `ABLATION.md`. Deadline on this laptop: 06:00 on January 2. Investigation until 06:30 on January 1 at the latest; if nothing is found, turn 3 should start by about 01:30.

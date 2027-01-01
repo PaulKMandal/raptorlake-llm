@@ -63,6 +63,13 @@ Optimizations can depend on each other (large batches need the waiting). Where r
   - If it changes: the final tests start again from turn 1 with the new setup and its own leave-one-out variants. Turns 1 and 2 are then reported as an earlier stage and not mixed in.
   - Levelled off means: the largest remaining part could give less than 5% at best, or three ideas in a row gave less than 3%.
 
+- 2026-12-31 21:45, decided with the user during turn 2, before any result of a changed setup:
+  - Setups with cancelled work in both of the first two long rounds (two different texts) are not run on long texts again. This replaces the rule with three texts. They are reported as failed 2 of 2. Their short runs stay.
+  - **Shorter design, used if our setup changes** (this laptop is free until 06:00 on January 2): new setup and all leave-one-out variants that work: 6 long rounds (each text twice) and 6 short rounds. Out-of-the-box setups: 1 new long round with the third text, which with turns 1 and 2 makes each long text once; short rounds until each text was used once. Every new round also contains the finished setup of turns 1 and 2, which is the new setup minus the new improvement.
+  - That setup is the check for joining old and new data: if its speeds on the same text differ from turns 1 and 2 by more than 3%, the out-of-the-box setups are run again on all texts.
+  - If time runs out, whole rounds are cut (6 long rounds to 3, each text once), never single setups because of their results.
+  - The unequal numbers of runs are stated in the report; each comparison is paired within rounds.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)
