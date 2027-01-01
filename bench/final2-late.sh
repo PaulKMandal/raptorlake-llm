@@ -7,6 +7,7 @@ list(){ podman image inspect -f 'localhost/llm-dev {{.Id}}' localhost/llm-dev; f
   sha256sum bench/plans/final2-long-box-late-qwen36-iq4.json bench/plans/final2-long-box-late-lfm25.json; (cd ~/llm-work/heldout && sha256sum chat-long.txt); (cd ~/.local/share/webui-local/models && stat -c '%n %s %Y' qwen3.6-iq4/*.gguf lfm2.5/*.gguf); }
 case $1 in
 freeze) [ ! -e $F ] || { echo "already frozen"; exit 1; }; list >$F; wc -l $F;;
+check) list | diff $F - >/dev/null && echo "nothing changed since the freeze" || { echo "CHANGED SINCE THE FREEZE"; exit 1; };;
 run) systemctl --user is-active -q llm-final && { echo "other tests are running"; exit 1; }
   [ "$(cat /sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw)" = 15000000 ] || { echo "limit is not 15 W"; exit 1; }
   list | diff $F - || { echo "CHANGED SINCE THE FREEZE, not started"; exit 1; }
