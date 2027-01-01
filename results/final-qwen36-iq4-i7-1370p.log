@@ -56,3 +56,45 @@
 ##### D llama.cpp, graphics, round 1
 0.57.492.301 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1491, progress = 0.74, t =   7.72 s / 193.09 tokens per second
 1.01.951.467 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2003, progress = 1.00, t =  12.18 s / 164.44 tokens per second
+##### minus large batches, round 1
+1.01.335.922 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1491, progress = 0.74, t =  12.46 s / 119.64 tokens per second
+1.06.825.186 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2003, progress = 1.00, t =  18.57 s / 107.84 tokens per second
+##### minus new Mesa, round 1
+0.01.151.054 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1070256128
+0.01.187.507 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.01.187.512 E llama_model_load_from_file_impl: failed to load model
+0.01.187.517 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.187.521 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.188.730 E srv  server_run_i: exiting due to model loading error
+##### minus large batches and waiting, round 1
+1.04.357.622 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1491, progress = 0.74, t =   8.38 s / 177.93 tokens per second
+1.09.983.721 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2003, progress = 1.00, t =  13.86 s / 144.52 tokens per second
+##### minus attention fix, round 1
+1.05.883.203 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2003, progress = 1.00, t =  12.72 s / 157.46 tokens per second
+##### A app as shipped, round 1
+0.00.995.627 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1070256128
+0.01.034.340 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.01.034.345 E llama_model_load_from_file_impl: failed to load model
+0.01.034.350 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.034.355 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.045.550 E srv  server_run_i: exiting due to model loading error
+##### minus all draft tokens, round 1
+0.59.804.798 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2003, progress = 1.00, t =  11.92 s / 168.02 tokens per second
+##### minus second draft token, round 1
+1.02.929.474 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2003, progress = 1.00, t =  12.03 s / 166.48 tokens per second
+##### B app as shipped, processor, round 1
+1.14.790.961 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   1491, progress = 0.74, t =  40.33 s / 36.97 tokens per second
+1.31.541.326 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2003, progress = 1.00, t =  57.83 s / 34.63 tokens per second
+##### C app as shipped, new Mesa, round 1
+1.04.018.666 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   1491, progress = 0.74, t =   7.98 s / 186.85 tokens per second
+1.09.628.256 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2003, progress = 1.00, t =  12.99 s / 154.25 tokens per second
+##### minus flash attention, round 1
+1.04.834.217 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2003, progress = 1.00, t =  12.18 s / 164.50 tokens per second
+##### D llama.cpp, processor, round 1
+1.12.451.729 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1491, progress = 0.74, t =  38.29 s / 38.94 tokens per second
+1.28.066.537 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2003, progress = 1.00, t =  53.90 s / 37.16 tokens per second
+##### E newest llama.cpp, processor, round 1
+1.08.878.188 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1491, progress = 0.74, t =  37.18 s / 40.10 tokens per second
+1.24.532.258 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2003, progress = 1.00, t =  52.83 s / 37.91 tokens per second
+##### Full, round 1
+1.06.190.351 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2003, progress = 1.00, t =  11.99 s / 167.11 tokens per second
