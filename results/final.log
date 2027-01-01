@@ -281,3 +281,61 @@ ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
 0.01.146.645 I srv    operator(): operator(): cleaning up before exit...
 0.01.147.498 E srv  server_run_i: exiting due to model loading error
 
+FAIL minus new Mesa: 0.00.093.362 I srv  llama_server: initializing ...
+0.00.093.400 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.156.679 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.158.220 I srv    load_model: loading model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.00.970.521 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+ggml_vulkan: Device memory allocation of size 1070256128 failed.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.01.154.837 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1070256128
+0.01.201.794 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.01.201.799 E llama_model_load_from_file_impl: failed to load model
+0.01.201.803 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.201.807 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.201.822 I srv    operator(): operator(): cleaning up before exit...
+0.01.202.497 E srv  server_run_i: exiting due to model loading error
+
+FAIL A app as shipped: 0.00.262.506 I srv  llama_server: initializing ...
+0.00.262.534 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.333.226 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.334.830 I srv    load_model: loading model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.152.134 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+ggml_vulkan: Device memory allocation of size 1070256128 failed.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.01.331.297 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1070256128
+0.01.378.354 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.01.378.358 E llama_model_load_from_file_impl: failed to load model
+0.01.378.363 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.378.367 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.378.382 I srv    operator(): operator(): cleaning up before exit...
+0.01.379.093 E srv  server_run_i: exiting due to model loading error
+
+read           minus waiting                          102.72 tok/s   100.69 to 104.75  n=2
+read           minus second draft token               100.30 tok/s   97.52 to 103.09  n=2
+read           Full                                    99.43 tok/s   97.64 to 101.22  n=2
+read           minus flash attention                   98.68 tok/s   96.00 to 101.36  n=2
+read           minus attention fix                     96.11 tok/s   92.37 to 99.86  n=2
+read           minus all draft tokens                  94.85 tok/s   93.78 to 95.93  n=2
+read           C app as shipped, new Mesa              88.67 tok/s   88.26 to 89.09  n=2
+read           minus large batches and waiting         87.42 tok/s   86.76 to 88.07  n=2
+read           minus large batches                     84.87 tok/s   84.52 to 85.22  n=2
+read           E newest llama.cpp, graphics            82.60 tok/s   82.19 to 83.01  n=2
+read           D llama.cpp, graphics                   81.59 tok/s   81.10 to 82.09  n=2
+read           B app as shipped, processor             29.45 tok/s   29.35 to 29.55  n=2
+read           E newest llama.cpp, processor           26.39 tok/s   26.37 to 26.42  n=2
+read           D llama.cpp, processor                  26.28 tok/s   26.20 to 26.35  n=2
+write prose    B app as shipped, processor              7.76 tok/s   7.71 to 7.82  n=2
+write prose    minus waiting                            7.16 tok/s   7.05 to 7.26  n=2
+write prose    minus second draft token                 7.03 tok/s   6.97 to 7.08  n=2
+write prose    Full                                     7.01 tok/s   6.96 to 7.07  n=2
+write prose    minus large batches and waiting          6.98 tok/s   6.85 to 7.12  n=2
+write prose    minus large batches                      6.83 tok/s   6.65 to 7.00  n=2
+write prose    minus attention fix                      6.42 tok/s   6.36 to 6.47  n=2
+write prose    E newest llama.cpp, graphics             6.41 tok/s   6.32 to 6.49  n=2
+write prose    E newest llama.cpp, processor            6.25 tok/s   6.21 to 6.28  n=2
+write prose    D llama.cpp, processor                   6.23 tok/s   6.18 to 6.29  n=2
+write prose    minus flash attention                    6.20 tok/s   6.12 to 6.28  n=2
+write prose    minus all draft tokens                   6.04 tok/s   6.01 to 6.06  n=2
+write prose    D llama.cpp, graphics                    5.96 tok/s   5.96 to 5.96  n=2
+write prose    C app as shipped, new Mesa               5.43 tok/s   5.29 to 5.57  n=2
