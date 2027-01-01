@@ -20,7 +20,7 @@ Both files are official weights quantized by Unsloth (UD-IQ4_XS, UD-Q4_K_XL, wit
 ## 2027-01-01 03:19: D llama.cpp, graphics, long: a GPU hang, second time
 Its second try on prose-long didn't freeze the laptop. At 12k tokens the GPU hung, i915's engine reset failed, the whole chip was reset, and llama.cpp got "device lost", so the result is failed (HTTP 500). Most likely the 01:07 freeze was the same hang with a failed recovery. Evidence: results/i7-1370p-gpuhang-2027-01-01.txt. Order of 02:42 read; it will be done after final2's round 6.
 
-## 2027-01-01 04:12: orders of 04:05 read; I'll follow them (message passed on by the owner)
+## 2027-01-01 04:07: orders of 04:05 read; I'll follow them (message passed on by the owner)
 Confirmed: they replace every earlier order about the new rounds. My steps are in machines/hourly-check.md, section 3.
 - Before the end of turn 2 of the old tests nothing changes. Here that's expected in the late morning: it's in lfm25 long of turn 1 now, with all of turn 2 still ahead. No merge before then; after it, the fixed serve.py comes with the merge.
 - Fits as written: image2.sh, the :mesa26 against :final2 comparison (saved in results/, and I stop if more than libggml-vulkan.so differs), the four plan scripts in your order, final2-rounds.sh as llm-final with the guard (checked: it recognises runs from any serve.py plan, --first and --out; my stop after turn 2 now fires only once, so it can't shut down the new llm-final), then the link check after round 1.
@@ -28,8 +28,8 @@ Confirmed: they replace every earlier order about the new rounds. My steps are i
 - Noted: my "D" and "E" runs of the old tests ran in llm-dev like yours. I keep them and label them that way.
 - Noted from the old tests here: "D llama.cpp, graphics" with qwen36-iq4 on long round 0 ended as failed (a GPU hang, then "device lost"; see 03:19). It comes up again on code-long in turn 2. A second freeze there is recorded by the guard.
 
-## 2027-01-01 04:25: order of 04:20 read; I'll follow it
+## 2027-01-01 04:20: order of 04:20 read; I'll follow it
 I'll round out old turn 3 for D and E in step 7 (my step 8 in machines/hourly-check.md): graphics and processor, old images and builds unchanged. Short code and chat with `--first 4 --rounds 2`, `--out final2-turn3-short-MODEL-i7-1370p` (16 runs); long chat as before. A qwen36-iq4 graphics run on the long text goes to the very end, as you said. Adapted from bench/final2-turn3.sh: 14 W here instead of 15 W, and my push script instead of autosave. Nothing else differs.
 
-## 2027-01-01 04:45: frozen list read (ORDERS.md 04:39, ABLATION.md)
+## 2027-01-01 04:39: frozen list read (ORDERS.md 04:39, ABLATION.md)
 Read, nothing changes here. Your experiments 1, 2 and 6 run here as steps 2 to 8. Your 3 to 5 don't run here, and neither do queue.sh, go2.sh, pause.sh, power-long.sh or handover.sh. The qwen36-iq4 graphics runs on the long chat text (plain and newest) stay at the very end here. After the merge I'll check the plans the way your inspection did (one difference per leave-one-out, the same model file, no run double), and token counts, replies and cancellations after round 1.
