@@ -13,3 +13,23 @@ none: hs256 nb1 4333.26us; hs64 nb1 1868.53us; hs256 nb3 13244.95us; hs64 nb3 69
 32,16,0: hs256 nb1 9629.30us; hs64 nb1 3334.90us; hs256 nb3 29050.24us; hs64 nb3 12735.84us;
 16,32,1: hs256 nb1 5785.22us; hs64 nb1 2404.45us; hs256 nb3 16790.12us; hs64 nb3 7966.72us;
 8,32,1: hs256 nb1 5918.45us; hs64 nb1 3580.04us; hs256 nb3 18752.77us; hs64 nb3 12663.46us;
+8,64,1: hs256 nb1 9456.94us; hs64 nb1 3555.32us; hs256 nb3 29195.75us; hs64 nb3 12739.38us;
+16,64,1: hs256 nb1 7549.86us; hs64 nb1 2392.80us; hs256 nb3 26081.92us; hs64 nb3 8577.80us;
+16,16,1: hs256 nb1 4306.37us; hs64 nb1 2369.58us; hs256 nb3 11265.11us; hs64 nb3 7967.43us;
+### Fri Jan  1 12:58:13 AM PST 2027
+16,16,1/8,8,64: hs256 nb3 10350.64us; hs64 nb3 12537.62us;
+16,16,1/8,4,32: hs256 nb3 10997.75us; hs64 nb3 11830.15us;
+16,16,1/8,8,128: hs256 nb3 13331.76us; hs64 nb3 15343.52us;
+16,16,1/16,16,32: hs256 nb3 51725.99us; hs64 nb3 39439.74us;
+16,16,1/16,8,32: hs256 nb3 76906.19us; hs64 nb3 25432.34us;
+16,16,1/16,16,64: hs256 nb3 53798.63us; hs64 nb3 52408.44us;
+16,8,1/16,16,32: hs256 nb3 54838.12us; hs64 nb3 84217.35us;
+16,16,1: hs256 nb3 11000.01us; hs64 nb3 7974.24us;
+### Fri Jan  1 01:00:43 AM PST 2027 new default against old, hs256
+A=1: kv24576 nb1 3698.27us; kv24576 nb2 6193.64us; kv24576 nb3 9138.57us; kv24576 nb4 13326.27us;
+GGML_VK_DISABLE_FA_WIDE=1: kv24576 nb1 4336.26us; kv24576 nb2 8324.64us; kv24576 nb3 12314.17us; kv24576 nb4 13534.85us;
+checks: [FLASH_ATTN_EXT] ERR = 0.538159516 > 0.000500000   FLASH_ATTN_EXT(hsk=256,hsv=256,nh=4,nr23=[1,1],kv=113,nb=3,mask=1,sinks=1,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,per
+[FLASH_ATTN_EXT] ERR = 0.515967181 > 0.000500000   FLASH_ATTN_EXT(hsk=256,hsv=256,nh=4,nr23=[1,1],kv=512,nb=3,mask=1,sinks=1,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,per
+[FLASH_ATTN_EXT] ERR = 0.560117486 > 0.000500000   FLASH_ATTN_EXT(hsk=256,hsv=256,nh=4,nr23=[1,1],kv=512,nb=3,mask=1,sinks=1,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,per
+[FLASH_ATTN_EXT] ERR = 0.533990544 > 0.000500000   FLASH_ATTN_EXT(hsk=256,hsv=256,nh=4,nr23=[1,1],kv=1024,nb=3,mask=1,sinks=1,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,pe
+[FLASH_ATTN_EXT] ERR = 0.772356669 > 0.000500000   FLASH_ATTN_EXT(hsk=256,hsv=256,nh=4,nr23=[4,1],kv=512,nb=1,mask=1,sinks=1,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,per
