@@ -13,3 +13,6 @@
 ##### Full, round 2
 0.58.508.596 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =    136, progress = 0.06, t =   3.03 s / 44.95 tokens per second
 1.17.099.766 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2180, progress = 1.00, t =  21.44 s / 101.69 tokens per second
+##### Full, round 2
+0.57.278.517 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =    136, progress = 0.06, t =   3.03 s / 44.83 tokens per second
+1.15.834.371 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2180, progress = 1.00, t =  21.42 s / 101.80 tokens per second
