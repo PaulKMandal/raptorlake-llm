@@ -305,3 +305,71 @@
 ##### C app as shipped, new Mesa, round 2
 0.44.273.586 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1319, progress = 0.72, t =   5.92 s / 222.87 tokens per second
 0.46.424.952 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1831, progress = 1.00, t =   8.07 s / 226.90 tokens per second
+##### minus attention fix, round 2
+0.45.130.740 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1831, progress = 1.00, t =   7.19 s / 254.52 tokens per second
+##### B app as shipped, processor, round 2
+0.54.459.253 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1319, progress = 0.72, t =  20.97 s / 62.91 tokens per second
+1.04.820.057 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1831, progress = 1.00, t =  31.33 s / 58.45 tokens per second
+##### E newest llama.cpp, processor, round 2
+0.50.735.657 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1319, progress = 0.72, t =  20.28 s / 65.05 tokens per second
+1.01.475.689 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1831, progress = 1.00, t =  31.02 s / 59.04 tokens per second
+##### B app as shipped, processor, round 3
+1.00.892.787 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  28.36 s / 60.01 tokens per second
+1.11.283.123 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  38.75 s / 57.13 tokens per second
+##### C app as shipped, new Mesa, round 3
+0.46.754.060 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =   8.51 s / 199.95 tokens per second
+0.48.940.913 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  10.70 s / 206.94 tokens per second
+##### minus large batches and waiting, round 3
+0.45.950.959 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =   8.95 s / 190.14 tokens per second
+0.48.367.386 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  11.37 s / 194.76 tokens per second
+##### A app as shipped, round 3
+0.05.147.860 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 2277513472
+0.05.147.864 E graph_reserve: failed to allocate compute buffers
+0.05.149.868 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.05.149.871 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.149.874 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.149.877 E srv    load_model: failed to create_context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.150.571 E srv  server_run_i: exiting due to model loading error
+##### minus new Mesa, round 3
+1.19.054.184 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =    170, progress = 0.08, t =  41.59 s / 4.09 tokens per second
+3.01.235.372 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t = 143.77 s / 15.40 tokens per second
+##### E newest llama.cpp, graphics, round 3
+0.48.844.110 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1702, progress = 0.77, t =   7.95 s / 214.07 tokens per second
+0.50.460.188 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   2214, progress = 1.00, t =   9.57 s / 231.42 tokens per second
+##### minus waiting, round 3
+0.41.307.944 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =   4.34 s / 509.75 tokens per second
+##### Full, round 3
+0.46.529.965 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =   9.63 s / 229.94 tokens per second
+##### minus large batches, round 3
+0.47.893.563 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  10.99 s / 154.85 tokens per second
+0.51.958.195 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  15.06 s / 147.05 tokens per second
+##### D llama.cpp, graphics, round 3
+0.45.804.760 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =   7.87 s / 216.13 tokens per second
+0.47.423.608 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =   9.49 s / 233.20 tokens per second
+##### E newest llama.cpp, processor, round 3
+0.59.641.234 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1702, progress = 0.77, t =  28.01 s / 60.77 tokens per second
+1.10.151.649 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   2214, progress = 1.00, t =  38.52 s / 57.48 tokens per second
+##### minus attention fix, round 3
+0.46.627.207 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =   9.64 s / 229.77 tokens per second
+##### minus flash attention, round 3
+0.49.379.155 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  11.05 s / 200.38 tokens per second
+##### D llama.cpp, processor, round 3
+0.59.693.736 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  28.14 s / 60.48 tokens per second
+1.10.220.746 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  38.67 s / 57.25 tokens per second
+##### minus large batches, round 1
+0.51.166.726 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.09, t =  13.02 s / 157.31 tokens per second
+1.07.804.831 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   4096, progress = 0.18, t =  29.66 s / 138.11 tokens per second
+1.25.646.205 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   6144, progress = 0.28, t =  47.50 s / 129.35 tokens per second
+1.44.667.810 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   8192, progress = 0.37, t =  66.52 s / 123.15 tokens per second
+2.04.735.915 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  10240, progress = 0.46, t =  86.59 s / 118.26 tokens per second
+2.26.381.037 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  12288, progress = 0.55, t = 108.23 s / 113.53 tokens per second
+2.48.874.066 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  14336, progress = 0.65, t = 130.73 s / 109.66 tokens per second
+3.12.358.707 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  16384, progress = 0.74, t = 154.21 s / 106.24 tokens per second
+3.40.003.612 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.83, t = 181.86 s / 101.35 tokens per second
+4.09.320.830 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20480, progress = 0.92, t = 211.17 s / 96.98 tokens per second
+4.28.066.390 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  21655, progress = 0.98, t = 229.92 s / 94.19 tokens per second
+4.35.535.770 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  22167, progress = 1.00, t = 237.39 s / 93.38 tokens per second
+##### minus new Mesa, round 1
+2.24.389.998 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.09, t = 105.88 s / 19.34 tokens per second
+2.31.554.085 E srv  update_slots: decode() failed: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+2.31.554.102 E srv    send_error: task id = 34, error: decode() failed: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
