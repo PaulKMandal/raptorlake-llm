@@ -496,3 +496,7 @@ Not run here: `bench/final2-late.sh` (six moved runs; i7 only).
 ### 2027-01-01 04:14 Added to the end of the queue
 
 After `bench/small.sh`: `bench/final2-turn3.sh graphics` (10 runs, about 30 minutes, done about 05:05). Then `bench/final2-turn3.sh processor` only if at least 2 hours are left before 06:00. If time is short, `graphics` goes before Gemma.
+
+### 2027-01-01 04:18 No fixed stop any more (owner): morning of January 2 is a soft target
+
+Replaces every "hard stop" above. Queue: rounds and failed variants (`llm-final`), 15 against 20 W, perplexity with download, `bench/small.sh`, `bench/final2-turn3.sh graphics`, `bench/final2-turn3.sh processor`, done about 07:10 without pauses. Nothing is dropped because of the clock; pause when the owner says so. Then the handover steps and `bench/handover.sh`.

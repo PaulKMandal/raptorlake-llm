@@ -107,6 +107,8 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 
 - 2027-01-01 04:14, during round 1 of the shorter design, on a request from the user: **turns 1 to 3 are rounded out for plain and newest llama.cpp on graphics in the old container (Mesa 26.3.3)**: short code and chat text for both models, long chat text for lfm25, 10 runs, last of all on this laptop. That gives two runs of each short text and one of each long text. qwen36-iq4 on graphics is left out on the long text (garbage on both others, rule of 13:55). The processor versions (12 runs, about 1 h 50) follow only if they can finish before 06:00. Labels stay "turn 3" / round 3; the actual time is stored with each run. This partly takes back the 04:04 decision to leave the moved runs out here. Script `bench/final2-turn3.sh`.
 
+- 2027-01-01 04:18, decided by the user: no fixed stop at 06:00 on January 2 any more, the morning is a soft target. So turn 3 is rounded out completely for the old runs: graphics, now also plain llama.cpp with qwen36-iq4 on the long chat text (11 runs), and then the processor versions (12 runs). Still left out: newest llama.cpp with qwen36-iq4 on graphics on that text.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)
