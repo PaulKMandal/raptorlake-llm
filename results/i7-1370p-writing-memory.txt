@@ -1,0 +1,98 @@
+	Maximum Capacity: 32 GiB
+	Number Of Devices: 8
+	Total Width: 16 bits
+	Data Width: 16 bits
+	Size: 4 GiB
+	Form Factor: Row Of Chips
+	Locator: Controller0-ChannelA
+	Bank Locator: BANK 0
+	Type: LPDDR5
+	Speed: 6400 MT/s
+	Manufacturer: Micron Technology
+	Rank: 2
+	Configured Memory Speed: 4800 MT/s
+	Memory Technology: DRAM
+	Total Width: 16 bits
+	Data Width: 16 bits
+	Size: 4 GiB
+	Form Factor: Row Of Chips
+	Locator: Controller0-ChannelB
+	Bank Locator: BANK 1
+	Type: LPDDR5
+	Speed: 6400 MT/s
+	Manufacturer: Micron Technology
+	Rank: 2
+	Configured Memory Speed: 4800 MT/s
+	Memory Technology: DRAM
+	Total Width: 16 bits
+	Data Width: 16 bits
+	Size: 4 GiB
+	Form Factor: Row Of Chips
+	Locator: Controller0-ChannelC
+	Bank Locator: BANK 2
+	Type: LPDDR5
+	Speed: 6400 MT/s
+	Manufacturer: Micron Technology
+	Rank: 2
+	Configured Memory Speed: 4800 MT/s
+	Memory Technology: DRAM
+	Total Width: 16 bits
+	Data Width: 16 bits
+	Size: 4 GiB
+	Form Factor: Row Of Chips
+	Locator: Controller0-ChannelD
+	Bank Locator: BANK 3
+	Type: LPDDR5
+	Speed: 6400 MT/s
+	Manufacturer: Micron Technology
+	Rank: 2
+	Configured Memory Speed: 4800 MT/s
+	Memory Technology: DRAM
+	Total Width: 16 bits
+	Data Width: 16 bits
+	Size: 4 GiB
+	Form Factor: Row Of Chips
+	Locator: Controller1-ChannelA
+	Bank Locator: BANK 0
+	Type: LPDDR5
+	Speed: 6400 MT/s
+	Manufacturer: Micron Technology
+	Rank: 2
+	Configured Memory Speed: 4800 MT/s
+	Memory Technology: DRAM
+	Total Width: 16 bits
+	Data Width: 16 bits
+	Size: 4 GiB
+	Form Factor: Row Of Chips
+	Locator: Controller1-ChannelB
+	Bank Locator: BANK 1
+	Type: LPDDR5
+	Speed: 6400 MT/s
+	Manufacturer: Micron Technology
+	Rank: 2
+	Configured Memory Speed: 4800 MT/s
+	Memory Technology: DRAM
+	Total Width: 16 bits
+	Data Width: 16 bits
+	Size: 4 GiB
+	Form Factor: Row Of Chips
+	Locator: Controller1-ChannelC
+	Bank Locator: BANK 2
+	Type: LPDDR5
+	Speed: 6400 MT/s
+	Manufacturer: Micron Technology
+	Rank: 2
+	Configured Memory Speed: 4800 MT/s
+	Memory Technology: DRAM
+	Total Width: 16 bits
+	Data Width: 16 bits
+	Size: 4 GiB
+	Form Factor: Row Of Chips
+	Locator: Controller1-ChannelD
+	Bank Locator: BANK 3
+	Type: LPDDR5
+	Speed: 6400 MT/s
+	Manufacturer: Micron Technology
+	Rank: 2
+	Configured Memory Speed: 4800 MT/s
+	Memory Technology: DRAM
