@@ -1,0 +1,11 @@
+{
+ "llama.cpp, graphics, same image": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf"
+  ],
+  "env": {}
+ }
+}

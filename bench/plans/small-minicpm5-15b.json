@@ -1,10 +1,12 @@
 {
  "Before: llama.cpp, graphics": {
-  "build": "gcc-pin",
+  "build": "stock",
   "args": [
    "-m",
    "/models/small/MiniCPM5-15B-A2.5B-Q4_K_M.gguf"
-  ]
+  ],
+  "image": "localhost/webui-local-models:mesa26",
+  "env": {}
  },
  "After: our setup": {
   "build": "stock",
