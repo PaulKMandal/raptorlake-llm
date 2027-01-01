@@ -72,6 +72,15 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 
 - 2026-12-31, during turn 2, decided by the user: the final tests may be paused on the user's word so that the laptop can be used, and go on later. A pause comes between two runs; a run stopped in the middle is dropped and repeated. This replaces cutting rounds at 06:00 on January 2. Times of pauses and restarts are in `results/final.log`. `bench/serve.py` skips setups that already have a result for the round.
 
+- 2027-01-01 02:10, **result of the writing investigation: our setup changes**, decided by the rule above before any final run with the new setup, on tuning texts only (`results/2[2-9]-*`, `results/30-*`).
+  - New part, "writing fixes" (`patches/llama-intel-writing.patch`, WebUI-Local branch `raptorlake-tuning` at `8026168`): q6_K matrices with 4 rows per group, expert down+sum with 16 lanes, iq3_s expert step with 32 lanes. Only for Intel integrated graphics. Same power limit, 15 W.
+  - Tuning texts, tok/s written, before and after: qwen36-iq4 6.52 to 8.10 (2,200 tokens) and 5.20 to 5.76 (24,000); lfm25 about 12.1 to 13.6 and 9.48 to 10.34. Reading unchanged. One run each on the long text.
+  - Perplexity on 1,536 tokens: 6.312 to 6.338 and 6.360 to 6.371 (qwen36-iq4, fed 1 and 3 tokens at a time), 12.011 to 12.056 (lfm25). Within the spread between the two ways of feeding the old build (0.8%), but all three went up; a larger comparison follows after the final tests.
+  - Two draft tokens stay: one is 3% faster on the long tuning text but 1 to 5% slower on the short one.
+  - The shorter design runs as described above: `bench/plans2.py`, `bench/final2.sh`. "Full" is the new setup; "minus writing fixes" is "Full" of turns 1 and 2. Out-of-the-box setups have had every short text, so they get only the long chat text (round 3 of 6). Not run again: on long texts what failed in both long rounds, on short texts what failed in all four short rounds (taken from the results by the script).
+  - The attention step for writing was tried again and not improved.
+  - Left: no other step offers 5% by estimate. This is the levelling-off point of this investigation.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)

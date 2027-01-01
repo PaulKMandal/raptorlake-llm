@@ -465,3 +465,7 @@ Next, `bench/write-iq3s.sh`: every workgroup (8 lanes, 8 rows) first copies a 51
 - **Level reached:** what is left offers under 5 % each by estimate (q8_0 matrices at 25 to 27 GB/s, iq4_xs down at about 20), except attention with 3 queries, where every idea tried has failed.
 - **Patch:** `patches/llama-intel-writing.patch` on top of `llama-intel-attention.patch`, test cases in `llama-intel-writing-tests.patch`. About 20 lines, only for Intel integrated graphics. Three changes: q6_K matrix-vector (4 rows, float for one column), down+sum with 16 lanes, iq3_s with 32.
 - Running: `bench/decide.sh` (checks, `results/30-*`: short and long tuning text, one and two draft tokens, perplexity fed 1 and 3 tokens at a time). If good: image, end-to-end check, new plans, shorter design, orders for the i7.
+
+### 2027-01-01 02:10 Decision: new setup, shorter final tests
+
+See `ABLATION.md` (same time) for numbers and reasons. `bench/image2.sh` builds `:final2` and `:final2-oldmesa` and asks both models through the whole app. Then `bench/go2.sh` starts the shorter tests (service `llm-final`, output `results/final2.log`, pause with `bench/pause.sh`). About 17 hours. After a restart of the computer: power permissions first, then `bench/go2.sh`.
