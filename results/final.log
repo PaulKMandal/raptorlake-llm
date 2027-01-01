@@ -250,3 +250,4 @@ write prose    C app as shipped, new Mesa               6.91 tok/s   6.91 to 6.9
 write prose    B app as shipped, processor              4.84 tok/s   4.84 to 4.84  n=1
 write prose    D llama.cpp, processor                   3.14 tok/s   3.14 to 3.14  n=1
 write prose    E newest llama.cpp, processor            3.11 tok/s   3.11 to 3.11  n=1
+/home/fedoraframework/bin/raptorlake-llm: 1d04044 pushed
