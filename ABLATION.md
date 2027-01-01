@@ -83,6 +83,8 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 
 - 2027-01-01 02:42, during round 1 of the shorter design, decided by the user: the variants that failed on both long texts with the old setup (both models "minus waiting" and "minus new Mesa", qwen36-iq4 "minus attention fix") run once on the same two long texts (prose, code) with the new setup, after round 6. So their failure is shown for the new setup too, not only carried over. Results in `results/final2-long-failed-*`, script `bench/final2-failed.sh`. Out-of-the-box setups that failed are not repeated, because they did not change.
 
+- 2027-01-01 03:04, during round 1 of the shorter design, decided by the user: a before/after test on three smaller models that nothing was tuned for, after the other work on this laptop: MiniCPM5-15B-A2.5B (Q4_K_M, from its maker), Qwen3.5-9B and Gemma 4 E4B (UD-Q4_K_XL, Unsloth). Before: plain llama.cpp of the same version on graphics, default settings. After: our setup without any change for the model, no draft model. Three short and three long texts once each, 36 runs, 15 W. Written down before any run: the gain is expected mainly in reading long texts; the writing fixes concern certain number formats and expert models, so the two dense models may not write faster. All results are reported. If time runs out, Gemma is dropped first, then Qwen. Scripts `bench/small-get.sh`, `bench/small.sh`.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)

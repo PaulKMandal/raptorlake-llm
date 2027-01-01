@@ -471,3 +471,7 @@ Next, `bench/write-iq3s.sh`: every workgroup (8 lanes, 8 rows) first copies a 51
 See `ABLATION.md` (same time) for numbers and reasons. `bench/image2.sh` builds `:final2` and `:final2-oldmesa` and asks both models through the whole app. Then `bench/go2.sh` starts the shorter tests (service `llm-final`, output `results/final2.log`, pause with `bench/pause.sh`). About 17 hours. After a restart of the computer: power permissions first, then `bench/go2.sh`.
 
 - 02:23 image checked through the whole app (`:final2`, same Mesa 26.1.6), final tests of the shorter design started.
+
+### 2027-01-01 03:04 Queue after the final tests (all approximate, without pauses)
+
+1. Rounds 1 to 6 (`llm-final`), about 19:30. 2. Failed variants with the new setup, starts by itself (`llm-failed-wait`), about 20:45. 3. 15 against 20 W on long texts (then check the limit reads 15000000), about 22:15. 4. Larger perplexity comparison, and at the same time `bench/small-get.sh` (20.2 GB; a download cannot change perplexity), about 00:15. 5. Hardware details, push, about 00:45. 6. `bench/small.sh`, about 03:15 on January 2. The laptop is needed by its user at 06:00 on January 2.
