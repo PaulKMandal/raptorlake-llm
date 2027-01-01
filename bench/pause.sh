@@ -6,7 +6,7 @@
 F=$HOME/llm-work/PAUSE
 case $1 in
   after) touch "$F"; echo "pauses after the current run";;
-  now) touch "$F"; systemctl --user stop llm-final; podman rm -f llm-bench-server >/dev/null 2>&1; echo "stopped, go on with bench/go2.sh";;
-  go) [ ! -e "$F" ] || unlink "$F"; systemctl --user is-active -q llm-final && echo "goes on" || echo "not running, use bench/go2.sh";;
+  now) touch "$F"; systemctl --user stop llm-final llm-queue 2>/dev/null; podman rm -f llm-bench-server >/dev/null 2>&1; echo "stopped, go on with bench/go2.sh, then bench/queue.sh start";;
+  go) [ ! -e "$F" ] || unlink "$F"; { systemctl --user is-active -q llm-final || systemctl --user is-active -q llm-queue; } && echo "goes on" || echo "not running, use bench/go2.sh";;
   *) sed -n 2,5p "$0"; exit 1;;
 esac

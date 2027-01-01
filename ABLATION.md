@@ -130,6 +130,20 @@ Change after the freeze, 2027-01-01 04:28, decided by the user: experiment 6 als
 
 Kept as data: turns 1 and 2 (180 runs). Main comparison: experiment 1 only. Change against the original plan: perplexity compares the old and the new setup, not every leave-one-out.
 
+## Inspection of the frozen list, 2027-01-01 04:33 (30 runs done)
+
+Checked and right: in every round each leave-one-out differs from our setup in exactly the part it is named after; all versions of a model use the same file; every run so far has the planned setup, equal token counts per text, 256 written tokens, a sound reply, no cancelled work, a start at 50 to 52 C; no run is double. The builds of the quality test have the same graphics source as the images. Plain llama.cpp and our setup differ in `libggml-vulkan.so` and settings only.
+
+Fixed: experiments 3 to 6 now start by themselves (`bench/queue.sh`, service `llm-queue`); pausing covers them, finished 15 / 20 W runs are not repeated; `bench/analyse.py` can use the "After" setup as reference for the smaller models. Nothing that is measured changed.
+
+Limits to state in the report:
+- Six runs per bar are three texts twice, not six independent texts. Conclusions hold for these texts.
+- Fewer short runs than first planned (6, not 12). The same setup on the same text differs by about 1 to 2 % in writing, sometimes 3 to 6 %. Differences below about 3 to 5 % may not be provable after the correction for many comparisons.
+- Leaving out the waiting made lfm25 about 5 % faster at reading short texts in turns 1 and 2. The waiting is a safety measure with a price there, not a speed-up.
+- Round 1: the originals partly ran up to two hours after the other versions.
+- Plain llama.cpp on the processor and the newest llama.cpp never run in our container. lfm25 writes as fast on the processor with plain llama.cpp as the graphics versions nearly do (11.6 tok/s), so that number must be shown.
+- Smaller models: one run per text. Quality: old against new setup, perplexity only, one text.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)
