@@ -2,3 +2,6 @@
 Qwen3.6-35B-A3B-UD-IQ4_XS, 1 at a time, app: [1]7.2401,[2]7.2937,[3]6.3122, 3.46.142.894 I Final estimate: PPL = 6.3122 +/- 0.55795 (227 s)
 Qwen3.6-35B-A3B-UD-IQ4_XS, 1 at a time, write: [1]7.3812,[2]7.3502,[3]6.3378, 3.17.677.221 I Final estimate: PPL = 6.3378 +/- 0.56328 (198 s)
 Qwen3.6-35B-A3B-UD-IQ4_XS, 3 at a time, app: [1]7.3930,[2]7.3745,[3]6.3601, 2.21.858.586 I Final estimate: PPL = 6.3601 +/- 0.56370 (142 s)
+Qwen3.6-35B-A3B-UD-IQ4_XS, 3 at a time, write: [1]7.4354,[2]7.3935,[3]6.3712, 1.55.606.065 I Final estimate: PPL = 6.3712 +/- 0.56597 (116 s)
+LFM2.5-24B-A2B-UD-Q4_K_XL, 1 at a time, app: [1]12.3186,[2]13.8683,[3]12.0107, 2.07.180.178 I Final estimate: PPL = 12.0107 +/- 1.26752 (127 s)
+LFM2.5-24B-A2B-UD-Q4_K_XL, 1 at a time, write: [1]12.2865,[2]13.8113,[3]12.0561, 1.50.755.586 I Final estimate: PPL = 12.0561 +/- 1.27524 (111 s)
