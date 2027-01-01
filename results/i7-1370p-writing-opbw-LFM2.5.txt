@@ -1,0 +1,14 @@
+   avg us       MB   GB/s  operation
+   8197.0   278.53   34.0  MUL_MAT_VEC q8_0 m=128000 n=1 k=2048
+    791.5    25.62   32.4  MUL_MAT+ADD MUL_MAT_VEC q8_0 m=2048 n=1 k=11776
+    786.3    25.62   32.6  MUL_MAT_VEC q8_0 m=11776 n=1 k=2048
+    410.1    10.32   25.2  MOE_DOWN_SUM MUL_MAT_ID_VEC q6_K m=2048 n=4 k=1536 n_expert=64
+    370.9     8.65   23.3  MOE_DOWN_SUM MUL_MAT_ID_VEC q5_K m=2048 n=4 k=1536 n_expert=64
+    250.7     8.65   34.5  MUL_MAT_ID_VEC q5_K m=1536 n=4 k=2048 n_expert=64
+    237.0     7.08   29.9  MUL_MAT_VEC q4_K m=6144 n=1 k=2048
+    231.5     7.08   30.6  MUL_MAT_ID_VEC q4_K m=1536 n=4 k=2048 n_expert=64
+    159.6     4.46   27.9  MUL_MAT_VEC q8_0 m=2048 n=1 k=2048
+    152.5     4.46   29.2  MUL_MAT+ADD MUL_MAT_VEC q8_0 m=2048 n=1 k=2048
+     95.9     2.36   24.6  MUL_MAT_VEC q4_K m=2048 n=1 k=2048
+     95.4     2.36   24.7  MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048
+     50.7     1.11   22.0  MUL_MAT+RESHAPE+VIEW+SET_ROWS MUL_MAT_VEC q8_0 m=512 n=1 k=2048

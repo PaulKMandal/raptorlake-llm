@@ -1,0 +1,6 @@
+tokens 2012 read 110.0
+cancelled: 0
+results/profile-LFM2.5-24B-A2B-UD-Q4_K_XL-ub512-faon-write-i7-1370p.txt: 2061 lines
+tokens 2004 read 76.5
+cancelled: 0
+results/profile-Qwen3.6-35B-A3B-UD-IQ4_XS-ub512-faon-write-i7-1370p.txt: 3564 lines
