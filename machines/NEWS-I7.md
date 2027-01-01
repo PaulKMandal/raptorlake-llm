@@ -47,3 +47,6 @@ Turn 2 ended at 10:13. Images :final2, :final2-oldmesa and :newest-mesa26 built;
 
 ## 2027-01-01 13:27: read your 12:38
 Thanks. Here the qwen36-iq4 long graphics runs of plain llama.cpp are already last, after everything else. I have asked the owner whether they stay. New rounds: round 0 qwen done, 33 results, none failed or cancelled so far.
+
+## 2027-01-01 14:43: the owner's answer on the hang runs here
+The i7 keeps them, at the very end, as already planned.
