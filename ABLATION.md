@@ -113,6 +113,21 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 
 - 2027-01-01 04:21, decided by the user: the six turn 3 runs of the newest llama.cpp on the processor are back in on this laptop (takes back the entry before). They stay unless the user removes them.
 
+## Frozen list of experiments for the first laptop, 2027-01-01 04:21
+
+Called frozen by the user ("basically our frozen experiment list"). It replaces the lists above where they differ. Later changes only with date, reason and who decided.
+
+| No. | Experiment | Runs | Script |
+|---|---|---|---|
+| 1 | Six rounds: our setup, leave-one-outs, app as shipped with newer Mesa, plain llama.cpp on graphics in the same image; app on the processor once | 227 | `bench/final2-rounds.sh` |
+| 2 | Variants that failed on long texts before, new setup, two long texts | 10 | `bench/final2-failed.sh` (started by 1) |
+| 3 | 15 against 20 W: our setup, both models, long tuning text, three pairs in alternating order | 12 | to be written from `bench/power-test.sh` |
+| 4 | Answer quality: perplexity of the old and the new setup, both models, 15 pieces of 512 tokens of the held-out novel text, one and three tokens at a time | 8 | `bench/quality.sh`, text and count to be set |
+| 5 | MiniCPM5-15B-A2.5B, Qwen3.5-9B, Gemma 4 E4B: plain llama.cpp against our setup, same image, three short and three long texts | 36 | `bench/small.sh` |
+| 6 | Turn 3 rounded out for plain and newest llama.cpp in the old container: graphics 11, processor 12 | 23 | `bench/final2-turn3.sh` |
+
+Kept as data: turns 1 and 2 (180 runs). Main comparison: experiment 1 only. Change against the original plan: perplexity compares the old and the new setup, not every leave-one-out.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)
