@@ -339,3 +339,4 @@ write prose    minus flash attention                    6.20 tok/s   6.12 to 6.2
 write prose    minus all draft tokens                   6.04 tok/s   6.01 to 6.06  n=2
 write prose    D llama.cpp, graphics                    5.96 tok/s   5.96 to 5.96  n=2
 write prose    C app as shipped, new Mesa               5.43 tok/s   5.29 to 5.57  n=2
+INVALID minus attention fix, prose: the driver cancelled work 8 times; reply starts '\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'

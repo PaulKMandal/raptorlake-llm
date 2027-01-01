@@ -478,3 +478,16 @@
 0.01.378.363 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
 0.01.378.367 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
 0.01.379.093 E srv  server_run_i: exiting due to model loading error
+##### minus attention fix, round 1
+1.21.590.473 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2048, progress = 0.09, t =  19.85 s / 103.17 tokens per second
+1.49.052.771 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   4096, progress = 0.18, t =  46.76 s / 87.59 tokens per second
+2.29.472.695 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   6144, progress = 0.27, t =  86.09 s / 71.37 tokens per second
+3.22.054.436 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   8192, progress = 0.36, t = 137.75 s / 59.47 tokens per second
+4.27.256.975 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  10240, progress = 0.45, t = 201.75 s / 50.75 tokens per second
+5.44.130.843 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  12288, progress = 0.54, t = 277.44 s / 44.29 tokens per second
+7.12.791.892 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  14336, progress = 0.63, t = 365.04 s / 39.27 tokens per second
+8.53.043.853 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  16384, progress = 0.72, t = 464.21 s / 35.29 tokens per second
+10.44.831.479 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  18432, progress = 0.81, t = 574.86 s / 32.06 tokens per second
+12.42.396.628 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  20480, progress = 0.90, t = 691.44 s / 29.62 tokens per second
+12.54.869.905 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  20630, progress = 0.91, t = 713.22 s / 28.93 tokens per second
+15.11.714.481 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  22674, progress = 1.00, t = 839.45 s / 27.01 tokens per second
