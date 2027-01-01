@@ -8,3 +8,6 @@
 ##### minus second draft token, round 3
 1.05.559.124 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =    143, progress = 0.07, t =   3.06 s / 46.68 tokens per second
 1.23.761.795 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2187, progress = 1.00, t =  21.10 s / 103.67 tokens per second
+##### minus writing fixes, round 3
+1.13.731.469 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =    143, progress = 0.07, t =   3.06 s / 46.78 tokens per second
+1.31.454.018 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2187, progress = 1.00, t =  20.61 s / 106.13 tokens per second

@@ -144,6 +144,8 @@ Limits to state in the report:
 - Plain llama.cpp on the processor and the newest llama.cpp never run in our container. lfm25 writes as fast on the processor with plain llama.cpp as the graphics versions nearly do (11.6 tok/s), so that number must be shown.
 - Smaller models: one run per text. Quality: old against new setup, perplexity only, one text.
 
+- 2027-01-01 11:05, correction to the 03:37 entry and the inspection, found by the i7: not only `libggml-vulkan.so` differs between `:mesa26` and `:final2`, `libllama-server-impl.so` does too. I had not compared that file. Now all 22 files of `/opt/llama` are compared: 20 identical. In `libllama-server-impl.so` the machine code is the same in 733,890 lines except one number, the size of a file of the built-in web page (3166 against 3167 bytes); the rest is that page and its checksums, which are made anew in every build. The tests do not use the page. So the comparison stays fair.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)
