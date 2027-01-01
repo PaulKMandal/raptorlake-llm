@@ -386,3 +386,8 @@ Later, anywhere: `bench/analyse.py`, the report, tidying the patch, texts for up
 ## ORDER from the user, 2026-12-31 evening (replaces earlier rules about 06:00)
 - Substantial gain found: validate it, then go straight on with the planned tests (shorter design). Do NOT pause by yourself: go on until the user says pause, probably about 06:00. No substantial gain: go on with turn 3.
 - Pause: `bench/pause.sh after` (finish the current run) or `now`. Go on: `bench/pause.sh go`, after a stop or restart `bench/go.sh TURN`.
+
+## 2026-12-31 evening, the i7-1370P (Lenovo 21F7S2GQ00) runs, and a new main suspect for writing: POWER
+- Set up, all app files identical, kernel and packages match. Trials (Full, short): qwen36-iq4 116.9 read, 8.39 write; lfm25 187.5 and 13.65; clean. 540 runs started 21:25 (before the "wait" note reached it).
+- Chip power while writing there: 13.9 to 14.0 W in all four runs seen, its MMIO long-term limit is 14 W. Only 9 to 20% faster writing than here in spite of probably twice the memory channels.
+- Here the limit is 15 W and long texts average about 15 W too. So writing may be held back by power on both, not by memory. Test this FIRST in the investigation: clock and throttle flags while writing; then the user's 15 against 20 W comparison decides it (the limit may be changed only for that test; ask or wait for the user's word to do it earlier than planned).
