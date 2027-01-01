@@ -9,7 +9,7 @@ if [ "$1" = build ]; then
   echo "$(date) built"; sleep 60; fi
 ops(){ # settings
   local since; since=$(date +%s); echo "== $1"
-  for c in 'MUL_MAT|type_a=q6_K,type_b=f32,m=248320' 'MOE_DOWN_SUM|n_mats=256,n_used=8,m=2048'; do
+  for c in 'MUL_MAT|type_a=q6_K,type_b=f32,m=248320' 'MOE_DOWN_SUM|n_mats=(256,n_used=8|64,n_used=4),m=2048'; do
     timeout 200 $D $(for e in $1; do echo "-e $e"; done) localhost/llm-dev /w/build/write/bin/test-backend-ops perf -b Vulkan0 -o "${c%%|*}" -p "${c#*|}" 2>&1 | grep 'us/run' | sed 's/ \+/ /g'; done
   echo "cancelled: $(journalctl -k --no-pager --since "@$since" | grep -c 'Fence expiration')"; }
 S=("A=1" "GGML_VK_NO_MMVQ_Q6=1" "GGML_VK_NO_MMVQ_Q6=1 GGML_VK_RM_KQ=1" "GGML_VK_NO_MMVQ_Q6=1 GGML_VK_RM_KQ=4" "GGML_VK_RM_KQ_INT=2" "GGML_VK_RM_KQ_INT=4" "GGML_VK_DMMV_WG=2" "GGML_VK_RM_KQ_INT=2 GGML_VK_DMMV_WG=2"
