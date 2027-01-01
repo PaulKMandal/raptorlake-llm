@@ -91,6 +91,11 @@ Optimizations can depend on each other (large batches need the waiting). Where r
   - "D" and "E" on the processor have the same fault (compiler and libraries, `-march=native`). "B" is the processor comparison built like our setup, with the app's settings.
   - The smaller models use `:mesa26` for "before" from the start, instead of the development container.
 
+- 2027-01-01 03:45, during round 1 of the shorter design and before round 3, decided by the user: the six round 3 runs of plain and newest llama.cpp on the long chat text (D and E: processor for both models, graphics for lfm25) are moved to the very end, after the smaller models. They stay round 3 runs: same setups, text, results file (`results/final2-long-box-*`) and round label.
+  - Reason: time, and their comparison with our setup is unequal anyway (03:37 entry). They still answer two questions between themselves: newest against pinned llama.cpp, and graphics against processor for plain llama.cpp.
+  - Frozen: programs, container, text and plans by checksum, model files by size and date, in `results/final2-late-frozen.txt`. `bench/final2-late.sh run` refuses to start if anything changed.
+  - To be stated in the report: they ran hours later than the other round 3 runs, not mixed with them. Each run stores its own time. If time runs out before 06:00 on January 2 they are the first to be left out, and that is stated too.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)

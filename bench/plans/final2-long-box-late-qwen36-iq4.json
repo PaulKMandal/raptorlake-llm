@@ -1,0 +1,20 @@
+{
+ "D llama.cpp, processor": {
+  "build": "gcc-pin",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "--device",
+   "none"
+  ]
+ },
+ "E newest llama.cpp, processor": {
+  "build": "newest",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "--device",
+   "none"
+  ]
+ }
+}
