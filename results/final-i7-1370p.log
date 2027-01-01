@@ -115,3 +115,9 @@ ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
 
 no access to the energy counters; see the top of this file
 NO POWER DATA, not started. Run machines/setup.sh again.
+FAIL D llama.cpp, graphics: HTTP Error 500: Internal Server Error
+read           minus second draft token                85.52 tok/s   85.52 to 85.52  n=1
+read           D llama.cpp, processor                  22.09 tok/s   22.09 to 22.09  n=1
+write prose    minus second draft token                 5.82 tok/s   5.82 to 5.82  n=1
+write prose    D llama.cpp, processor                   3.28 tok/s   3.28 to 3.28  n=1
+Fri Jan  1 02:47:55 AM PST 2027 turn 1 of 6, qwen36-iq4 done

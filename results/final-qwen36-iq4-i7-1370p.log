@@ -287,3 +287,31 @@
 18.47.352.259 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  24576, progress = 0.96, t = 1093.02 s / 22.48 tokens per second
 19.13.799.763 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  24986, progress = 0.98, t = 1119.47 s / 22.32 tokens per second
 19.47.906.148 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  25498, progress = 1.00, t = 1153.57 s / 22.10 tokens per second
+##### D llama.cpp, graphics, round 0
+1.03.936.492 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.08, t =  12.81 s / 159.92 tokens per second
+1.31.224.664 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   4096, progress = 0.16, t =  40.09 s / 102.16 tokens per second
+2.01.592.764 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   6144, progress = 0.24, t =  70.46 s / 87.20 tokens per second
+2.37.470.569 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   8192, progress = 0.32, t = 106.34 s / 77.04 tokens per second
+3.21.440.797 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  10240, progress = 0.40, t = 150.31 s / 68.13 tokens per second
+4.18.850.259 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  12288, progress = 0.48, t = 207.72 s / 59.16 tokens per second
+5.23.054.938 E ggml_vulkan: device lost on Vulkan0
+5.23.054.950 E ggml_vulkan: ctx->device->device.waitForFences({ ctx->almost_ready_fence }, true, UINT64_MAX) at /w/src-pin/ggml/src/ggml-vulkan/ggml-vulkan.cpp:390
+5.23.059.381 E graph_compute: ggml_backend_sched_graph_compute_async failed with error -1
+5.23.059.388 E process_ubatch: failed to compute graph, compute status: -1
+5.23.059.589 E srv        decode: Compute error. off = 0, n_batch = 2048, ret = -3
+5.23.059.597 E srv    send_error: task id = 34, error: Compute error.
+5.23.062.321 E srv  update_slots: decode() failed: Compute error.
+##### minus second draft token, round 0
+1.05.992.294 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2048, progress = 0.08, t =  12.09 s / 169.41 tokens per second
+1.22.145.030 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   4096, progress = 0.16, t =  28.23 s / 145.11 tokens per second
+1.39.989.139 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   6144, progress = 0.24, t =  45.93 s / 133.77 tokens per second
+1.59.079.576 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   8192, progress = 0.32, t =  64.87 s / 126.28 tokens per second
+2.19.537.930 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =  10240, progress = 0.40, t =  85.23 s / 120.14 tokens per second
+2.41.334.366 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =  12288, progress = 0.48, t = 106.91 s / 114.94 tokens per second
+3.05.737.591 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =  14336, progress = 0.56, t = 131.05 s / 109.39 tokens per second
+3.30.485.851 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =  16384, progress = 0.64, t = 155.79 s / 105.16 tokens per second
+3.59.045.004 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =  18432, progress = 0.72, t = 183.98 s / 100.19 tokens per second
+4.27.609.561 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =  20480, progress = 0.80, t = 212.58 s / 96.34 tokens per second
+4.59.944.066 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =  22528, progress = 0.88, t = 244.56 s / 92.12 tokens per second
+5.16.009.142 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =  23454, progress = 0.92, t = 261.70 s / 89.62 tokens per second
+5.51.049.399 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =  25498, progress = 1.00, t = 295.38 s / 86.32 tokens per second
