@@ -26,10 +26,13 @@ for t in 0 1 2 3 4 5; do for m in qwen36-iq4 lfm25; do for k in short long; do
   [ -f bench/plans/official-r$t-$k-$m-$S.json ] || continue; L=$SH; [ $k = long ] && L=$LO
   sv official-r$t-$k-$m-$S --rounds 1 --first $t --rotate "$L" --out official-$k-$m-$S
 done; done; done
+# 4b. power: 14 W (Balanced) against 30 W (Performance), approved by the owner; back to Balanced afterwards
+[ -e ~/llm-work/power-done ] || { machines/power-i7.sh && touch ~/llm-work/power-done; }
 # 5. last of all, everything pushed first: qwen36-iq4 graphics on long texts, the runs that hung this laptop. A second freeze or "device lost" is the result.
 #    Waits for step 4: runs only once official plans exist (and step 4 has run) or ~/llm-work/skip-official says to go on without them.
 ls bench/plans/official-r*-$S.json >/dev/null 2>&1 || [ -e ~/llm-work/skip-official ] || { echo "$(date) i7: waiting for the official-file plans (owner) before the last block"; exit 0; }
 machines/push-results.sh
 sv final2-hang-qwen36-iq4-$S --rounds 6 --first 0 --rotate "$LO" --out final2-long-qwen36-iq4-$S
 sv final2-long-box-hang-qwen36-iq4-$S --rounds 1 --first 2 --rotate "$LO" --out final2-long-box-qwen36-iq4-$S
+[ -f bench/plans/official-hang-qwen36-iq4-$S.json ] && sv official-hang-qwen36-iq4-$S --rounds 6 --first 0 --rotate "$LO" --out official-long-qwen36-iq4-$S
 echo "$(date) i7: all done"
