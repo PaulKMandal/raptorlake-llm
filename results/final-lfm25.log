@@ -333,3 +333,20 @@
 0.57.689.005 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1831, progress = 1.00, t =  11.84 s / 154.61 tokens per second
 ##### minus new Mesa, round 2
 3.04.869.501 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1831, progress = 1.00, t = 134.18 s / 13.65 tokens per second
+##### D llama.cpp, graphics, round 2
+0.58.158.208 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1319, progress = 0.72, t =   7.39 s / 178.47 tokens per second
+1.00.961.851 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1831, progress = 1.00, t =  10.19 s / 179.61 tokens per second
+##### E newest llama.cpp, processor, round 2
+1.16.046.937 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1319, progress = 0.72, t =  30.72 s / 42.94 tokens per second
+1.30.310.896 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1831, progress = 1.00, t =  44.98 s / 40.70 tokens per second
+##### minus large batches, round 2
+1.01.155.599 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1319, progress = 0.72, t =  12.13 s / 108.78 tokens per second
+1.05.095.998 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1831, progress = 1.00, t =  16.07 s / 113.97 tokens per second
+##### A app as shipped, round 2
+0.07.099.001 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 2277513472
+0.07.099.004 E graph_reserve: failed to allocate compute buffers
+0.07.101.459 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.07.101.462 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.07.101.465 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.07.101.468 E srv    load_model: failed to create_context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.07.102.017 E srv  server_run_i: exiting due to model loading error
