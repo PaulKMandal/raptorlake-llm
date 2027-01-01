@@ -1,0 +1,6 @@
+ 1 threads: median 22.0 GB/s, best 26.6
+ 2 threads: median 26.8 GB/s, best 38.1
+ 4 threads: median 27.5 GB/s, best 42.6
+ 6 threads: median 27.6 GB/s, best 50.5
+10 threads: median 43.1 GB/s, best 57.1
+14 threads: median 25.1 GB/s, best 57.3

@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-static char *buf; static size_t size = 2UL << 30; static int nt; static long long sink[256];
+static char *buf; static size_t size = 2UL << 30; static int nt; static volatile long long sink[256]; // volatile: otherwise GCC drops the whole read loop as dead code
 static double now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + t.tv_nsec * 1e-9; }
 static void *work(void *p) {
     long id = (long)p; size_t part = size / nt & ~255UL; __m256i *a = (__m256i *)(buf + id * part), s = _mm256_setzero_si256(), u = s, v = s, w = s;
