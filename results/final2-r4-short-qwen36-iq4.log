@@ -1,3 +1,8 @@
 ##### minus large batches and waiting, round 4
 1.25.856.997 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1491, progress = 0.74, t =  12.11 s / 123.08 tokens per second
 1.31.382.752 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2003, progress = 1.00, t =  17.64 s / 113.55 tokens per second
+##### llama.cpp, graphics, same image, round 4
+1.12.430.124 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1491, progress = 0.74, t =  11.39 s / 130.85 tokens per second
+1.18.050.871 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2003, progress = 1.00, t =  17.02 s / 117.72 tokens per second
+##### minus second draft token, round 4
+1.25.124.168 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2003, progress = 1.00, t =  18.44 s / 108.63 tokens per second
