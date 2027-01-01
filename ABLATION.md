@@ -57,6 +57,21 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 
 - 2026-12-31, second computer (the user's own i7-1370P laptop, 32 GB), decided before any run on it: all 540 runs with the same plan, texts, images, builds, kernel and package versions (`machines/`). Our settings stay as tuned on the first computer. One argument follows the processor, as in the app itself: "B app as shipped, processor" gets one thread per core. The skipping rule is applied separately, results are analysed separately and not averaged together. The power limits stay as the maker set them and are recorded.
 
+- 2026-12-31 21:27, during turn 2, decided by the user: the final tests pause after turn 2 of 6 (first said: after turn 3) for an investigation of writing speed, because tuning may not have levelled off. What raised the question: an estimate that writing uses less than half of the memory speed, and a phone that writes faster (not the results on the held-out texts). One lead did come from these results: a single draft token looks as good as two. The report must say so.
+  - Only tuning texts are used in the investigation.
+  - If our setup does not change: turns 3 to 6 follow unchanged, and all six turns are the data.
+  - If it changes: the final tests start again from turn 1 with the new setup and its own leave-one-out variants. Turns 1 and 2 are then reported as an earlier stage and not mixed in.
+  - Levelled off means: the largest remaining part could give less than 5% at best, or three ideas in a row gave less than 3%.
+
+- 2026-12-31 21:33, during turn 2, before any result of a changed setup. Dropping the garbage runs and, at 21:36, the shorter design were decided by the user:
+  - Setups with cancelled work in both of the first two long rounds (two different texts) are not run on long texts again. This replaces the rule with three texts. They are reported as failed 2 of 2. Their short runs stay.
+  - **Shorter design, used if our setup changes** (this laptop is free until 06:00 on January 2): new setup and all leave-one-out variants that work: 6 long rounds (each text twice) and 6 short rounds. Out-of-the-box setups: 1 new long round with the third text, which with turns 1 and 2 makes each long text once; short rounds until each text was used once. Every new round also contains the finished setup of turns 1 and 2, which is the new setup minus the new improvement.
+  - That setup is the check for joining old and new data: if its speeds on the same text differ from turns 1 and 2 by more than 3%, the out-of-the-box setups are run again on all texts.
+  - If time runs out, whole rounds are cut (6 long rounds to 3, each text once), never single setups because of their results.
+  - The unequal numbers of runs are stated in the report; each comparison is paired within rounds.
+
+- 2026-12-31, during turn 2, decided by the user: the final tests may be paused on the user's word so that the laptop can be used, and go on later. A pause comes between two runs; a run stopped in the middle is dropped and repeated. This replaces cutting rounds at 06:00 on January 2. Times of pauses and restarts are in `results/final.log`. `bench/serve.py` skips setups that already have a result for the round.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)

@@ -4,6 +4,9 @@ For the Claude Code session on that laptop, started by its owner (GitHub: PaulKM
 ## Goal
 All 540 runs of the final tests, exactly as on the first laptop (Framework Laptop 12, i5-1334U), for a journal paper. Same plan, texts, models, images, builds, kernel and packages; only the hardware differs. Results are analysed per computer. This is a repeat, so **do not tune, improve or change any setting**, even if something looks better. Problems that need a change: write them down with date and reason before going on.
 
+## Order of work (owner, night of 2026-12-31)
+First `machines/WRITING.md` (at most about 2 hours), then continue the 540 runs without asking. `machines/ORDERS.md` on `main` is where the first laptop leaves news: see there.
+
 ## State of the computer
 Fedora 45 Workstation on the whole internal drive, encrypted, Secure Boot on, GNOME, power mode Balanced, charger in. No updates before the setup: `packages.txt` has the exact versions of the first laptop, which were the current ones on 2026-12-31. If the repositories have moved on, get those exact builds from Fedora's Koji.
 

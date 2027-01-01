@@ -367,3 +367,30 @@ Later, anywhere: `bench/analyse.py`, the report, tidying the patch, texts for up
 - 14:15 to 14:50: my own light work ran next to the final tests (reading files, short containers for versions and checksums; no builds). Affected: the end of the short and the start of the long lfm25 part of turn 1. When analysing, compare turn 1 of lfm25 with the later turns; keep the runs. No more such work during runs.
 - 15:27: first long lfm25 round: Full 87.6 read, 9.04 write, clean. "minus waiting": work cancelled 25 times, so the 20 s limit also hits lfm25. "minus new Mesa" on the long text: `decode() failed: ErrorOutOfDeviceMemory` (HTTP 500 in the results), short texts work at 12 to 15 tokens/s.
 - 16:23: TURN 1 DONE (90 runs, 7 h 26 min), bundle packed in the gap in 14 s (`~/llm-work/bundle`, 2.4 GB), turn 2 running. Timetable told to the user: turns end about 23:00, 05:45, noon, 17:45, 23:15 on Jan 1 (turns 4 to 6 shorter if setups are skipped); laptop work done about 05:00 to 07:00 on Jan 2. Tell the user if it moves by more than an hour.
+
+## 2026-12-31 21:27, NEW ORDER from the user: after turn 3 (about 05:30 on Jan 1) investigate WRITING SPEED, before turns 4 to 6
+- `~/llm-work/stop-after-turn3.sh` runs in the background and stops the service `llm-final` after turn 3. If it is gone (restart), do this by hand.
+- Steps: (a) real memory speed, processor and graphics; (b) time per part of one written token (attention, experts, output, waiting); (c) graphics clock and power while writing; (d) upper bound for the biggest part. Then build only what the numbers support. Cheap ideas: one draft token, writing on the processor after reading on graphics, skipping the K/V copy.
+- Rules for what happens with the final tests afterwards, and when to stop: `ABLATION.md`, changes after the start.
+- 15 against 20 W stays after the final tests; do not touch the limit before.
+- The second laptop: set up, but do NOT start its 540 runs until our setup is final.
+- 21:28: CHANGED by the user: the pause comes after turn 2 (about 22:55 tonight), script `~/llm-work/stop-after-turn2.sh`. Afterwards either pursue what the investigation finds (then final tests again from turn 1) or go on with turn 3: `bench/final.sh 2` as the service `llm-final` (see `bench/start-final.sh` for the command). No approval needed for either; tell the user which one and give a timetable.
+- 21:33: the user decided to drop garbage runs. At 21:36 the user chose the shorter design in `ABLATION.md` for the case that our setup changes. Deadline on this laptop: 06:00 on January 2. Investigation until 06:30 on January 1 at the latest; if nothing is found, turn 3 should start by about 01:30.
+- 21:55, PREPARED for the investigation (from the existing profile `results/profile-LFM2.5-24B-A2B-UD-Q4_K_XL-ub512-faon-write.txt`, nothing new run). Tools: `bench/membw.c` (processor memory speed), `bench/opsum.py` (median step by operation).
+  - Correction: lfm25 reads more per token than the 1.3 GB guessed at 10:25. GB/s from sizes and times: output layer 278 MB in 9.05 ms = 31; `MUL_MAT_VEC q4_K 6144x2048` 32; experts up/gate (q4_K) 32; experts DOWN (q5_K, 36 x 423 us) only **20**; attention at 23,040 cells 27. Most steps are near the real memory speed already.
+  - **Lead 1, time outside graphics operations:** operations add up to 82 ms a token at 23K, but the server wrote 9.0 to 9.4 tokens/s (about 108 ms) on long texts. On short texts about 80 ms against about 65 ms (82 less the attention). So 15 to 25 ms a token may go to the processor side, waiting, or clock ramp-up. Profiler runs differ from normal runs, so measure this first.
+  - **Lead 2, experts DOWN matrices:** at 32 instead of 20 GB/s they would save about 5.5 ms (7%). Look at the `MUL_MAT_ID_VEC` shader for q5_K and q6_K.
+  - Order: membw with 1, 2, 4, 6, 10 threads; profile both models writing 64 tokens on a short text (BUILD=app, MAX_IN_FLIGHT=2); wall time per token against the sum; graphics clock and throttle flags while writing.
+- Writing on the processor after reading on graphics was already tried without gain (`LESSONS.md`); do not repeat it without a new reason.
+
+## ORDER from the user, 2026-12-31 evening (replaces earlier rules about 06:00)
+- Substantial gain found: validate it, then go straight on with the planned tests (shorter design). Do NOT pause by yourself: go on until the user says pause, probably about 06:00. No substantial gain: go on with turn 3.
+- Pause: `bench/pause.sh after` (finish the current run) or `now`. Go on: `bench/pause.sh go`, after a stop or restart `bench/go.sh TURN`.
+
+## 2026-12-31 evening, the i7-1370P (Lenovo 21F7S2GQ00) runs, and a new main suspect for writing: POWER
+- Set up, all app files identical, kernel and packages match. Trials (Full, short): qwen36-iq4 116.9 read, 8.39 write; lfm25 187.5 and 13.65; clean. 540 runs started 21:25 (before the "wait" note reached it).
+- Chip power while writing there: 13.9 to 14.0 W in all four runs seen, its MMIO long-term limit is 14 W. Only 9 to 20% faster writing than here in spite of probably twice the memory channels.
+- Here the limit is 15 W and long texts average about 15 W too. So writing may be held back by power on both, not by memory. Test this FIRST in the investigation: clock and throttle flags while writing; then the user's 15 against 20 W comparison decides it (the limit may be changed only for that test; ask or wait for the user's word to do it earlier than planned).
+- The user ALLOWED raising this laptop's limit from 15 to 20 W for a test tonight, right after turn 2 (not during it): `bench/power-test.sh`, about 30 minutes, then profiles (see "PREPARED for the investigation"). Afterwards the limit must read 15000000. This allowance is for the test, not for using 20 W from then on.
+- The user was asked to stop the 540 runs on the i7 until our setup is final; `machines/WRITING.md` is its task.
+- CHANGED: the i7 does not wait. It does `machines/WRITING.md` first (about 2 hours), then goes on with the 540 runs by itself. News for it goes into `machines/ORDERS.md` on main; if our setup changes, write there what to build and which runs follow.
