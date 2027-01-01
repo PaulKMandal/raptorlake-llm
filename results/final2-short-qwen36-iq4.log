@@ -1,0 +1,6 @@
+##### minus writing fixes, round 0
+1.04.426.095 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =    143, progress = 0.07, t =   3.07 s / 46.52 tokens per second
+1.22.981.301 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2187, progress = 1.00, t =  21.46 s / 101.93 tokens per second
+##### minus flash attention, round 0
+1.14.324.060 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =    143, progress = 0.07, t =   3.41 s / 41.93 tokens per second
+1.33.019.764 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2187, progress = 1.00, t =  21.93 s / 99.71 tokens per second
