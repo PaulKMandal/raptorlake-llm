@@ -1,0 +1,6 @@
+##### C app as shipped, new Mesa, round 0
+1.23.532.888 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   1675, progress = 0.76, t =  15.46 s / 108.31 tokens per second
+1.28.924.218 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2187, progress = 1.00, t =  18.77 s / 116.50 tokens per second
+##### llama.cpp, graphics, same image, round 0
+1.21.772.875 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1675, progress = 0.76, t =  16.66 s / 100.52 tokens per second
+1.24.428.603 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2187, progress = 1.00, t =  19.32 s / 113.21 tokens per second
