@@ -1,0 +1,2 @@
+### Thu Dec 31 11:45:33 PM PST 2026 (1, 2, 3 tokens)
+A=1: 28452.17 us/run 28827.62 us/run 33529.92 us/run
