@@ -231,3 +231,4 @@ write prose    minus writing fixes                      9.28 tok/s   9.28 to 9.2
 write prose    minus flash attention                    8.57 tok/s   8.57 to 8.57  n=1
 write prose    C app as shipped, new Mesa               7.64 tok/s   7.64 to 7.64  n=1
 write prose    B app as shipped, processor              5.38 tok/s   5.38 to 5.38  n=1
+/home/fedoraframework/bin/raptorlake-llm: f9bad29 pushed
