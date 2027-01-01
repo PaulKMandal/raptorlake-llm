@@ -255,3 +255,19 @@ write prose    minus writing fixes                      7.02 tok/s   7.02 to 7.0
 write prose    llama.cpp, graphics, same image          5.95 tok/s   5.95 to 5.95  n=1
 write prose    C app as shipped, new Mesa               5.74 tok/s   5.74 to 5.74  n=1
 FAIL llama.cpp, graphics, same image: HTTP Error 500: Internal Server Error
+read           minus all draft tokens                  64.22 tok/s   64.22 to 64.22  n=1
+read           minus writing fixes                     63.64 tok/s   63.64 to 63.64  n=1
+read           minus second draft token                63.33 tok/s   63.33 to 63.33  n=1
+read           Full                                    62.97 tok/s   62.97 to 62.97  n=1
+read           minus flash attention                   59.89 tok/s   59.89 to 59.89  n=1
+read           minus large batches                     53.95 tok/s   53.95 to 53.95  n=1
+read           minus large batches and waiting         53.74 tok/s   53.74 to 53.74  n=1
+read           C app as shipped, new Mesa              50.99 tok/s   50.99 to 50.99  n=1
+write prose    Full                                     5.90 tok/s   5.90 to 5.90  n=1
+write prose    minus large batches and waiting          5.84 tok/s   5.84 to 5.84  n=1
+write prose    minus large batches                      5.76 tok/s   5.76 to 5.76  n=1
+write prose    minus second draft token                 5.59 tok/s   5.59 to 5.59  n=1
+write prose    minus writing fixes                      5.12 tok/s   5.12 to 5.12  n=1
+write prose    minus all draft tokens                   4.52 tok/s   4.52 to 4.52  n=1
+write prose    minus flash attention                    2.70 tok/s   2.70 to 2.70  n=1
+write prose    C app as shipped, new Mesa               2.07 tok/s   2.07 to 2.07  n=1
