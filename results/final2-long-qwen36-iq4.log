@@ -70,3 +70,17 @@
 8.22.307.171 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  24576, progress = 0.96, t = 431.85 s / 56.91 tokens per second
 8.33.349.233 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  24986, progress = 0.98, t = 445.29 s / 56.11 tokens per second
 8.46.587.304 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  25498, progress = 1.00, t = 458.35 s / 55.63 tokens per second
+##### minus writing fixes, round 0
+1.30.623.976 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2048, progress = 0.08, t =  18.65 s / 109.84 tokens per second
+1.50.313.115 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   4096, progress = 0.16, t =  38.37 s / 106.76 tokens per second
+2.14.189.858 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   6144, progress = 0.24, t =  62.06 s / 99.00 tokens per second
+2.39.480.413 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   8192, progress = 0.32, t =  87.20 s / 93.95 tokens per second
+3.06.527.578 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  10240, progress = 0.40, t = 114.12 s / 89.73 tokens per second
+3.35.565.085 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  12288, progress = 0.48, t = 142.97 s / 85.95 tokens per second
+4.07.306.636 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  14336, progress = 0.56, t = 174.43 s / 82.19 tokens per second
+4.39.750.759 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  16384, progress = 0.64, t = 206.83 s / 79.21 tokens per second
+5.17.796.630 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  18432, progress = 0.72, t = 244.38 s / 75.42 tokens per second
+5.55.516.246 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  20480, progress = 0.80, t = 282.15 s / 72.58 tokens per second
+6.38.041.723 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  22528, progress = 0.88, t = 324.19 s / 69.49 tokens per second
+6.58.746.194 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  23454, progress = 0.92, t = 346.30 s / 67.73 tokens per second
+7.44.610.701 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  25498, progress = 1.00, t = 390.44 s / 65.31 tokens per second
