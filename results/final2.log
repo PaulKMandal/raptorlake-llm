@@ -271,3 +271,4 @@ write prose    minus writing fixes                      5.12 tok/s   5.12 to 5.1
 write prose    minus all draft tokens                   4.52 tok/s   4.52 to 4.52  n=1
 write prose    minus flash attention                    2.70 tok/s   2.70 to 2.70  n=1
 write prose    C app as shipped, new Mesa               2.07 tok/s   2.07 to 2.07  n=1
+/home/fedoraframework/bin/raptorlake-llm: 80cfbdd pushed
