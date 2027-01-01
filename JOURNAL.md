@@ -475,3 +475,10 @@ See `ABLATION.md` (same time) for numbers and reasons. `bench/image2.sh` builds 
 ### 2027-01-01 03:04 Queue after the final tests (all approximate, without pauses)
 
 1. Rounds 1 to 6 (`llm-final`), about 19:30. 2. Failed variants with the new setup, starts by itself (`llm-failed-wait`), about 20:45. 2b. Plain llama.cpp in our image (`llm-plain-wait`, `bench/final2-plain.sh`), about 1 h 20; everything after it is later by that much. 3. 15 against 20 W on long texts (then check the limit reads 15000000), about 22:15. 4. Larger perplexity comparison, and at the same time `bench/small-get.sh` (20.2 GB; a download cannot change perplexity), about 00:15. 5. Hardware details, push, about 00:45. 6. `bench/small.sh`, done about 02:05 on January 2. 7. Last: `bench/final2-late.sh run` (six frozen round 3 runs, about 1 h 45), done about 03:50; only if it can finish before 06:00. The laptop is needed by its user at 06:00 on January 2.
+
+### 2027-01-01 03:46 Handover of this laptop, January 2
+
+The owner's priority: this laptop must work properly when its user gets it at 06:00. The i7 has more time.
+- No test may be running after **05:00**. Don't start one that can't finish by then; the six moved runs go first, then Gemma, then Qwen3.5.
+- 05:00 to 05:30: stop what I started (`llm-awake`, `llm-autosave.timer`, waiting services), limit at 15 W, push, ask each model one question through the live app, then `bench/handover.sh` until every line says ok.
+- The live app keeps its version (`:tuned`) unless the owner decides otherwise.
