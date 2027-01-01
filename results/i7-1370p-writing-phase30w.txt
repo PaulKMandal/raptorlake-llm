@@ -1,0 +1,8 @@
+results/i7-1370p-writing-speed30w-lfm25-2000.jsonl  2000 tok   57.4 ms/tok | writing:  1400 MHz (min 1100, max 1400)  pl1  32%  chip  19.5 W  graphics  11.1 W
+results/i7-1370p-writing-speed30w-lfm25-64.jsonl    64 tok   59.4 ms/tok | writing:  1400 MHz (min 1400, max 1400)  pl1   0%  chip  15.6 W  graphics   9.2 W
+results/i7-1370p-writing-speed30w-lfm25-64.jsonl    64 tok   54.8 ms/tok | writing:  1400 MHz (min 1400, max 1400)  pl1   0%  chip  15.8 W  graphics   9.0 W
+results/i7-1370p-writing-speed30w-lfm25-64.jsonl    64 tok   54.6 ms/tok | writing:  1400 MHz (min 1400, max 1400)  pl1   0%  chip  15.6 W  graphics   9.1 W
+results/i7-1370p-writing-speed30w-qwen36-1200.jsonl  1200 tok   79.9 ms/tok | writing:  1400 MHz (min 1100, max 1400)  pl1  37%  chip  19.3 W  graphics  11.8 W
+results/i7-1370p-writing-speed30w-qwen36-64.jsonl    64 tok  139.7 ms/tok | writing:  1250 MHz (min 1150, max 1400)  pl1  77%  chip  13.7 W  graphics   7.6 W
+results/i7-1370p-writing-speed30w-qwen36-64.jsonl    64 tok   98.3 ms/tok | writing:  1400 MHz (min 1400, max 1400)  pl1   0%  chip  16.0 W  graphics  10.1 W
+results/i7-1370p-writing-speed30w-qwen36-64.jsonl    64 tok   98.3 ms/tok | writing:  1400 MHz (min 1400, max 1400)  pl1   0%  chip  15.4 W  graphics   9.7 W

@@ -1,5 +1,5 @@
 # What limits writing speed on the i7-1370P (ThinkPad T14s Gen 4)?
-Task: `machines/WRITING.md`. Measured 2026-12-31 from 22:00 Pacific, charger in, final runs paused, nothing else running. Raw data in `results/i7-1370p-writing-*` and `results/profile-*-write-i7-1370p.txt`. Status: **done** (22:30); the 540 runs continue after this.
+Task: `machines/WRITING.md`. Measured 2026-12-31 from 22:00 Pacific, charger in, final runs paused, nothing else running. Raw data in `results/i7-1370p-writing-*` and `results/profile-*-write-i7-1370p.txt`. Status: **done** (22:47); the 540 runs continue after this.
 
 ## What is tested, and why
 Writing (one token after another) is the slow part for the owner. On paper the i7 should write much faster than the Framework: twice the memory width (128 instead of 64 bits) and a bigger graphics unit. In the first final runs it wrote only 9 to 20 % faster, and its chip drew 13.9 to 14.0 W while writing, right at a 14 W limit. So the question is which of four things sets the pace:
@@ -48,9 +48,26 @@ Only the writing phase, after the first token:
 ## Bug found: `bench/membw.c` measured nothing
 The result of the read loop went into a `static` array that is never read, so GCC -O3 removed the whole loop (`work()` compiled to `xor eax,eax; ret`) and printed up to 196,818 GB/s. Fixed by declaring the array `volatile`; the loop is back (checked with objdump). **Any membw numbers from the first laptop are invalid and need a rerun with the fixed file.**
 
+### Test at 30 W (owner's request, 22:32 to 22:45)
+Power mode Performance (the GNOME menu, through tuned-ppd) for one test, then back to Balanced: platform profile `performance`, MMIO long-term limit **30 W** instead of 14 W, processor preference `performance`. This proves that the power mode sets the limit. Same tests, same build (`results/i7-1370p-writing-speed30w-*`, `results/i7-1370p-writing-phase30w.txt`):
+
+| Writing, ms per token | 14 W (Balanced) | 30 W (Performance) | Faster |
+|---|---|---|---|
+| lfm25, 64 tokens (runs 2 and 3) | 74.3, 75.2 | 54.8, 54.6 | 27 % |
+| lfm25, 2000 tokens | 73.7 | 57.4 | 22 % |
+| qwen36-iq4, 64 tokens (runs 2 and 3) | 130.1, 130.2 | 98.3, 98.3 | 24 % |
+| qwen36-iq4, 1200 tokens | 101.1 | 79.9 | 21 % |
+| Graphics clock while writing | 1100 MHz, PL1 flag on | 1400 MHz, PL1 flag off (short runs) | +27 % |
+| Chip power while writing | 8 to 11 W | 15.5 to 19.5 W | |
+
+- **Writing speed follows the graphics clock almost one to one** (clock +27 %, speed +21 to 27 %). So writing is bound by the graphics clock, and the clock by the power limit. At 14 W the memory path is not what limits.
+- Even at 30 W the clock stays at 1400, not 1500 MHz, and the chip draws only about 16 to 20 W. The long runs show the PL1 flag again in about a third of the samples.
+- At 14 W the PL1 flag was on while the measured chip power was only 8 to 11 W. The limit seems to count more than the package counter shows, or it caps the graphics below the package limit; not resolved.
+- For the 540 runs the limit stays at 14 W (Balanced), as in the plan; the test changed nothing else.
+
 ## Conclusion
 - **Not memory.** The processor reads the same memory at 57 GB/s; the graphics reach 30 to 34 GB/s (44 % of 77), hardly more than the Framework with half the width.
-- **Power: likely, not proven.** The graphics run at 1100 of 1500 MHz with the PL1 throttle flag on all the time, but the measured chip power while writing is 8 to 11 W, under the 14 W limit, and the speed does not change over time. Proving it needs a higher limit (here: the Performance profile), which the 540 runs forbid. **The Framework's planned 15 against 20 W test decides it for both laptops.** If the clock were the limit and the steps scaled with it, 1500 MHz would give about 34 x 1500/1100 = 46 GB/s, about a quarter less time per token.
+- **Power: yes, the main limit at 14 W.** Raising the limit to 30 W raised the graphics clock from 1100 to 1400 MHz and made writing 21 to 27 % faster with both models (table above). The graphics steps speed up with the clock, so the "unused memory bandwidth" at 14 W is mostly a slow graphics clock, not slow code. Code that reads memory better gains less than it seems while the clock is held down.
 - **Graphics code, two slow steps, worth fixing either way** (they are slow next to other steps of the same run, at the same clock):
   - lfm25 expert down with fused sum, q5_K: 23.3 GB/s against 34.5 for q5_K without the sum. At 34 GB/s: 13.8 ms becomes about 9.4 ms per token, **about 6 % faster writing**.
   - qwen36-iq4 output layer, q6_K 248320x2048: 18.7 GB/s against 34 for q8_0 of similar size. At 34 GB/s it saves about 10 ms per draft step and per check step, **about 10 to 12 % faster writing**.
