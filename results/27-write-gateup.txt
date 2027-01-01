@@ -2,3 +2,62 @@
 check GGML_VK_MOE_GU_ANY=1 GGML_VK_MOE_GU_TOK=8:   1877/1877 tests passed
 check GGML_VK_MOE_GU_ANY=1 GGML_VK_MOE_GU_TOK=8 GGML_VK_MOE_GU_SG=16:   1877/1877 tests passed
 check GGML_VK_NO_MMVQ_TYPES=iq3_s,q3_K,iq4_xs:   1877/1877 tests passed
+== A=1 | tokens 675 read 48.4 cancelled: 0
+## 38 steps of this kind, 18.0 ms each
+   13.89 ms  MUL_MAT_VEC q6_K m=248320 n=1 k=2048
+## 18 steps of this kind, 196.4 ms each
+   56.55 ms  MUL_MAT_ID_VEC iq3_s m=512 n=8 k=2048 n_expert=256 batch=3
+   25.33 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC iq4_xs m=2048 n=8 k=512 n_expert=256 batch=3
+   22.96 ms  MUL_MAT_VEC q6_K m=248320 n=3 k=2048
+    1.88 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q6_K m=2048 n=8 k=512 n_expert=256 batch=3
+    1.06 ms  MUL_MAT_ID_VEC iq4_xs m=512 n=8 k=2048 n_expert=256 batch=3
+== GGML_VK_MOE_GU_ANY=1 GGML_VK_MOE_GU_TOK=8 | tokens 675 read 45.5 cancelled: 0
+## 36 steps of this kind, 31.5 ms each
+   14.27 ms  MUL_MAT_VEC q6_K m=248320 n=1 k=2048
+   12.37 ms  MOE_GATE_UP MUL_MAT_ID_VEC q3_K m=512 n=8 k=2048 n_expert=256
+    0.18 ms  MOE_GATE_UP MUL_MAT_VEC q8_0 m=512 n=1 k=2048
+## 17 steps of this kind, 969.4 ms each
+  808.62 ms  MOE_GATE_UP MUL_MAT_ID_VEC iq3_s m=512 n=8 k=2048 n_expert=256 batch=3
+   25.46 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC iq4_xs m=2048 n=8 k=512 n_expert=256 batch=3
+   23.21 ms  MUL_MAT_VEC q6_K m=248320 n=3 k=2048
+   19.76 ms  MOE_GATE_UP MUL_MAT_ID_VEC iq4_xs m=512 n=8 k=2048 n_expert=256 batch=3
+    2.12 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q6_K m=2048 n=8 k=512 n_expert=256 batch=3
+== GGML_VK_MOE_GU_ANY=1 GGML_VK_MOE_GU_TOK=8 GGML_VK_MOE_GU_SG=16 | tokens 675 read 45.0 cancelled: 0
+## 36 steps of this kind, 31.5 ms each
+   14.75 ms  MUL_MAT_VEC q6_K m=248320 n=1 k=2048
+   11.88 ms  MOE_GATE_UP MUL_MAT_ID_VEC q3_K m=512 n=8 k=2048 n_expert=256
+    0.16 ms  MOE_GATE_UP MUL_MAT_VEC q8_0 m=512 n=1 k=2048
+## 17 steps of this kind, 943.9 ms each
+  779.65 ms  MOE_GATE_UP MUL_MAT_ID_VEC iq3_s m=512 n=8 k=2048 n_expert=256 batch=3
+   26.24 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC iq4_xs m=2048 n=8 k=512 n_expert=256 batch=3
+   23.21 ms  MUL_MAT_VEC q6_K m=248320 n=3 k=2048
+   19.89 ms  MOE_GATE_UP MUL_MAT_ID_VEC iq4_xs m=512 n=8 k=2048 n_expert=256 batch=3
+    2.15 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q6_K m=2048 n=8 k=512 n_expert=256 batch=3
+== GGML_VK_NO_MMVQ_TYPES=iq3_s,q3_K,iq4_xs | tokens 675 read 46.5 cancelled: 0
+## 36 steps of this kind, 25.3 ms each
+   13.99 ms  MUL_MAT_VEC q6_K m=248320 n=1 k=2048
+    7.94 ms  MOE_GATE_UP MUL_MAT_ID_VEC q3_K m=512 n=8 k=2048 n_expert=256
+## 18 steps of this kind, 193.3 ms each
+   53.63 ms  MUL_MAT_ID_VEC iq3_s m=512 n=8 k=2048 n_expert=256 batch=3
+   25.33 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC iq4_xs m=2048 n=8 k=512 n_expert=256 batch=3
+   22.95 ms  MUL_MAT_VEC q6_K m=248320 n=3 k=2048
+    1.89 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q6_K m=2048 n=8 k=512 n_expert=256 batch=3
+    1.05 ms  MUL_MAT_ID_VEC iq4_xs m=512 n=8 k=2048 n_expert=256 batch=3
+== GGML_VK_MOE_SUM_SG=32 | tokens 675 read 47.4 cancelled: 0
+## 38 steps of this kind, 18.2 ms each
+   13.93 ms  MUL_MAT_VEC q6_K m=248320 n=1 k=2048
+## 18 steps of this kind, 206.3 ms each
+   56.79 ms  MUL_MAT_ID_VEC iq3_s m=512 n=8 k=2048 n_expert=256 batch=3
+   34.93 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC iq4_xs m=2048 n=8 k=512 n_expert=256 batch=3
+   22.94 ms  MUL_MAT_VEC q6_K m=248320 n=3 k=2048
+    2.01 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q6_K m=2048 n=8 k=512 n_expert=256 batch=3
+    1.06 ms  MUL_MAT_ID_VEC iq4_xs m=512 n=8 k=2048 n_expert=256 batch=3
+== A=1 | tokens 675 read 47.9 cancelled: 0
+## 38 steps of this kind, 18.0 ms each
+   13.90 ms  MUL_MAT_VEC q6_K m=248320 n=1 k=2048
+## 18 steps of this kind, 196.3 ms each
+   56.52 ms  MUL_MAT_ID_VEC iq3_s m=512 n=8 k=2048 n_expert=256 batch=3
+   25.33 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC iq4_xs m=2048 n=8 k=512 n_expert=256 batch=3
+   22.94 ms  MUL_MAT_VEC q6_K m=248320 n=3 k=2048
+    1.89 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q6_K m=2048 n=8 k=512 n_expert=256 batch=3
+    1.06 ms  MUL_MAT_ID_VEC iq4_xs m=512 n=8 k=2048 n_expert=256 batch=3
