@@ -60,3 +60,7 @@ Waiting only helps while every single step is well under 20 seconds.
 - Rootless Podman here cannot limit processor cores (`--cpuset-cpus` fails).
 - A long command pasted into a terminal can break where it wraps; use a script.
 - llama.cpp pull request #470 of the unslothai fork is AGPL. It was only tested locally and is not copied here.
+
+## Control setups must share everything but the thing tested
+- **What went wrong:** the plain llama.cpp comparison ran in the development container, with another graphics driver, compiler and system library than our setup. It was noted for the report instead of being fixed at once.
+- **Rule:** before a comparison starts, list the differences between both sides by version and checksum, and remove every one that is not being tested. If one is found later, tell the owner at once.

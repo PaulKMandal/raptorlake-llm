@@ -405,3 +405,108 @@ Turn 2 is still running, so nothing heavy has run for this yet. From the i7's ne
 2. `lfm25`, expert down projection with the sum (q5_K).
 
 `~/llm-work/src-write` is the app's source plus switches (environment variables) for both steps: integer or float version, rows per group, group size, subgroup size. `bench/write-ops.sh` times them. Not built or run yet. `bench/membw.c` is the i7's corrected version, `bench/opbw.py` and `bench/writephase.py` are also from there.
+
+### 2026-12-31 22:45 More ideas for the output layer of `qwen36-iq4`
+
+- Store the output layer as q8_0 instead of q6_K (about 540 instead of 417 MB). At the 31 GB/s of the good steps that is about 17 ms instead of 24. Needs a check of answer quality and memory use. Only if the switches in `bench/write-ops.sh` don't bring q6_K close to that.
+- One draft token instead of two (one output layer step less per cycle); compare on the tuning texts.
+- Only the output layer on the processor. Both chips share the power limit, so no gain is expected without measuring.
+
+### 2026-12-31 23:20 15 against 20 W on this laptop: writing 5 to 6 % faster, reading unchanged
+
+`bench/power-test.sh 3`, 23:02 to 23:19, finished setup, short tuning text, 256 tokens written, order alternating. Limit back at 15 W (checked).
+
+| tok/s (3 runs each) | 15 W | 20 W | |
+|---|---|---|---|
+| lfm25 writes | 12.28, 12.11, 11.67 (mean 12.02) | 12.92, 12.68, 12.79 (12.80) | +6.5 % |
+| qwen36-iq4 writes | 6.84, 6.86, 6.87 (6.86) | 7.13, 7.23, 7.31 (7.22) | +5.3 % |
+| lfm25 reads | 156.0 to 156.3 | 156.2 to 156.3 | none |
+| qwen36-iq4 reads | 97.1 to 97.4 | 97.4 to 97.5 | none |
+
+Graphics clock while active (samples every 0.5 s over whole runs, reading, loading and writing together): at the 1250 MHz maximum in 49 % of samples at 15 W and 82 % at 20 W; power throttle flag in 33 % and 0 %. Highest temperature 82 C.
+
+So power is a small limit here, unlike on the i7 (21 to 27 % less time per token with 30 instead of 14 W). At 20 W the throttle flag is never set, so more than 20 W should give little. What is left is memory, graphics code and time outside the graphics steps. Long texts were not tested.
+
+### 2026-12-31 23:55 Output layer of qwen36-iq4: twice as fast for one token
+
+`results/23-write-ops.txt` (one pass) and `results/24-write-q6k.txt` (forwards and backwards), 15 W, q6_K 248320 x 2048, ms for 1, 2 and 3 tokens at once:
+
+| | 1 | 2 | 3 |
+|---|---|---|---|
+| as it was (integer shader, 1 row per group) | 28.5, 29.1 | 28.8, 29.3 | 33.5, 33.1 |
+| float shader, 4 rows | **14.2, 14.3** | 20.8, 20.9 | 40.3, 40.6 |
+| integer shader, 4 rows | 24.4, 23.9 | 22.4, 21.8 | **24.9, 23.6** |
+| 8 rows, float | 13.8, 14.1 | 52.3, 53.2 | 94.9, 96.6 |
+| 8 rows, integer | 23.2, 23.8 | 22.4, 22.4 | 25.7, 24.8 |
+
+14.2 ms is about 29 GB/s. Written into `src-write` (Intel integrated graphics only): one token float with 4 rows, more tokens integer with 4 rows. Not built yet.
+The one-token case is used in every draft step, the three-token case in every check step. Expected: about 28 of 380 ms per cycle on long texts (an estimate).
+
+The timings of the expert step in `23-write-ops.txt` are invalid (the speed test repeats only the last addition). Timed in the real model instead: `bench/write-moe.sh`, `results/25-write-moe.txt`.
+
+### 2027-01-01 00:30 Two fixes together: writing 10 to 16 % faster in the real server
+
+`src-write` (build `write`) against `build/app`, both in `llm-dev` (Mesa 26.3.3), 15 W, short tuning text, two rounds, `results/26-new-*.jsonl`, `bench/new-vs-before.sh`.
+Fixes: (1) q6_K output layer, float shader with 4 rows for one token, integer shader with 4 rows for more; (2) expert down projection with sum: 16 lanes instead of 32 per subgroup (lfm25 profile: 15.1 to 8.7 ms per token). 8 lanes is WRONG for q6_K (fails the checks, divides blocks by zero), do not use. Checks: MOE_DOWN_SUM 79/79, MUL_MAT_ID 1798/1798, MUL_MAT q6_K 110/110.
+Replies differ in wording from before (rounding); answer quality must be compared (perplexity) before this is adopted.
+
+Third candidate: gate+up of the experts in qwen36-iq4 (iq3_s), 57 of 315 ms per check step at about 11 GB/s. The fused kernel is refused for more than 2 tokens and for types that use the integer shader (limits from an RTX 5090). Switches `GGML_VK_MOE_GU_ANY`, `_TOK`, `_SG`; `bench/write-gateup.sh`, `results/27-write-gateup.txt`.
+
+### 2027-01-01 00:45 qwen36-iq4, first expert step: fused kernel rejected; next idea table copies
+
+`results/27-write-gateup.txt` (ms per check step of 3 tokens, short text): iq3_s gate and up 56.5 as it is, 809 with the fused kernel (780 with 16 lanes), 53.6 with the float shader instead of the integer one (but q3_K gets slower in draft steps). Correct but rejected: the original limits hold here too.
+The 16-lane down+sum step also helps this model: iq4_xs 25.3 instead of 34.9 ms per check step.
+Next, `bench/write-iq3s.sh`: every workgroup (8 lanes, 8 rows) first copies a 512-entry table, 64 loads per lane, about as much as the rows themselves need. Try 16 and 32 rows and 32 lanes.
+
+### 2027-01-01 01:10 Third fix, attention closed, code frozen for the deciding run
+
+- **Third fix:** iq3_s expert gate and up, integer shader with 32 instead of 8 lanes per workgroup (fewer loads per lane for its 512-entry table): 56.5 to 33.4 ms per check step of 3 tokens. 16 and 32 rows are far slower (108, 301), 4 rows 37.8.
+- **Attention for writing, closed.** Widths and block shapes in `results/29-fa-width.txt`. 16 x 16 threads looked 23 % faster but FAILED 56 of 116 checks: with enforced subgroups and a row split, the threads of one row must be exactly one subgroup, or the rest of the row is dropped. All valid settings are slower than the default. LESSON: check correctness before believing a speed-up; a kernel that skips work is fast.
+- **Level reached:** what is left offers under 5 % each by estimate (q8_0 matrices at 25 to 27 GB/s, iq4_xs down at about 20), except attention with 3 queries, where every idea tried has failed.
+- **Patch:** `patches/llama-intel-writing.patch` on top of `llama-intel-attention.patch`, test cases in `llama-intel-writing-tests.patch`. About 20 lines, only for Intel integrated graphics. Three changes: q6_K matrix-vector (4 rows, float for one column), down+sum with 16 lanes, iq3_s with 32.
+- Running: `bench/decide.sh` (checks, `results/30-*`: short and long tuning text, one and two draft tokens, perplexity fed 1 and 3 tokens at a time). If good: image, end-to-end check, new plans, shorter design, orders for the i7.
+
+### 2027-01-01 02:10 Decision: new setup, shorter final tests
+
+See `ABLATION.md` (same time) for numbers and reasons. `bench/image2.sh` builds `:final2` and `:final2-oldmesa` and asks both models through the whole app. Then `bench/go2.sh` starts the shorter tests (service `llm-final`, output `results/final2.log`, pause with `bench/pause.sh`). About 17 hours. After a restart of the computer: power permissions first, then `bench/go2.sh`.
+
+- 02:23 image checked through the whole app (`:final2`, same Mesa 26.1.6), final tests of the shorter design started.
+
+### 2027-01-01 03:04 Queue after the final tests (all approximate, without pauses)
+
+1. Rounds 1 to 6 (`llm-final`), about 19:30. 2. Failed variants with the new setup, starts by itself (`llm-failed-wait`), about 20:45. 2b. Plain llama.cpp in our image (`llm-plain-wait`, `bench/final2-plain.sh`), about 1 h 20; everything after it is later by that much. 3. 15 against 20 W on long texts (then check the limit reads 15000000), about 22:15. 4. Larger perplexity comparison, and at the same time `bench/small-get.sh` (20.2 GB; a download cannot change perplexity), about 00:15. 5. Hardware details, push, about 00:45. 6. `bench/small.sh`, done about 02:05 on January 2. 7. Last: `bench/final2-late.sh run` (six frozen round 3 runs, about 1 h 45), done about 03:50; only if it can finish before 06:00. The laptop is needed by its user at 06:00 on January 2.
+
+### 2027-01-01 03:46 Handover of this laptop, January 2
+
+The owner's priority: this laptop must work properly when it is handed to its user. The i7 has more time.
+- Hard stop for tests: **06:00** (set by the owner, 2027-01-01 03:47; I had written 05:00). Don't start one that can't finish by then; the six moved runs go first, then Gemma, then Qwen3.5.
+- Right after the last test, at 06:00 at the latest: stop what I started (`llm-awake`, `llm-autosave.timer`, waiting services), limit at 15 W, push, ask each model one question through the live app, then `bench/handover.sh` until every line says ok.
+- The live app keeps its version (`:tuned`) unless the owner decides otherwise.
+
+### 2027-01-01 04:06 Current queue (replaces the earlier ones)
+
+1. `llm-final` = `bench/final2-rounds.sh`: six rounds with the originals, then the variants that failed before (237 runs). `llm-failed-wait` and `llm-plain-wait` are stopped, no longer needed. Pause with `bench/pause.sh`, go on with `bench/go2.sh`.
+2. 15 against 20 W on a long tuning text, about 12 runs; then the limit must read 15000000.
+3. Larger perplexity comparison, with `bench/small-get.sh` at the same time.
+4. `bench/small.sh` (MiniCPM5, Qwen3.5-9B, Gemma 4 E4B), done about 04:35 on January 2. If time is short: leave out Gemma, then Qwen3.5, then MiniCPM5.
+5. Hard stop 06:00, then the handover steps and `bench/handover.sh`.
+
+Not run here: `bench/final2-late.sh` (six moved runs; i7 only).
+
+### 2027-01-01 04:14 Added to the end of the queue
+
+After `bench/small.sh`: `bench/final2-turn3.sh graphics` (10 runs, about 30 minutes, done about 05:05). Then `bench/final2-turn3.sh processor` only if at least 2 hours are left before 06:00. If time is short, `graphics` goes before Gemma.
+
+### 2027-01-01 04:18 No fixed stop any more (owner): morning of January 2 is a soft target
+
+Replaces every "hard stop" above. Queue: rounds and failed variants (`llm-final`), 15 against 20 W, perplexity with download, `bench/small.sh`, `bench/final2-turn3.sh graphics`, `bench/final2-turn3.sh processor`, done about 07:10 without pauses. Nothing is dropped because of the clock; pause when the owner says so. Then the handover steps and `bench/handover.sh`.
+
+- 2027-01-01 04:20: `bench/final2-turn3.sh processor` now runs plain llama.cpp only (6 runs), the newest goes to the i7. End of all tests here about 06:15 on January 2 without pauses.
+
+- 2027-01-01 04:21: the newest llama.cpp is back in `bench/final2-turn3.sh processor` (12 runs). End of all tests here about 07:10 on January 2 without pauses. Only the owner removes it.
+
+- 2027-01-01 04:28: `bench/final2-turn3.sh graphics` has 12 runs now (newest llama.cpp, qwen36-iq4, long chat text added). End of all tests here about 07:25 on January 2 without pauses.
+
+- 2027-01-01 04:33: `llm-queue` (`bench/queue.sh start`, log `results/queue.log`) starts experiments 3 to 6 after the 237 runs. After `bench/pause.sh now`: `bench/go2.sh`, then `bench/queue.sh start`.
+
+- 2027-01-01 10:05: link check on the short chat text is off by +6.0 % (qwen36-iq4) and +6.3 % (lfm25) in writing for the unchanged old setup, reading within 2.5 %. Looked into: "C app as shipped, new Mesa", also unchanged, moved +3.0 % and -6.6 % on the same text. So it goes both ways and is no common drift. Speed went with the power drawn while writing (lfm25 old setup 18.6 -> 20.1 W, C 17.1 -> 15.1 W): a short reply lasts about 20 to 35 s, partly above 15 W on the short-term allowance, and how much of it is left differs from run to run. Replies are identical (same hash). Consequence: single short writing results can be off by about 6 %; compare averages over the six rounds only.

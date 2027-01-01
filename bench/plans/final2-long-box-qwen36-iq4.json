@@ -1,0 +1,50 @@
+{
+ "B app as shipped, processor": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:original",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "1",
+   "--device",
+   "none",
+   "--fit",
+   "on",
+   "-ub",
+   "512",
+   "-fa",
+   "on",
+   "-t",
+   "10",
+   "-c",
+   "32768"
+  ],
+  "env": {}
+ },
+ "C app as shipped, new Mesa": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "1",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-ub",
+   "512",
+   "-fa",
+   "off",
+   "-c",
+   "32768"
+  ],
+  "env": {}
+ }
+}

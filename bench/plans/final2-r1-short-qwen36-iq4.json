@@ -1,0 +1,259 @@
+{
+ "minus writing fixes": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:final",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-ub",
+   "2048",
+   "-fa",
+   "on",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_MAX_IN_FLIGHT": "2"
+  }
+ },
+ "Full": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:final2",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-ub",
+   "2048",
+   "-fa",
+   "on",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_MAX_IN_FLIGHT": "2"
+  }
+ },
+ "minus attention fix": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:final2",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-ub",
+   "2048",
+   "-fa",
+   "on",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_MAX_IN_FLIGHT": "2",
+   "GGML_VK_DISABLE_FA_MATMUL": "1"
+  }
+ },
+ "minus flash attention": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:final2",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-ub",
+   "2048",
+   "-fa",
+   "off",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_MAX_IN_FLIGHT": "2"
+  }
+ },
+ "minus waiting": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:final2",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-ub",
+   "2048",
+   "-fa",
+   "on",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "env": {}
+ },
+ "minus large batches": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:final2",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-ub",
+   "512",
+   "-fa",
+   "on",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_MAX_IN_FLIGHT": "2"
+  }
+ },
+ "minus large batches and waiting": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:final2",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-ub",
+   "512",
+   "-fa",
+   "on",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "env": {}
+ },
+ "minus second draft token": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:final2",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-ub",
+   "2048",
+   "-fa",
+   "on",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "1"
+  ],
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_MAX_IN_FLIGHT": "2"
+  }
+ },
+ "minus all draft tokens": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:final2",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-ub",
+   "2048",
+   "-fa",
+   "on"
+  ],
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_MAX_IN_FLIGHT": "2"
+  }
+ },
+ "C app as shipped, new Mesa": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "1",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-ub",
+   "512",
+   "-fa",
+   "off",
+   "-c",
+   "32768"
+  ],
+  "env": {}
+ },
+ "llama.cpp, graphics, same image": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf"
+  ],
+  "env": {}
+ }
+}

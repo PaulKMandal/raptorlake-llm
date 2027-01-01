@@ -1,0 +1,10 @@
+#!/bin/bash
+# quality.sh [CHUNKS=3]: perplexity of the old (app) and new (write) build on the long tuning text, fed 1 or 3 tokens at a time,
+# so that the steps used for writing are the ones tested. results/30-quality.txt
+cd "$(dirname "$0")/.." || exit 1
+systemctl --user is-active -q llm-final && { echo "the final tests are running"; exit 1; }
+D="podman run --rm --security-opt label=disable --device /dev/dri --group-add keep-groups -v $HOME/llm-work:/w:ro -v $HOME/.local/share/webui-local/models:/models:ro -e GGML_VK_DISABLE_ASYNC=1 -e GGML_VK_MAX_IN_FLIGHT=2 localhost/llm-dev"
+echo "### $(date)" | tee -a results/30-quality.txt
+for c in "qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf 1" "qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf 3" "lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf 1"; do set -- $c "${1:-3}"; for b in app write; do
+  s=$(date +%s); r=$($D timeout 900 /w/build/$b/bin/llama-perplexity -m /models/$1 -ngl 99 --fit on -fa on -f /w/long.txt -c 512 -b 512 -ub $2 --chunks ${CHUNKS:-3} 2>&1)
+  echo "$(basename $1 .gguf), $2 at a time, $b: $(echo "$r" | grep -E '^\[1\]|Final estimate' | paste -sd' ') ($(($(date +%s)-s)) s)$(echo "$r" | grep -iE 'error|nan' | head -2)" | tee -a results/30-quality.txt; done; done

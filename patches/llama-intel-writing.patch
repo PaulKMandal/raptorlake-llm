@@ -1,0 +1,76 @@
+--- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
++++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+@@ -4043,6 +4043,11 @@
+         return is_rdna3_or_4 ? 4u : rows;
+     };
+     uint32_t rm_iq = 2 * rm_kq;
++    // On Intel integrated graphics, q6_k output layers read twice as fast with 4 rows: the float shader for one column,
++    // the integer shader for more (see ggml_vk_should_use_mmvq). The float shader slows down with 4 rows and 3 columns.
++    const bool intel_uma = device->vendor_id == VK_VENDOR_ID_INTEL && device->uma;
++    const uint32_t rm_q6k_int = intel_uma ? 4u : rm_kq_int;
++    auto const &rm_q6k = [&](uint32_t i) { return intel_uma && i == 0 ? 4u : rm_kq; };
+ 
+     const bool use_subgroups = device->subgroup_arithmetic;
+     // The Imagination proprietary compiler rejects the subgroup-only dequant mul_mat_vec
+@@ -4116,7 +4121,7 @@
+             create_mat_vec_f32_bf16_pipelines(device->pipeline_dequant_mul_mat_vec_f32_bf16[w][GGML_TYPE_Q3_K][i], arr_dmmv_q3_k_f32[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
+             create_mat_vec_f32_bf16_pipelines(device->pipeline_dequant_mul_mat_vec_f32_bf16[w][GGML_TYPE_Q4_K][i], arr_dmmv_q4_k_f32[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
+             create_mat_vec_f32_bf16_pipelines(device->pipeline_dequant_mul_mat_vec_f32_bf16[w][GGML_TYPE_Q5_K][i], arr_dmmv_q5_k_f32[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
+-            create_mat_vec_f32_bf16_pipelines(device->pipeline_dequant_mul_mat_vec_f32_bf16[w][GGML_TYPE_Q6_K][i], arr_dmmv_q6_k_f32[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
++            create_mat_vec_f32_bf16_pipelines(device->pipeline_dequant_mul_mat_vec_f32_bf16[w][GGML_TYPE_Q6_K][i], arr_dmmv_q6_k_f32[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_q6k(i), 1, 1}, {wg_size_subgroup16, rm_q6k(i), i+1}, true, use_subgroups16, force_subgroup_size16);
+             create_mat_vec_f32_bf16_pipelines(device->pipeline_dequant_mul_mat_vec_f32_bf16[w][GGML_TYPE_TQ1_0][i], arr_dmmv_tq1_0_f32[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
+             create_mat_vec_f32_bf16_pipelines(device->pipeline_dequant_mul_mat_vec_f32_bf16[w][GGML_TYPE_TQ2_0][i], arr_dmmv_tq2_0_f32[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
+             create_mat_vec_f32_bf16_pipelines(device->pipeline_dequant_mul_mat_vec_f32_bf16[w][GGML_TYPE_IQ1_S][i], arr_dmmv_iq1_s_f32[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_iq, 1, 1}, {wg_size_subgroup16, rm_iq, i+1}, true, use_subgroups16, force_subgroup_size16);
+@@ -4146,7 +4151,7 @@
+             create_mat_vec_pipelines(device->pipeline_dequant_mul_mat_vec_f16[w][GGML_TYPE_Q3_K][i], arr_dmmv_q3_k_f16[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
+             create_mat_vec_pipelines(device->pipeline_dequant_mul_mat_vec_f16[w][GGML_TYPE_Q4_K][i], arr_dmmv_q4_k_f16[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
+             create_mat_vec_pipelines(device->pipeline_dequant_mul_mat_vec_f16[w][GGML_TYPE_Q5_K][i], arr_dmmv_q5_k_f16[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
+-            create_mat_vec_pipelines(device->pipeline_dequant_mul_mat_vec_f16[w][GGML_TYPE_Q6_K][i], arr_dmmv_q6_k_f16[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
++            create_mat_vec_pipelines(device->pipeline_dequant_mul_mat_vec_f16[w][GGML_TYPE_Q6_K][i], arr_dmmv_q6_k_f16[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_q6k(i), 1, 1}, {wg_size_subgroup16, rm_q6k(i), i+1}, true, use_subgroups16, force_subgroup_size16);
+             create_mat_vec_pipelines(device->pipeline_dequant_mul_mat_vec_f16[w][GGML_TYPE_TQ1_0][i], arr_dmmv_tq1_0_f16[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
+             create_mat_vec_pipelines(device->pipeline_dequant_mul_mat_vec_f16[w][GGML_TYPE_TQ2_0][i], arr_dmmv_tq2_0_f16[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_kq, 1, 1}, {wg_size_subgroup16, rm_kq, i+1}, true, use_subgroups16, force_subgroup_size16);
+             create_mat_vec_pipelines(device->pipeline_dequant_mul_mat_vec_f16[w][GGML_TYPE_IQ1_S][i], arr_dmmv_iq1_s_f16[reduc16], mul_mat_vec_num_bindings, sizeof(vk_mat_vec_push_constants), {rm_iq, 1, 1}, {wg_size_subgroup16, rm_iq, i+1}, true, use_subgroups16, force_subgroup_size16);
+@@ -4182,7 +4187,7 @@
+                     {GGML_TYPE_Q3_K, arr_dmmv_q3_k_q8_1[reduc], rm_kq_int},
+                     {GGML_TYPE_Q4_K, arr_dmmv_q4_k_q8_1[reduc], rm_kq_int},
+                     {GGML_TYPE_Q5_K, arr_dmmv_q5_k_q8_1[reduc], rm_kq_int},
+-                    {GGML_TYPE_Q6_K, arr_dmmv_q6_k_q8_1[reduc], rm_kq_int},
++                    {GGML_TYPE_Q6_K, arr_dmmv_q6_k_q8_1[reduc], rm_q6k_int},
+                     {GGML_TYPE_IQ1_S, arr_dmmv_iq1_s_q8_1[reduc], rm_iq_int(i)},
+                     {GGML_TYPE_IQ1_M, arr_dmmv_iq1_m_q8_1[reduc], rm_iq_int(i)},
+                     {GGML_TYPE_IQ2_XXS, arr_dmmv_iq2_xxs_q8_1[reduc], rm_iq_int(i)},
+@@ -5254,7 +5259,10 @@
+         size_t len = 0;
+         const char * data = nullptr;
+         GGML_ASSERT(ggml_vk_moe_vec_shader(device, type, len, data));
+-        const uint32_t sg = device->subgroup_size;
++        // The sum is much faster with 16 lanes than with 32 on Intel integrated graphics. The K-quant shaders need at least 16.
++        const bool sum_sg16 = key.sum_slots > 0 && device->vendor_id == VK_VENDOR_ID_INTEL && device->uma &&
++                              device->subgroup_size_control && device->subgroup_min_size <= 16 && device->subgroup_max_size >= 16;
++        const uint32_t sg = sum_sg16 ? 16 : device->subgroup_size;
+         const vk_moe_vec_config c = ggml_vk_moe_vec_config(key.sum_slots);
+         const std::string name = std::string("mul_mat_vec_moe_") + ggml_type_name(type) + "_k" + std::to_string(key.K) +
+                                  (key.glu >= 0 ? std::string("_") + ggml_glu_op_name((ggml_glu_op)key.glu) : "") +
+@@ -7528,6 +7536,10 @@
+         if (ctx->device->vendor_id == VK_VENDOR_ID_INTEL) {
+             dmmv_wg = DMMV_WG_SIZE_SUBGROUP;
+         }
++        // iq3_s copies a 512-entry table to shared memory in every workgroup. With 4 subgroups that takes a quarter of the loads per lane.
++        if (a_type == GGML_TYPE_IQ3_S && ctx->device->vendor_id == VK_VENDOR_ID_INTEL && ctx->device->uma) {
++            dmmv_wg = DMMV_WG_SIZE_LARGE;
++        }
+         return ctx->device->pipeline_dequant_mul_mat_vec_id_q8_1[dmmv_wg][a_type][dst_idx];
+     }
+ 
+@@ -8917,6 +8929,11 @@
+         return true;
+     }
+ 
++    // Integrated graphics read q6_k at about 30 GB/s with the float shader, and at 17 GB/s with this one.
++    if (src0_type == GGML_TYPE_Q6_K && device->vendor_id == VK_VENDOR_ID_INTEL && device->uma && device->architecture != vk_device_architecture::INTEL_XE2) {
++        return false;
++    }
++
+     // Quantization overhead is not worth it for small k
+     switch (device->vendor_id) {
+     case VK_VENDOR_ID_NVIDIA:

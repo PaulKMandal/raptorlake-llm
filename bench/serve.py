@@ -110,7 +110,7 @@ def main():
     for n in range(a.first, a.first + a.rounds):
         with open(texts[n % len(texts)]) as f:
             text = f.read()
-        done = finished(out, n) if a.out.startswith("final-") else set()
+        done = finished(out, n) if a.out.startswith(("final-", "final2-", "small-", "31-")) else set()
         order = [k for k in plan if k not in done]; random.shuffle(order)
         for name in order:
             wait_if_paused()

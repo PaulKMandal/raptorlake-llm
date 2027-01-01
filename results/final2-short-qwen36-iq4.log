@@ -1,0 +1,25 @@
+##### minus writing fixes, round 0
+1.04.426.095 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =    143, progress = 0.07, t =   3.07 s / 46.52 tokens per second
+1.22.981.301 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2187, progress = 1.00, t =  21.46 s / 101.93 tokens per second
+##### minus flash attention, round 0
+1.14.324.060 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =    143, progress = 0.07, t =   3.41 s / 41.93 tokens per second
+1.33.019.764 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2187, progress = 1.00, t =  21.93 s / 99.71 tokens per second
+##### minus large batches, round 0
+1.23.274.904 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1675, progress = 0.76, t =  18.99 s / 88.18 tokens per second
+1.28.725.541 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2187, progress = 1.00, t =  25.08 s / 87.19 tokens per second
+##### minus large batches and waiting, round 0
+1.21.591.020 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1675, progress = 0.76, t =  16.07 s / 104.22 tokens per second
+1.26.901.168 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2187, progress = 1.00, t =  19.54 s / 111.91 tokens per second
+##### minus all draft tokens, round 0
+1.23.454.410 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2187, progress = 1.00, t =  22.94 s / 95.33 tokens per second
+##### Full, round 0
+1.09.082.418 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =    143, progress = 0.07, t =   3.05 s / 46.88 tokens per second
+1.27.523.943 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2187, progress = 1.00, t =  21.33 s / 102.55 tokens per second
+##### minus waiting, round 0
+1.28.956.246 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2187, progress = 1.00, t =  13.21 s / 165.54 tokens per second
+##### minus second draft token, round 0
+1.08.082.952 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =    143, progress = 0.07, t =   3.03 s / 47.27 tokens per second
+1.26.562.590 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2187, progress = 1.00, t =  21.33 s / 102.55 tokens per second
+##### minus attention fix, round 0
+1.06.017.042 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =    143, progress = 0.07, t =   3.05 s / 46.96 tokens per second
+1.25.832.895 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2187, progress = 1.00, t =  22.52 s / 97.10 tokens per second

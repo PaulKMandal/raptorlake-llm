@@ -1,0 +1,2 @@
+Fri Jan  1 01:07:09 AM PST 2027 MUL_MAT:   4033/4033 tests passed
+Fri Jan  1 01:12:35 AM PST 2027 MUL_MAT_ID,MOE_DOWN_SUM,MOE_GATE_UP:   1877/1877 tests passed

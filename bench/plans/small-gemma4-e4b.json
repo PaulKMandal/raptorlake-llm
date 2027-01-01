@@ -1,0 +1,33 @@
+{
+ "Before: llama.cpp, graphics": {
+  "build": "stock",
+  "args": [
+   "-m",
+   "/models/small/gemma-4-E4B-it-UD-Q4_K_XL.gguf"
+  ],
+  "image": "localhost/webui-local-models:mesa26",
+  "env": {}
+ },
+ "After: our setup": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:final2",
+  "args": [
+   "-m",
+   "/models/small/gemma-4-E4B-it-UD-Q4_K_XL.gguf",
+   "-ngl",
+   "99",
+   "--fit",
+   "on",
+   "-c",
+   "32768",
+   "-ub",
+   "2048",
+   "-fa",
+   "on"
+  ],
+  "env": {
+   "GGML_VK_DISABLE_ASYNC": "1",
+   "GGML_VK_MAX_IN_FLIGHT": "2"
+  }
+ }
+}

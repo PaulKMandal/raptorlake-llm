@@ -72,6 +72,78 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 
 - 2026-12-31, during turn 2, decided by the user: the final tests may be paused on the user's word so that the laptop can be used, and go on later. A pause comes between two runs; a run stopped in the middle is dropped and repeated. This replaces cutting rounds at 06:00 on January 2. Times of pauses and restarts are in `results/final.log`. `bench/serve.py` skips setups that already have a result for the round.
 
+- 2027-01-01 02:10, **result of the writing investigation: our setup changes**, decided by the rule above before any final run with the new setup, on tuning texts only (`results/2[2-9]-*`, `results/30-*`).
+  - New part, "writing fixes" (`patches/llama-intel-writing.patch`, WebUI-Local branch `raptorlake-tuning` at `8026168`): q6_K matrices with 4 rows per group, expert down+sum with 16 lanes, iq3_s expert step with 32 lanes. Only for Intel integrated graphics. Same power limit, 15 W.
+  - Tuning texts, tok/s written, before and after: qwen36-iq4 6.52 to 8.10 (2,200 tokens) and 5.20 to 5.76 (24,000); lfm25 about 12.1 to 13.6 and 9.48 to 10.34. Reading unchanged. One run each on the long text.
+  - Perplexity on 1,536 tokens: 6.312 to 6.338 and 6.360 to 6.371 (qwen36-iq4, fed 1 and 3 tokens at a time), 12.011 to 12.056 (lfm25). Within the spread between the two ways of feeding the old build (0.8%), but all three went up; a larger comparison follows after the final tests.
+  - Two draft tokens stay: one is 3% faster on the long tuning text but 1 to 5% slower on the short one.
+  - The shorter design runs as described above: `bench/plans2.py`, `bench/final2.sh`. "Full" is the new setup; "minus writing fixes" is "Full" of turns 1 and 2. Out-of-the-box setups have had every short text, so they get only the long chat text (round 3 of 6). Not run again: on long texts what failed in both long rounds, on short texts what failed in all four short rounds (taken from the results by the script).
+  - The attention step for writing was tried again and not improved.
+  - Left: no other step offers 5% by estimate. This is the levelling-off point of this investigation.
+
+- 2027-01-01 02:42, during round 1 of the shorter design, decided by the user: the variants that failed on both long texts with the old setup (both models "minus waiting" and "minus new Mesa", qwen36-iq4 "minus attention fix") run once on the same two long texts (prose, code) with the new setup, after round 6. So their failure is shown for the new setup too, not only carried over. Results in `results/final2-long-failed-*`, script `bench/final2-failed.sh`. Out-of-the-box setups that failed are not repeated, because they did not change.
+
+- 2027-01-01 03:04, during round 1 of the shorter design, decided by the user: a before/after test on three smaller models that nothing was tuned for, after the other work on this laptop: MiniCPM5-15B-A2.5B (Q4_K_M, from its maker), Qwen3.5-9B and Gemma 4 E4B (UD-Q4_K_XL, Unsloth). Before: plain llama.cpp of the same version on graphics, default settings. After: our setup without any change for the model, no draft model. Three short and three long texts once each, 36 runs, 15 W. Written down before any run: the gain is expected mainly in reading long texts; the writing fixes concern certain number formats and expert models, so the two dense models may not write faster. All results are reported. If time runs out, Gemma is dropped first, then Qwen. Scripts `bench/small-get.sh`, `bench/small.sh`.
+
+- 2027-01-01 03:37, round 1 of the shorter design, **design fault corrected**, decided by the user. Plain llama.cpp on graphics ("D" and "E") ran in the development container, not in the app's image: Mesa 26.3.3 instead of 26.1.6, GCC 16.2.1 instead of 14.2.0, Fedora 45 instead of Debian 13 libraries. There was no reason for it but convenience. It was noticed on December 31 and only noted, not corrected.
+  - Correction: plain llama.cpp on graphics runs again in `:mesa26`, three short and three long texts, both models, 12 runs, after the failed variants (`bench/final2-plain.sh`, `results/final2-plain-*`). Every program file compared (server, libllama, ggml base, processor code) is identical to `:final2` by checksum except `libggml-vulkan.so`, where our fixes are; same commit, compiler, system and driver. These are the numbers for the main comparison with our setup. The settings differ on purpose: llama.cpp's defaults against ours.
+  - The old "D" and "E" runs stay and are reported as what they are. E against D is a fair comparison of llama.cpp versions, because both ran in the same container.
+  - "D" and "E" on the processor have the same fault (compiler and libraries, `-march=native`). "B" is the processor comparison built like our setup, with the app's settings.
+  - The smaller models use `:mesa26` for "before" from the start, instead of the development container.
+
+- 2027-01-01 03:45, during round 1 of the shorter design and before round 3, decided by the user: the six round 3 runs of plain and newest llama.cpp on the long chat text (D and E: processor for both models, graphics for lfm25) are moved to the very end, after the smaller models. They stay round 3 runs: same setups, text, results file (`results/final2-long-box-*`) and round label.
+  - Reason: time, and their comparison with our setup is unequal anyway (03:37 entry). They still answer two questions between themselves: newest against pinned llama.cpp, and graphics against processor for plain llama.cpp.
+  - Frozen: programs, container, text and plans by checksum, model files by size and date, in `results/final2-late-frozen.txt`. `bench/final2-late.sh run` refuses to start if anything changed.
+  - To be stated in the report: they ran hours later than the other round 3 runs, not mixed with them. Each run stores its own time. If time runs out before 06:00 on January 2 they are the first to be left out, and that is stated too.
+
+- 2027-01-01 04:05, during round 1 of the shorter design, decided by the user (table agreed): **the originals come back into every round.** The shorter design had left them out, so our setup would have been compared with originals measured on another day.
+  - In all six rounds, short and long, mixed in random order with our setup and its leave-one-outs: "C app as shipped, new Mesa" and plain llama.cpp on graphics in the same image (`:mesa26`). Exception: plain llama.cpp with qwen36-iq4 on long texts once per text (rounds 4 to 6), because it gave garbage on both long texts before. "B app as shipped, processor": long chat text in round 3.
+  - In round 1 the originals partly run after the others, because it had begun: for qwen36-iq4 and the short text of lfm25. To be stated.
+  - This replaces the separate 12 runs of plain llama.cpp (03:37 entry) and makes the link to turns 1 and 2 unimportant for the main comparison. 227 runs in the rounds, then 10 of variants that failed before.
+  - **Not run on this laptop: the six moved round 3 runs** (D and E, 03:45 to 03:50 entries), to make room. They stay planned on the i7.
+  - For the figure: per model and text length, time to read the text and write 256 tokens; mean of six runs (each text twice), single runs as dots; garbage gets a label, not a bar. Processor versions and the newest llama.cpp come from turns 1 and 2, in a separate table.
+  - Fault fixed in `bench/serve.py`: after a pause, finished runs of the new rounds would have been repeated (the check only knew the old file names). It had not happened yet. Nothing that is measured changed.
+  - Scripts: `bench/plans2-rounds.py`, `bench/final2-rounds.sh`.
+
+- 2027-01-01 04:14, during round 1 of the shorter design, on a request from the user: **turns 1 to 3 are rounded out for plain and newest llama.cpp on graphics in the old container (Mesa 26.3.3)**: short code and chat text for both models, long chat text for lfm25, 10 runs, last of all on this laptop. That gives two runs of each short text and one of each long text. qwen36-iq4 on graphics is left out on the long text (garbage on both others, rule of 13:55). The processor versions (12 runs, about 1 h 50) follow only if they can finish before 06:00. Labels stay "turn 3" / round 3; the actual time is stored with each run. This partly takes back the 04:04 decision to leave the moved runs out here. Script `bench/final2-turn3.sh`.
+
+- 2027-01-01 04:18, decided by the user: no fixed stop at 06:00 on January 2 any more, the morning is a soft target. So turn 3 is rounded out completely for the old runs: graphics, now also plain llama.cpp with qwen36-iq4 on the long chat text (11 runs), and then the processor versions (12 runs). Still left out: newest llama.cpp with qwen36-iq4 on graphics on that text.
+
+- 2027-01-01 04:20, decided by the user: on this laptop, turn 3 for the newest llama.cpp on the processor (6 runs) is left out; the i7 does it. In turns 1 and 2 it ran as fast as the pinned version here. So the newest version on the processor has turns 1 and 2 only on this laptop.
+
+- 2027-01-01 04:21, decided by the user: the six turn 3 runs of the newest llama.cpp on the processor are back in on this laptop (takes back the entry before). They stay unless the user removes them.
+
+## Frozen list of experiments for the first laptop, 2027-01-01 04:21
+
+Called frozen by the user ("basically our frozen experiment list"). It replaces the lists above where they differ. Later changes only with date, reason and who decided.
+
+| No. | Experiment | Runs | Script |
+|---|---|---|---|
+| 1 | Six rounds: our setup, leave-one-outs, app as shipped with newer Mesa, plain llama.cpp on graphics in the same image; app on the processor once | 227 | `bench/final2-rounds.sh` |
+| 2 | Variants that failed on long texts before, new setup, two long texts | 10 | `bench/final2-failed.sh` (started by 1) |
+| 3 | 15 against 20 W: our setup, both models, long tuning text, three pairs in alternating order | 12 | `bench/power-long.sh` |
+| 4 | Answer quality: perplexity of the old and the new setup, both models, 15 pieces of 512 tokens of the held-out novel text, one and three tokens at a time | 8 | `bench/quality-heldout.sh` |
+| 5 | MiniCPM5-15B-A2.5B, Qwen3.5-9B, Gemma 4 E4B: plain llama.cpp against our setup, same image, three short and three long texts | 36 | `bench/small.sh` |
+| 6 | Turn 3 rounded out for plain and newest llama.cpp in the old container: graphics 12, processor 12 | 24 | `bench/final2-turn3.sh` |
+
+Change after the freeze, 2027-01-01 04:28, decided by the user: experiment 6 also runs the newest llama.cpp with qwen36-iq4 on graphics on the long chat text (24 runs instead of 23), so that turn 3 has no gap. Garbage is expected, as on both other long texts.
+
+Kept as data: turns 1 and 2 (180 runs). Main comparison: experiment 1 only. Change against the original plan: perplexity compares the old and the new setup, not every leave-one-out.
+
+## Inspection of the frozen list, 2027-01-01 04:33 (30 runs done)
+
+Checked and right: in every round each leave-one-out differs from our setup in exactly the part it is named after; all versions of a model use the same file; every run so far has the planned setup, equal token counts per text, 256 written tokens, a sound reply, no cancelled work, a start at 50 to 52 C; no run is double. The builds of the quality test have the same graphics source as the images. Plain llama.cpp and our setup differ in `libggml-vulkan.so` and settings only.
+
+Fixed: experiments 3 to 6 now start by themselves (`bench/queue.sh`, service `llm-queue`); pausing covers them, finished 15 / 20 W runs are not repeated; `bench/analyse.py` can use the "After" setup as reference for the smaller models. Nothing that is measured changed.
+
+Limits to state in the report:
+- Six runs per bar are three texts twice, not six independent texts. Conclusions hold for these texts.
+- Fewer short runs than first planned (6, not 12). The same setup on the same text differs by about 1 to 2 % in writing, sometimes 3 to 6 %. Differences below about 3 to 5 % may not be provable after the correction for many comparisons.
+- Leaving out the waiting made lfm25 about 5 % faster at reading short texts in turns 1 and 2. The waiting is a safety measure with a price there, not a speed-up.
+- Round 1: the originals partly ran up to two hours after the other versions.
+- Plain llama.cpp on the processor and the newest llama.cpp never run in our container. lfm25 writes as fast on the processor with plain llama.cpp as the graphics versions nearly do (11.6 tok/s), so that number must be shown.
+- Smaller models: one run per text. Quality: old against new setup, perplexity only, one text.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)

@@ -1,0 +1,71 @@
+### Thu Dec 31 11:51:05 PM PST 2026
+== A=1 | tokens 685 read 88.6 cancelled: 0
+## 47 steps of this kind, 65.9 ms each
+   15.96 ms  MUL_MAT_ID_VEC q4_K m=1536 n=4 k=2048 n_expert=64
+   15.11 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q5_K m=2048 n=4 k=1536 n_expert=64
+    9.06 ms  MUL_MAT_VEC q8_0 m=128000 n=1 k=2048
+    6.69 ms  MUL_MAT_VEC q4_K m=6144 n=1 k=2048
+    3.44 ms  MUL_MAT_VEC q8_0 m=11776 n=1 k=2048
+    2.48 ms  MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048
+    1.77 ms  MUL_MAT+ADD MUL_MAT_VEC q8_0 m=2048 n=1 k=11776
+    1.66 ms  MUL_MAT_VEC q8_0 m=2048 n=1 k=2048
+== GGML_VK_MOE_SUM_ROWS=1 | tokens 685 read 81.5 cancelled: 0
+## 47 steps of this kind, 69.2 ms each
+   16.07 ms  MUL_MAT_ID_VEC q4_K m=1536 n=4 k=2048 n_expert=64
+   15.52 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q5_K m=2048 n=4 k=1536 n_expert=64
+    9.18 ms  MUL_MAT_VEC q8_0 m=128000 n=1 k=2048
+    7.23 ms  MUL_MAT_VEC q4_K m=6144 n=1 k=2048
+    4.93 ms  MUL_MAT_VEC q8_0 m=11776 n=1 k=2048
+    2.66 ms  MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048
+    2.43 ms  MUL_MAT+ADD MUL_MAT_VEC q8_0 m=2048 n=1 k=11776
+    1.66 ms  MUL_MAT_VEC q8_0 m=2048 n=1 k=2048
+== GGML_VK_MOE_SUM_ROWS=4 | tokens 685 read 79.9 cancelled: 0
+## 47 steps of this kind, 71.1 ms each
+   16.21 ms  MUL_MAT_ID_VEC q4_K m=1536 n=4 k=2048 n_expert=64
+   15.81 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q5_K m=2048 n=4 k=1536 n_expert=64
+    9.18 ms  MUL_MAT_VEC q8_0 m=128000 n=1 k=2048
+    7.28 ms  MUL_MAT_VEC q4_K m=6144 n=1 k=2048
+    5.55 ms  MUL_MAT_VEC q8_0 m=11776 n=1 k=2048
+    2.68 ms  MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048
+    2.67 ms  MUL_MAT+ADD MUL_MAT_VEC q8_0 m=2048 n=1 k=11776
+    1.67 ms  MUL_MAT_VEC q8_0 m=2048 n=1 k=2048
+== GGML_VK_MOE_SUM_SG=16 | tokens 685 read 79.4 cancelled: 0
+## 47 steps of this kind, 59.0 ms each
+   15.90 ms  MUL_MAT_ID_VEC q4_K m=1536 n=4 k=2048 n_expert=64
+    9.06 ms  MUL_MAT_VEC q8_0 m=128000 n=1 k=2048
+    8.71 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q5_K m=2048 n=4 k=1536 n_expert=64
+    6.65 ms  MUL_MAT_VEC q4_K m=6144 n=1 k=2048
+    3.45 ms  MUL_MAT_VEC q8_0 m=11776 n=1 k=2048
+    2.47 ms  MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048
+    1.79 ms  MUL_MAT+ADD MUL_MAT_VEC q8_0 m=2048 n=1 k=11776
+    1.63 ms  MUL_MAT_VEC q8_0 m=2048 n=1 k=2048
+== GGML_VK_MOE_SUM_SG=16 GGML_VK_MOE_SUM_ROWS=4 | tokens 685 read 81.5 cancelled: 0
+## 47 steps of this kind, 68.2 ms each
+   18.63 ms  MUL_MAT_ID_VEC q4_K m=1536 n=4 k=2048 n_expert=64
+   10.17 ms  MUL_MAT_VEC q8_0 m=128000 n=1 k=2048
+   10.04 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q5_K m=2048 n=4 k=1536 n_expert=64
+    7.88 ms  MUL_MAT_VEC q4_K m=6144 n=1 k=2048
+    4.01 ms  MUL_MAT_VEC q8_0 m=11776 n=1 k=2048
+    2.93 ms  MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048
+    2.00 ms  MUL_MAT+ADD MUL_MAT_VEC q8_0 m=2048 n=1 k=11776
+    1.90 ms  MUL_MAT+ADD MUL_MAT_VEC q8_0 m=2048 n=1 k=2048
+== GGML_VK_MOE_SUM_SG=8 GGML_VK_MOE_SUM_ROWS=4 | tokens 685 read 81.4 cancelled: 0
+## 47 steps of this kind, 49.5 ms each
+   15.83 ms  MUL_MAT_ID_VEC q4_K m=1536 n=4 k=2048 n_expert=64
+    9.06 ms  MUL_MAT_VEC q8_0 m=128000 n=1 k=2048
+    6.59 ms  MUL_MAT_VEC q4_K m=6144 n=1 k=2048
+    3.44 ms  MUL_MAT_VEC q8_0 m=11776 n=1 k=2048
+    2.46 ms  MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048
+    1.78 ms  MUL_MAT+ADD MUL_MAT_VEC q8_0 m=2048 n=1 k=11776
+    1.64 ms  MUL_MAT+ADD MUL_MAT_VEC q8_0 m=2048 n=1 k=2048
+    1.62 ms  MUL_MAT_VEC q8_0 m=2048 n=1 k=2048
+== A=1 | tokens 685 read 79.5 cancelled: 0
+## 47 steps of this kind, 68.6 ms each
+   16.07 ms  MUL_MAT_ID_VEC q4_K m=1536 n=4 k=2048 n_expert=64
+   15.12 ms  MOE_DOWN_SUM MUL_MAT_ID_VEC q5_K m=2048 n=4 k=1536 n_expert=64
+    9.09 ms  MUL_MAT_VEC q8_0 m=128000 n=1 k=2048
+    7.25 ms  MUL_MAT_VEC q4_K m=6144 n=1 k=2048
+    4.65 ms  MUL_MAT_VEC q8_0 m=11776 n=1 k=2048
+    2.66 ms  MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048
+    2.24 ms  MUL_MAT+ADD MUL_MAT_VEC q8_0 m=2048 n=1 k=11776
+    1.67 ms  MUL_MAT_VEC q8_0 m=2048 n=1 k=2048

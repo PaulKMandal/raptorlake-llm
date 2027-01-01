@@ -1,0 +1,11 @@
+{
+ "llama.cpp, graphics, same image": {
+  "build": "stock",
+  "image": "localhost/webui-local-models:mesa26",
+  "args": [
+   "-m",
+   "/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf"
+  ],
+  "env": {}
+ }
+}

@@ -15,6 +15,7 @@ MEASURES = {"read": ("tok/s", lambda d: d["timings"]["prompt_per_second"]),
             "J per request": ("J", lambda d: d["power"]["whole_j"]["chip"])}
 
 
+REF = "Full"  # or "After: our setup" in the files of the smaller models
 MAIN = ("read", "write", "J per request")
 
 
@@ -56,6 +57,8 @@ def permutation(logs, rng, n=20000):
 
 
 def main(path):
+    global REF
+    REF = "After: our setup" if "/small-" in "/" + path else "Full"
     rng, runs, bad = random.Random(20261231), collections.defaultdict(dict), collections.defaultdict(collections.Counter)
     for line in open(path):
         d = json.loads(line)
@@ -71,12 +74,12 @@ def main(path):
     for m, (unit, get) in MEASURES.items():
         for name, r in runs.items():
             vals = [get(d) for d in r.values() if m[0] != "J" or d.get("power")]
-            both = [k for k in r if k in runs["Full"] and (m[0] != "J" or (r[k].get("power") and runs["Full"][k].get("power")))]
+            both = [k for k in r if k in runs[REF] and (m[0] != "J" or (r[k].get("power") and runs[REF][k].get("power")))]
             if not vals:
                 continue
             row = {"measure": m, "unit": unit, "name": name, "median": S.median(vals), "n": len(vals)}
-            if name != "Full" and len(both) >= 2:
-                logs = [math.log(get(runs["Full"][k]) / get(r[k])) for k in both]
+            if name != REF and len(both) >= 2:
+                logs = [math.log(get(runs[REF][k]) / get(r[k])) for k in both]
                 boot = sorted(math.exp(S.mean(rng.choices(logs, k=len(logs)))) for _ in range(5000))
                 row.update(ratio=math.exp(S.mean(logs)), low=boot[125], high=boot[4874], p=t_test(logs), perm=permutation(logs, rng), pairs=len(logs))
             out.append(row)
@@ -84,7 +87,7 @@ def main(path):
     for i, r in enumerate(tested):
         worst = max(worst, min(1, r["p"] * (len(tested) - i))); r["holm"] = worst
     for m in MEASURES:
-        print(f"\n## {m}: Full divided by the setup")
+        print(f"\n## {m}: {REF} divided by the setup")
         for r in sorted((r for r in out if r["measure"] == m), key=lambda r: -r.get("ratio", 0)):
             more = f"  x{r['ratio']:.3f} ({r['low']:.3f} to {r['high']:.3f})  p={r['p']:.2g}  Holm {r['holm'] if 'holm' in r else float('nan'):.2g}  permutation {r['perm']:.2g}  pairs {r['pairs']}" if "p" in r else ""
             print(f"{r['name']:34} {r['median']:9.3f} {r['unit']:5} n={r['n']}{more}")
