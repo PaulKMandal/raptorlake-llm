@@ -469,3 +469,5 @@ Next, `bench/write-iq3s.sh`: every workgroup (8 lanes, 8 rows) first copies a 51
 ### 2027-01-01 02:10 Decision: new setup, shorter final tests
 
 See `ABLATION.md` (same time) for numbers and reasons. `bench/image2.sh` builds `:final2` and `:final2-oldmesa` and asks both models through the whole app. Then `bench/go2.sh` starts the shorter tests (service `llm-final`, output `results/final2.log`, pause with `bench/pause.sh`). About 17 hours. After a restart of the computer: power permissions first, then `bench/go2.sh`.
+
+- 02:23 image checked through the whole app (`:final2`, same Mesa 26.1.6), final tests of the shorter design started.
