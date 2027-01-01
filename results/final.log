@@ -341,3 +341,4 @@ write prose    D llama.cpp, graphics                    5.96 tok/s   5.96 to 5.9
 write prose    C app as shipped, new Mesa               5.43 tok/s   5.29 to 5.57  n=2
 INVALID minus attention fix, prose: the driver cancelled work 8 times; reply starts '\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
 INVALID D llama.cpp, graphics, prose: the driver cancelled work 69 times; reply starts '............................................................'
+INVALID E newest llama.cpp, graphics, prose: the driver cancelled work 74 times; reply starts '............................................................'
