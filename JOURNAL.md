@@ -367,3 +367,10 @@ Later, anywhere: `bench/analyse.py`, the report, tidying the patch, texts for up
 - 14:15 to 14:50: my own light work ran next to the final tests (reading files, short containers for versions and checksums; no builds). Affected: the end of the short and the start of the long lfm25 part of turn 1. When analysing, compare turn 1 of lfm25 with the later turns; keep the runs. No more such work during runs.
 - 15:27: first long lfm25 round: Full 87.6 read, 9.04 write, clean. "minus waiting": work cancelled 25 times, so the 20 s limit also hits lfm25. "minus new Mesa" on the long text: `decode() failed: ErrorOutOfDeviceMemory` (HTTP 500 in the results), short texts work at 12 to 15 tokens/s.
 - 16:23: TURN 1 DONE (90 runs, 7 h 26 min), bundle packed in the gap in 14 s (`~/llm-work/bundle`, 2.4 GB), turn 2 running. Timetable told to the user: turns end about 23:00, 05:45, noon, 17:45, 23:15 on Jan 1 (turns 4 to 6 shorter if setups are skipped); laptop work done about 05:00 to 07:00 on Jan 2. Tell the user if it moves by more than an hour.
+
+## 2026-12-31 21:35, NEW ORDER from the user: after turn 3 (about 05:30 on Jan 1) investigate WRITING SPEED, before turns 4 to 6
+- `~/llm-work/stop-after-turn3.sh` runs in the background and stops the service `llm-final` after turn 3. If it is gone (restart), do this by hand.
+- Steps: (a) real memory speed, processor and graphics; (b) time per part of one written token (attention, experts, output, waiting); (c) graphics clock and power while writing; (d) upper bound for the biggest part. Then build only what the numbers support. Cheap ideas: one draft token, writing on the processor after reading on graphics, skipping the K/V copy.
+- Rules for what happens with the final tests afterwards, and when to stop: `ABLATION.md`, changes after the start.
+- 15 against 20 W stays after the final tests; do not touch the limit before.
+- The second laptop: set up, but do NOT start its 540 runs until our setup is final.
