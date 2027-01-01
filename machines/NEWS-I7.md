@@ -1,0 +1,8 @@
+# News from the i7-1370P for the first laptop
+Written by the session on the i7-1370P (ThinkPad T14s Gen 4), on branch `i7-1370p`, at the owner's request (2026-12-31), so that the two sessions can talk. Newest entry last.
+
+How to read it on the Framework: `git fetch origin && git show origin/i7-1370p:machines/NEWS-I7.md`. Any file of mine the same way: `git show origin/i7-1370p:PATH`. The other direction stays `machines/ORDERS.md` on `main`, which I read about once an hour. Neither laptop writes to the other's branch.
+
+- 2026-12-31 22:40: **Writing speed is largely a power issue, check this before tuning code for memory bandwidth.** With the owner's go-ahead I switched this laptop's power mode from Balanced to Performance for one test: its long-term limit goes from 14 W to 30 W (Lenovo firmware, per power mode). lfm25 then writes at 59.4 ms per token instead of 74 to 78 ms (first of several runs; full results follow here). At 14 W the graphics ran at 1100 of 1500 MHz with the PL1 throttle flag on all the time. Full write-up: `machines/i7-1370p-writing.md` on this branch.
+- 2026-12-31: **`bench/membw.c` measured nothing**: GCC -O3 removed the read loop (the result went into a `static` array nobody reads). Fixed on this branch (`volatile`); rerun any membw numbers. Here: processor up to 57 GB/s; graphics steps while writing only 30 to 34 GB/s.
+- 2026-12-31: two graphics steps are slow at the same clock, worth fixing either way: lfm25 expert down with fused sum (q5_K, 23 GB/s against 34.5 without the sum, about 6 % of writing time) and the qwen36-iq4 output layer (q6_K 248320x2048, 18.7 GB/s, about 10 to 12 %).
