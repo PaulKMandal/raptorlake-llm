@@ -1,0 +1,128 @@
+263702cdab965d7af26f85c44b236b883d61a59a
+localhost/llm-dev:latest sha256:bbe0b4b8b566ac5d0528a6364b6848dff07d7f7379c856664c53049b905262bf
+localhost/webui-local-models:final-oldmesa sha256:4295ed93e079143e39906357f6a36e92b9ed466b51d3b22a64f7c149ae95249e
+localhost/webui-local-models:mesa26 sha256:b1fd3b4d0722fc0e586ebf31d3ded08fc964cee2cc29f9252da487d9f2bd85a4
+localhost/webui-local-models:final sha256:255a6a05c675d7fa4a426cb1cb836512efc9c4cba54cd7228e053ae93146e0a7
+localhost/webui-local-models:original sha256:eb6711a9b77a95a791b323a33f1d0eafd6b5879dab045ad0a35c12740af52f6e
+287e1ddb13be1b5f8b1755456a39097f28910521ae7121df2c216c72dc51400f  bench/ablation_plans.py
+4d26c18808f8059aeab9493f00b3d9210daed2c8d0bd2896c4acc869a4c6a343  bench/analyse.py
+cc8836599883c54644980fea500719f175ea5d779596581712979331acbb338a  bench/heldout.py
+2b17c9e100ed60db7f8e56223c400c02b46a9d942b35e1060b5ca498ab2fbb08  bench/lengths.py
+d4667fa44b08c431f6a201ff84c85a4d1765278805384c9936cd721c662b025f  bench/power.py
+9b344c3aed4ef40387f462e1ccbdb983c2841ddf91a740beb5a35e7ef232e1c6  bench/run.py
+f46a879456555a02a7709cf3b87327ff14f9ee90b683cdc37b3232c332aa4dab  bench/serve.py
+2be5be15e3fbd136480bcc70927cfe736addff2e9d734067f2b2c40a7ca4e3d3  bench/show.py
+27d5bdf0147787c5a19d72f15fff1ac0d284c1238fa069850c73dbfc4fe69255  bench/plans/final-lfm25-i7-1370p.json
+906e75b33d1addc049abadef0b84c6982057450b9407be24c828e3d6c3bb778b  bench/plans/final-qwen36-iq4-i7-1370p.json
+95e5af61516f56791b3b0e77bc7d71724204e1462072894b2504d7b045b291f9  ABLATION.md
+# Recorded 2026-12-31T21:25:24-08:00
+## system
+VERSION_ID=45
+PRETTY_NAME="Fedora Linux 45 (Workstation Edition)"
+VARIANT="Workstation Edition"
+VARIANT_ID=workstation
+
+## kernel
+Linux 7.3.11-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Wed Dec 23 15:59:35 UTC 2026 x86_64
+
+## kernel options
+BOOT_IMAGE=(hd0,gpt2)/vmlinuz-7.3.11-300.fc45.x86_64 root=(removed) ro rootflags=subvol=root rd.luks.uuid=(removed) rhgb quiet
+
+## processor
+CPU(s):                                  20
+Model name:                              13th Gen Intel(R) Core(TM) i7-1370P
+Thread(s) per core:                      2
+Core(s) per socket:                      14
+Stepping:                                2
+CPU(s) scaling MHz:                      13%
+CPU max MHz:                             5200.0000
+CPU min MHz:                             400.0000
+L1d cache:                               544 KiB (14 instances)
+L1i cache:                               704 KiB (14 instances)
+L2 cache:                                11.5 MiB (8 instances)
+L3 cache:                                24 MiB (1 instance)
+Vulnerability L1tf:                      Not affected
+microcode	: 0x6134
+
+## memory
+               total        used        free      shared  buff/cache   available
+Mem:           31722        2077       21933         186        8354       29645
+Swap:           8191        1136        7055
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	8388604		1163984		100
+
+## machine and firmware
+sys_vendor: LENOVO
+product_name: 21F7S2GQ00
+bios_version: N3PET33W (1.24 )
+bios_date: 04/30/2026
+
+## graphics
+00:02.0 VGA compatible controller [0300]: Intel Corporation Raptor Lake-P [Iris Xe Graphics] [8086:a7a0] (rev 04)
+	Subsystem: Lenovo Device [17aa:230b]
+	Kernel driver in use: i915
+	Kernel modules: i915, xe
+/sys/class/drm/card1/gt_min_freq_mhz: 100
+/sys/class/drm/card1/gt_max_freq_mhz: 1500
+/sys/class/drm/card1/gt_boost_freq_mhz: 1500
+/sys/class/drm/card1/gt_RP0_freq_mhz: 1500
+/sys/class/drm/card1/gt_RPn_freq_mhz: 100
+
+## graphics time limits
+      5 1
+      5 2500
+      4 640
+      1 7500
+
+## graphics firmware
+i915 0000:00:02.0: [drm] Finished loading DMC firmware i915/adlp_dmc.bin (v2.20)
+i915 0000:00:02.0: [drm] GT0: GuC firmware i915/adlp_guc_70.bin version 70.49.5
+i915 0000:00:02.0: [drm] GT0: HuC firmware i915/tgl_huc.bin version 7.9.3
+i915 0000:00:02.0: [drm] GT0: HuC: authenticated for all workloads
+i915 0000:00:02.0: [drm] GT0: GUC: submission enabled
+i915 0000:00:02.0: [drm] GT0: GUC: SLPC enabled
+i915 0000:00:02.0: [drm] GT0: GUC: RC enabled
+i915 0000:00:02.0: [drm] GT0: GuC firmware i915/adlp_guc_70.bin version 70.49.5
+
+## power
+Current active profile: balanced
+intel_pstate
+powersave
+balance_performance
+/sys/class/powercap/intel-rapl:0 long_term 55000000
+/sys/class/powercap/intel-rapl:0 short_term 55000000
+/sys/class/powercap/intel-rapl:0 peak_power 114000000
+/sys/class/powercap/intel-rapl:0:0 long_term 0
+/sys/class/powercap/intel-rapl-mmio:0 long_term 14000000
+/sys/class/powercap/intel-rapl-mmio:0 short_term 55000000
+/sys/class/powercap/intel-rapl-mmio:0 peak_power 114000000
+
+## packages
+kernel-core-7.2.11-300.fc45.x86_64
+kernel-core-7.3.11-300.fc45.x86_64
+linux-firmware-20261124-1.fc45.noarch
+intel-gpu-firmware-20261124-1.fc45.noarch
+microcode_ctl-2.1-76.fc45.x86_64
+mesa-vulkan-drivers-26.3.2-2.fc45.x86_64
+podman-6.2.1-1.fc45.x86_64
+crun-1.32-1.fc45.x86_64
+conmon-2.2.1-2.fc45.x86_64
+container-selinux-2.251.0-1.fc45.noarch
+gnome-shell-51.0-1.fc45.x86_64
+thermald-2.5.13-3.fc45.x86_64
+tuned-2.29.0-1.fc45.noarch
+tuned-ppd-2.29.0-1.fc45.noarch
+python3-3.15.3-1.fc45.x86_64
+glibc-2.44-3.fc45.x86_64
+
+## security
+Enforcing
+SecureBoot disabled
+
+## desktop
+GNOME wayland
+
+## disk
+Filesystem                                             Size  Used Avail Use% Mounted on
+/dev/mapper/luks-79d52603-9cf0-46da-9f79-be4151d2b75f  475G   41G  433G   9% /home
+
