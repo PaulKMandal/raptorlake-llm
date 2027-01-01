@@ -18,5 +18,6 @@ Owner's instructions of 2026-12-31 ~22:00 apply; stop only for things that truly
       - Long chat: `final2-long-box-late-MODEL-i7-1370p.json`, `--rounds 1 --first 2`, `--out final2-long-box-MODEL-i7-1370p`. The qwen36-iq4 graphics runs among them (plain and newest, the hang) go to the end, just before step 9.
       Run it as llm-final with the guard, and push before each long qwen36-iq4 graphics run.
    9. Last of all, with everything pushed: `bench/plans/final2-plain-qwen36-iq4.json`, `--rounds 3`, `--out final2-long-qwen36-iq4-i7-1370p`. First make sure guard.py recognises the run. A second freeze or "device lost" is the result: no more tries.
-   No tuning, no change of power limits, and failures are recorded, never repeated. Log each step in machines/i7-1370p-log.md and post to machines/NEWS-I7.md.
+   10. After the sweep (~/llm-work/sweep-done): plot reading and writing tok/s against the power limit, and against measured chip watts, per model, with the spread of the 3 repeats. Load the dataviz skill first. Save it in results/i7-1370p-power-sweep.{png,svg}, with the script in machines/. Drop runs whose limit moved (clock CSV).
+   Power limits change only in machines/power-i7.sh and machines/power-sweep-i7.sh, which the owner approved. No tuning, and failures are recorded, never repeated. Log each step in machines/i7-1370p-log.md and post to machines/NEWS-I7.md.
 4. Commit and push to i7-1370p (never main).
