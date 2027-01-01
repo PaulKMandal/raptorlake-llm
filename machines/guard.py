@@ -98,7 +98,7 @@ def boot():
     log(f"\n## {time.strftime('%Y-%m-%d %H:%M')}: guard: the laptop froze or lost power during \"{rec['name']}\", {rec['out']}, round {rec['round']} "
         f"(last seen {rec['time']}); freeze {fr[key]} of this run")
     if fr[key] >= 2 and rec["name"] not in finished(rec["out"], rec["round"]):
-        kind = "long" if rec["out"].startswith("final-long-") else "short"
+        kind = "long" if "-long-" in rec["out"] else "short"
         with open(os.path.join(REPO, "results", rec["out"] + ".jsonl"), "a") as f:
             f.write(json.dumps({"name": rec["name"], "round": rec["round"], "text": TEXTS[kind][rec["round"] % 3],
                                 "failed": f"the whole laptop froze {fr[key]} times during this run (i915); recorded by machines/guard.py, see machines/i7-1370p-log.md"}) + "\n")
