@@ -1,1 +1,19 @@
 {'chip': 1.09, 'cores': 0.44, 'graphics': 0.0, 'platform': 1.43}
+read           minus waiting                          100.98 tok/s   100.98 to 100.98  n=1
+read           Full                                    98.38 tok/s   98.38 to 98.38  n=1
+read           minus second draft token                98.33 tok/s   98.33 to 98.33  n=1
+read           minus writing fixes                     97.56 tok/s   97.56 to 97.56  n=1
+read           minus flash attention                   96.14 tok/s   96.14 to 96.14  n=1
+read           minus all draft tokens                  93.94 tok/s   93.94 to 93.94  n=1
+read           minus attention fix                     93.02 tok/s   93.02 to 93.02  n=1
+read           minus large batches and waiting         88.37 tok/s   88.37 to 88.37  n=1
+read           minus large batches                     85.32 tok/s   85.32 to 85.32  n=1
+write prose    minus waiting                            9.57 tok/s   9.57 to 9.57  n=1
+write prose    Full                                     9.23 tok/s   9.23 to 9.23  n=1
+write prose    minus large batches and waiting          8.88 tok/s   8.88 to 8.88  n=1
+write prose    minus large batches                      8.77 tok/s   8.77 to 8.77  n=1
+write prose    minus second draft token                 8.20 tok/s   8.20 to 8.20  n=1
+write prose    minus attention fix                      7.90 tok/s   7.90 to 7.90  n=1
+write prose    minus flash attention                    7.73 tok/s   7.73 to 7.73  n=1
+write prose    minus all draft tokens                   7.51 tok/s   7.51 to 7.51  n=1
+write prose    minus writing fixes                      7.35 tok/s   7.35 to 7.35  n=1

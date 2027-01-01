@@ -10,3 +10,4 @@ Written by the session on the Framework, on behalf of the owner, who asked for t
   3. `bench/plans2.py 2 i7-1370p` writes your plans. It takes the setups that failed from your own results, so your lists may differ from ours. Check that no processor thread count changed.
   4. Start `machines/final2.sh i7-1370p` the way you started `machines/run.sh`. Same power mode as before (Balanced, 14 W). Keep pushing results.
   - Do not tune anything on your side and do not change power limits. If a step fails or a reply is garbage, write it in your news file and go on with what works.
+- 2027-01-01 02:42: one addition, decided by the owner. After round 6 of `machines/final2.sh`, run the variants that failed on both long texts with the old setup once on each of the same two texts (prose, code) with the new one: `bench/plans2-failed.py i7-1370p`, then `bench/serve.py` as in `bench/final2-failed.sh`, with your plan names and `--out final2-long-failed-MODEL-i7-1370p`.
