@@ -1,0 +1,31 @@
+# 2027-01-01 11:46-11:56, plain llama.cpp (:mesa26, Mesa 26.1.6), qwen36-iq4, prose-long.txt, round 4 (index 3): graphics hang, device lost, HTTP 500
+2027-01-01T11:52:17-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8f32!
+2027-01-01T11:52:17-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8f34!
+2027-01-01T11:52:37-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8f52!
+2027-01-01T11:52:37-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8f54!
+2027-01-01T11:52:57-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8f72!
+2027-01-01T11:52:57-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8f74!
+2027-01-01T11:53:17-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8f92!
+2027-01-01T11:53:17-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8f90!
+2027-01-01T11:53:37-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8fb2!
+2027-01-01T11:53:37-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8fb0!
+2027-01-01T11:53:57-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8fd2!
+2027-01-01T11:53:57-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8fd0!
+2027-01-01T11:54:17-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8ff2!
+2027-01-01T11:54:17-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:8ff0!
+2027-01-01T11:54:37-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:9012!
+2027-01-01T11:54:37-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:9010!
+2027-01-01T11:54:57-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:9032!
+2027-01-01T11:54:57-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:9030!
+2027-01-01T11:55:17-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:9052!
+2027-01-01T11:55:18-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:9050!
+2027-01-01T11:55:38-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:906c!
+2027-01-01T11:55:38-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:9074!
+2027-01-01T11:55:38-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:9072!
+2027-01-01T11:55:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:908a!
+2027-01-01T11:55:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:9088!
+2027-01-01T11:55:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:9094!
+2027-01-01T11:55:58-08:00 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[1988570]:9092!
+2027-01-01T11:56:07-08:00 fedora kernel: i915 0000:00:02.0: [drm] GPU HANG: ecode 12:1:8ed9fff2, in llama-server [1988570]
+2027-01-01T11:56:07-08:00 fedora kernel: i915 0000:00:02.0: [drm] GPU error state saved to /sys/class/drm/card1/error
+2027-01-01T11:56:07-08:00 fedora kernel: i915 0000:00:02.0: [drm] llama-server[1988570] context reset due to GPU hang
