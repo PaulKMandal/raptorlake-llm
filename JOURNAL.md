@@ -411,3 +411,18 @@ Turn 2 is still running, so nothing heavy has run for this yet. From the i7's ne
 - Store the output layer as q8_0 instead of q6_K (about 540 instead of 417 MB). At the 31 GB/s of the good steps that is about 17 ms instead of 24. Needs a check of answer quality and memory use. Only if the switches in `bench/write-ops.sh` don't bring q6_K close to that.
 - One draft token instead of two (one output layer step less per cycle); compare on the tuning texts.
 - Only the output layer on the processor. Both chips share the power limit, so no gain is expected without measuring.
+
+### 2026-12-31 23:20 15 against 20 W on this laptop: writing 5 to 6 % faster, reading unchanged
+
+`bench/power-test.sh 3`, 23:02 to 23:19, finished setup, short tuning text, 256 tokens written, order alternating. Limit back at 15 W (checked).
+
+| tok/s (3 runs each) | 15 W | 20 W | |
+|---|---|---|---|
+| lfm25 writes | 12.28, 12.11, 11.67 (mean 12.02) | 12.92, 12.68, 12.79 (12.80) | +6.5 % |
+| qwen36-iq4 writes | 6.84, 6.86, 6.87 (6.86) | 7.13, 7.23, 7.31 (7.22) | +5.3 % |
+| lfm25 reads | 156.0 to 156.3 | 156.2 to 156.3 | none |
+| qwen36-iq4 reads | 97.1 to 97.4 | 97.4 to 97.5 | none |
+
+Graphics clock while active (samples every 0.5 s over whole runs, reading, loading and writing together): at the 1250 MHz maximum in 49 % of samples at 15 W and 82 % at 20 W; power throttle flag in 33 % and 0 %. Highest temperature 82 C.
+
+So power is a small limit here, unlike on the i7 (21 to 27 % less time per token with 30 instead of 14 W). At 20 W the throttle flag is never set, so more than 20 W should give little. What is left is memory, graphics code and time outside the graphics steps. Long texts were not tested.
