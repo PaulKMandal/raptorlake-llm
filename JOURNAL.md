@@ -451,3 +451,9 @@ Fixes: (1) q6_K output layer, float shader with 4 rows for one token, integer sh
 Replies differ in wording from before (rounding); answer quality must be compared (perplexity) before this is adopted.
 
 Third candidate: gate+up of the experts in qwen36-iq4 (iq3_s), 57 of 315 ms per check step at about 11 GB/s. The fused kernel is refused for more than 2 tokens and for types that use the integer shader (limits from an RTX 5090). Switches `GGML_VK_MOE_GU_ANY`, `_TOK`, `_SG`; `bench/write-gateup.sh`, `results/27-write-gateup.txt`.
+
+### 2027-01-01 00:45 qwen36-iq4, first expert step: fused kernel rejected; next idea table copies
+
+`results/27-write-gateup.txt` (ms per check step of 3 tokens, short text): iq3_s gate and up 56.5 as it is, 809 with the fused kernel (780 with 16 lanes), 53.6 with the float shader instead of the integer one (but q3_K gets slower in draft steps). Correct but rejected: the original limits hold here too.
+The 16-lane down+sum step also helps this model: iq4_xs 25.3 instead of 34.9 ms per check step.
+Next, `bench/write-iq3s.sh`: every workgroup (8 lanes, 8 rows) first copies a 512-entry table, 64 loads per lane, about as much as the rows themselves need. Try 16 and 32 rows and 32 lanes.
