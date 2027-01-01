@@ -124,7 +124,9 @@ Called frozen by the user ("basically our frozen experiment list"). It replaces 
 | 3 | 15 against 20 W: our setup, both models, long tuning text, three pairs in alternating order | 12 | `bench/power-long.sh` |
 | 4 | Answer quality: perplexity of the old and the new setup, both models, 15 pieces of 512 tokens of the held-out novel text, one and three tokens at a time | 8 | `bench/quality-heldout.sh` |
 | 5 | MiniCPM5-15B-A2.5B, Qwen3.5-9B, Gemma 4 E4B: plain llama.cpp against our setup, same image, three short and three long texts | 36 | `bench/small.sh` |
-| 6 | Turn 3 rounded out for plain and newest llama.cpp in the old container: graphics 11, processor 12 | 23 | `bench/final2-turn3.sh` |
+| 6 | Turn 3 rounded out for plain and newest llama.cpp in the old container: graphics 12, processor 12 | 24 | `bench/final2-turn3.sh` |
+
+Change after the freeze, 2027-01-01 04:28, decided by the user: experiment 6 also runs the newest llama.cpp with qwen36-iq4 on graphics on the long chat text (24 runs instead of 23), so that turn 3 has no gap. Garbage is expected, as on both other long texts.
 
 Kept as data: turns 1 and 2 (180 runs). Main comparison: experiment 1 only. Change against the original plan: perplexity compares the old and the new setup, not every leave-one-out.
 

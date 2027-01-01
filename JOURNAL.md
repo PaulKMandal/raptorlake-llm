@@ -504,3 +504,5 @@ Replaces every "hard stop" above. Queue: rounds and failed variants (`llm-final`
 - 2027-01-01 04:20: `bench/final2-turn3.sh processor` now runs plain llama.cpp only (6 runs), the newest goes to the i7. End of all tests here about 06:15 on January 2 without pauses.
 
 - 2027-01-01 04:21: the newest llama.cpp is back in `bench/final2-turn3.sh processor` (12 runs). End of all tests here about 07:10 on January 2 without pauses. Only the owner removes it.
+
+- 2027-01-01 04:28: `bench/final2-turn3.sh graphics` has 12 runs now (newest llama.cpp, qwen36-iq4, long chat text added). End of all tests here about 07:25 on January 2 without pauses.
