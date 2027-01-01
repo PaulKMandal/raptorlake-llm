@@ -152,3 +152,25 @@ write prose    minus writing fixes                      9.31 tok/s   9.31 to 9.3
 write prose    minus flash attention                    8.43 tok/s   8.43 to 8.43  n=1
 write prose    C app as shipped, new Mesa               7.41 tok/s   7.41 to 7.41  n=1
 /home/fedoraframework/bin/raptorlake-llm: bbe19d4 pushed
+read           minus waiting                          110.26 tok/s   110.26 to 110.26  n=1
+read           minus second draft token               107.67 tok/s   107.67 to 107.67  n=1
+read           minus writing fixes                    103.72 tok/s   103.72 to 103.72  n=1
+read           minus flash attention                  102.49 tok/s   102.49 to 102.49  n=1
+read           minus all draft tokens                 102.28 tok/s   102.28 to 102.28  n=1
+read           Full                                   102.07 tok/s   102.07 to 102.07  n=1
+read           minus attention fix                     98.12 tok/s   98.12 to 98.12  n=1
+read           C app as shipped, new Mesa              88.89 tok/s   88.89 to 88.89  n=1
+read           minus large batches and waiting         88.66 tok/s   88.66 to 88.66  n=1
+read           minus large batches                     86.60 tok/s   86.60 to 86.60  n=1
+read           llama.cpp, graphics, same image         86.37 tok/s   86.37 to 86.37  n=1
+write prose    minus attention fix                      9.04 tok/s   9.04 to 9.04  n=1
+write prose    minus waiting                            8.93 tok/s   8.93 to 8.93  n=1
+write prose    Full                                     8.92 tok/s   8.92 to 8.92  n=1
+write prose    minus large batches                      8.86 tok/s   8.86 to 8.86  n=1
+write prose    minus large batches and waiting          8.86 tok/s   8.86 to 8.86  n=1
+write prose    minus second draft token                 8.40 tok/s   8.40 to 8.40  n=1
+write prose    minus flash attention                    8.12 tok/s   8.12 to 8.12  n=1
+write prose    minus all draft tokens                   7.62 tok/s   7.62 to 7.62  n=1
+write prose    minus writing fixes                      7.37 tok/s   7.37 to 7.37  n=1
+write prose    llama.cpp, graphics, same image          6.02 tok/s   6.02 to 6.02  n=1
+write prose    C app as shipped, new Mesa               5.74 tok/s   5.74 to 5.74  n=1
