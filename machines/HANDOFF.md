@@ -4,7 +4,7 @@ For the Claude Code session on that laptop, started by its owner (GitHub: PaulKM
 ## Goal
 All 540 runs of the final tests, exactly as on the first laptop (Framework Laptop 12, i5-1334U), for a journal paper. Same plan, texts, models, images, builds, kernel and packages; only the hardware differs. Results are analysed per computer. This is a repeat, so **do not tune, improve or change any setting**, even if something looks better. Problems that need a change: write them down with date and reason before going on.
 
-## WAIT before step 4 (since 2026-12-31 21:35)
+## WAIT before step 4 (since 2026-12-31 21:27)
 Writing speed is being investigated on the first laptop from about 23:00 on December 31, and our setup may still change. Do steps 1 to 3, then **do not start the 540 runs** until this section is gone from `main`. Then merge `main` into `i7-1370p` and run setup.sh again.
 
 ## State of the computer
