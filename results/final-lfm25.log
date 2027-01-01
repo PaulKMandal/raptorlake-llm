@@ -560,3 +560,16 @@
 0.08.192.273 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
 0.08.192.277 E srv    load_model: failed to create_context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
 0.08.192.931 E srv  server_run_i: exiting due to model loading error
+##### minus large batches and waiting, round 1
+1.05.098.535 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.09, t =  13.02 s / 157.31 tokens per second
+1.23.066.337 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   4096, progress = 0.18, t =  30.99 s / 132.19 tokens per second
+1.45.028.601 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   6144, progress = 0.28, t =  52.95 s / 116.04 tokens per second
+2.08.809.344 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   8192, progress = 0.37, t =  76.73 s / 106.76 tokens per second
+2.33.744.374 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  10240, progress = 0.46, t = 101.66 s / 100.72 tokens per second
+3.01.197.092 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  12288, progress = 0.55, t = 129.12 s / 95.17 tokens per second
+3.29.356.660 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  14336, progress = 0.65, t = 157.28 s / 91.15 tokens per second
+3.58.609.814 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  16384, progress = 0.74, t = 186.53 s / 87.84 tokens per second
+4.32.125.285 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.83, t = 220.05 s / 83.76 tokens per second
+5.08.692.029 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20480, progress = 0.92, t = 256.61 s / 79.81 tokens per second
+5.37.445.791 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  21655, progress = 0.98, t = 285.37 s / 75.88 tokens per second
+5.41.852.284 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  22167, progress = 1.00, t = 289.77 s / 76.50 tokens per second

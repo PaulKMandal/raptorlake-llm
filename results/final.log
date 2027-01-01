@@ -478,3 +478,27 @@ ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
 0.08.192.293 I srv    operator(): operator(): cleaning up before exit...
 0.08.192.931 E srv  server_run_i: exiting due to model loading error
 
+read           minus waiting                          111.32 tok/s   111.32 to 111.32  n=1
+read           Full                                    95.50 tok/s   95.50 to 95.50  n=1
+read           minus attention fix                     88.94 tok/s   88.94 to 88.94  n=1
+read           minus large batches                     74.47 tok/s   74.47 to 74.47  n=1
+read           minus large batches and waiting         73.99 tok/s   73.99 to 73.99  n=1
+read           C app as shipped, new Mesa              72.23 tok/s   72.23 to 72.23  n=1
+read           D llama.cpp, graphics                   70.14 tok/s   70.14 to 70.14  n=1
+read           E newest llama.cpp, graphics            69.96 tok/s   69.96 to 69.96  n=1
+read           minus flash attention                   49.84 tok/s   49.84 to 49.84  n=1
+read           B app as shipped, processor             34.26 tok/s   34.26 to 34.26  n=1
+read           D llama.cpp, processor                  26.25 tok/s   26.25 to 26.25  n=1
+read           E newest llama.cpp, processor           26.02 tok/s   26.02 to 26.02  n=1
+write prose    D llama.cpp, graphics                    9.66 tok/s   9.66 to 9.66  n=1
+write prose    E newest llama.cpp, graphics             9.61 tok/s   9.61 to 9.61  n=1
+write prose    minus waiting                            9.43 tok/s   9.43 to 9.43  n=1
+write prose    minus large batches and waiting          9.43 tok/s   9.43 to 9.43  n=1
+write prose    Full                                     9.35 tok/s   9.35 to 9.35  n=1
+write prose    minus large batches                      9.35 tok/s   9.35 to 9.35  n=1
+write prose    minus attention fix                      9.34 tok/s   9.34 to 9.34  n=1
+write prose    minus flash attention                    7.57 tok/s   7.57 to 7.57  n=1
+write prose    C app as shipped, new Mesa               7.38 tok/s   7.38 to 7.38  n=1
+write prose    B app as shipped, processor              5.41 tok/s   5.41 to 5.41  n=1
+write prose    D llama.cpp, processor                   3.56 tok/s   3.56 to 3.56  n=1
+write prose    E newest llama.cpp, processor            3.54 tok/s   3.54 to 3.54  n=1
