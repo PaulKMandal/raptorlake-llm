@@ -1,0 +1,2 @@
+time,mmio_pl1_uw,mmio_pl2_uw,msr_pl1_uw,msr_pl2_uw,lapmode,profile,ac_online,bat_status,bat_power_uw,bat_capacity,pd_voltage_uv,pd_current_ua
+2026-12-31T22:32:21-08:00,14000000,55000000,55000000,55000000,0,balanced,1,Not charging,0,99,36100000,3000000
