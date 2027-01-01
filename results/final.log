@@ -372,3 +372,4 @@ ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
 0.01.164.920 I srv    operator(): operator(): cleaning up before exit...
 0.01.165.805 E srv  server_run_i: exiting due to model loading error
 
+INVALID minus waiting, prose: the driver cancelled work 58 times; reply starts '\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
