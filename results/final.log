@@ -401,3 +401,4 @@ write prose    minus flash attention                    2.67 tok/s   2.67 to 2.6
 write prose    C app as shipped, new Mesa               2.24 tok/s   2.24 to 2.24  n=1
 write prose    minus attention fix                      2.00 tok/s   2.00 to 2.00  n=1
 write prose    minus waiting                            1.99 tok/s   1.99 to 1.99  n=1
+/home/fedoraframework/bin/raptorlake-llm: 10e09c4 pushed
