@@ -348,3 +348,23 @@ write prose    minus writing fixes                      4.49 tok/s   4.49 to 4.4
 write prose    minus flash attention                    2.94 tok/s   2.94 to 2.94  n=1
 write prose    C app as shipped, new Mesa               2.26 tok/s   2.26 to 2.26  n=1
 /home/fedoraframework/bin/raptorlake-llm: 1bd1a5a pushed
+read           minus waiting                          194.31 tok/s   194.31 to 194.31  n=1
+read           minus attention fix                    183.32 tok/s   183.32 to 183.32  n=1
+read           minus writing fixes                    182.12 tok/s   182.12 to 182.12  n=1
+read           Full                                   179.13 tok/s   179.13 to 179.13  n=1
+read           minus flash attention                  155.44 tok/s   155.44 to 155.44  n=1
+read           llama.cpp, graphics, same image        124.53 tok/s   124.53 to 124.53  n=1
+read           C app as shipped, new Mesa             123.04 tok/s   123.04 to 123.04  n=1
+read           minus large batches and waiting        120.67 tok/s   120.67 to 120.67  n=1
+read           minus large batches                    115.01 tok/s   115.01 to 115.01  n=1
+read           minus new Mesa                          13.99 tok/s   13.99 to 13.99  n=1
+write prose    minus waiting                           15.33 tok/s   15.33 to 15.33  n=1
+write prose    Full                                    15.30 tok/s   15.30 to 15.30  n=1
+write prose    minus flash attention                   14.80 tok/s   14.80 to 14.80  n=1
+write prose    minus attention fix                     14.44 tok/s   14.44 to 14.44  n=1
+write prose    minus large batches                     13.53 tok/s   13.53 to 13.53  n=1
+write prose    minus new Mesa                          13.19 tok/s   13.19 to 13.19  n=1
+write prose    minus writing fixes                     12.87 tok/s   12.87 to 12.87  n=1
+write prose    minus large batches and waiting         12.77 tok/s   12.77 to 12.77  n=1
+write prose    llama.cpp, graphics, same image         12.11 tok/s   12.11 to 12.11  n=1
+write prose    C app as shipped, new Mesa              11.86 tok/s   11.86 to 11.86  n=1

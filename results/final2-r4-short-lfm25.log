@@ -17,3 +17,8 @@
 ##### minus large batches and waiting, round 4
 1.00.712.710 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1515, progress = 0.75, t =   9.32 s / 162.59 tokens per second
 1.04.421.787 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t =  13.03 s / 155.60 tokens per second
+##### minus new Mesa, round 4
+3.13.971.782 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t = 144.99 s / 13.98 tokens per second
+##### minus large batches, round 4
+1.14.065.249 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1515, progress = 0.75, t =  13.43 s / 112.83 tokens per second
+1.18.130.766 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t =  17.49 s / 115.87 tokens per second
