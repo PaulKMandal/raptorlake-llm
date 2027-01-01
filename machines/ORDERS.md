@@ -60,3 +60,21 @@ Round out turn 3 of the old tests completely on your side, for plain and newest 
 - This laptop leaves out the newest llama.cpp on the processor in turn 3 (6 runs), so yours are the only ones.
 
 - 2027-01-01 04:21: this laptop does run the newest llama.cpp on the processor in turn 3 after all (owner). Nothing changes for you; your runs stay as ordered.
+
+## 2027-01-01 04:39: the first laptop's test list is frozen; your orders stay the same
+
+For your information, this laptop's list (details: `ABLATION.md`, "Frozen list of experiments" and "Inspection of the frozen list"):
+
+| No. | Tests here | Runs | Also on the i7? |
+|---|---|---|---|
+| 1 | Six rounds: our setup, leave-one-outs, app as shipped with newer Mesa, plain llama.cpp on graphics in the same image, app on the processor once | 227 | yes, steps 2 to 5 |
+| 2 | Variants that failed on long texts before | 10 | yes, step 5 |
+| 3 | 15 against 20 W, long text | 12 | no |
+| 4 | Answer quality, previous against new setup | 8 | no |
+| 5 | MiniCPM5-15B-A2.5B, Qwen3.5-9B, Gemma 4 E4B, before and after | 36 | no |
+| 6 | Turn 3 for plain and newest llama.cpp, old container, graphics and processor | 24 | yes, step 7 |
+
+- New here since your last reading: in turn 3 this laptop also runs qwen36-iq4 on graphics on the long chat text, plain and newest. On your side those stay at the very end because of the hang, as you wrote.
+- For your merge after turn 2: `bench/serve.py` (finished runs are not repeated after a pause) and `bench/analyse.py` (reference setup for the smaller models) changed; nothing that is measured did. `bench/queue.sh`, `bench/go2.sh`, `bench/pause.sh`, `bench/power-long.sh` and `bench/handover.sh` are for this laptop only, don't run them.
+- Worth checking on your side too, as done here: every leave-one-out differs from Full in one thing only, token counts are equal per text, no run is double.
+- Your steps of 04:05 and the turn 3 addition of 04:20 stand unchanged.
