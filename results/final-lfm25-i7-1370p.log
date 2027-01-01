@@ -19,3 +19,55 @@
 0.46.648.860 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =   9.63 s / 229.99 tokens per second
 ##### minus waiting, round 0
 0.44.297.026 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =   4.32 s / 511.93 tokens per second
+##### A app as shipped, round 0
+0.05.394.446 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 2277513472
+0.05.394.448 E graph_reserve: failed to allocate compute buffers
+0.05.396.412 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.05.396.415 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.396.418 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.396.422 E srv    load_model: failed to create_context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.397.510 E srv  server_run_i: exiting due to model loading error
+##### C app as shipped, new Mesa, round 0
+0.46.688.972 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =   8.52 s / 199.77 tokens per second
+0.48.867.698 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  10.70 s / 206.95 tokens per second
+##### E newest llama.cpp, graphics, round 0
+0.46.847.144 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1702, progress = 0.77, t =   7.96 s / 213.92 tokens per second
+0.48.467.181 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   2214, progress = 1.00, t =   9.58 s / 231.20 tokens per second
+##### minus flash attention, round 0
+0.50.143.390 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  10.92 s / 202.75 tokens per second
+##### minus large batches, round 0
+0.47.982.471 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  11.02 s / 154.46 tokens per second
+0.52.040.982 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  15.08 s / 146.84 tokens per second
+##### B app as shipped, processor, round 0
+1.01.769.912 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1702, progress = 0.77, t =  28.34 s / 60.06 tokens per second
+1.12.157.446 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  38.73 s / 57.17 tokens per second
+##### B app as shipped, processor, round 1
+0.56.527.826 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1515, progress = 0.75, t =  24.34 s / 62.26 tokens per second
+1.06.903.975 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t =  34.71 s / 58.40 tokens per second
+##### minus large batches, round 1
+0.45.224.670 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1515, progress = 0.75, t =   9.44 s / 160.44 tokens per second
+0.48.891.319 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t =  13.11 s / 154.62 tokens per second
+##### minus attention fix, round 1
+0.44.905.663 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t =   7.78 s / 260.49 tokens per second
+##### D llama.cpp, graphics, round 1
+0.43.379.781 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1515, progress = 0.75, t =   5.50 s / 275.59 tokens per second
+0.45.958.942 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t =   8.08 s / 250.97 tokens per second
+##### A app as shipped, round 1
+0.05.363.270 E ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 2277513472
+0.05.363.275 E graph_reserve: failed to allocate compute buffers
+0.05.366.148 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.05.366.153 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.366.163 E cmn  common_init_: failed to create context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.366.609 E srv    load_model: failed to create_context with model '/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf'
+0.05.367.271 E srv  server_run_i: exiting due to model loading error
+##### minus new Mesa, round 1
+2.23.853.204 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t = 105.47 s / 19.22 tokens per second
+##### minus flash attention, round 1
+0.47.223.242 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t =   8.96 s / 226.27 tokens per second
+##### minus waiting, round 1
+0.43.025.176 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t =   6.20 s / 327.06 tokens per second
+##### Full, round 1
+0.44.667.270 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2027, progress = 1.00, t =   7.77 s / 260.89 tokens per second
+##### E newest llama.cpp, processor, round 1
+0.55.452.231 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   1515, progress = 0.75, t =  23.96 s / 63.22 tokens per second
+1.05.856.589 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   2027, progress = 1.00, t =  34.37 s / 58.98 tokens per second

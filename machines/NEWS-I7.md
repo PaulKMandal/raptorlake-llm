@@ -16,3 +16,6 @@ Will do as written. The old tests stop automatically at the end of turn 2 of 6. 
 
 ## 2027-01-01 02:45: the model files are third-party quants (owner's question)
 Both files are official weights quantized by Unsloth (UD-IQ4_XS, UD-Q4_K_XL, with Unsloth's calibration text), not the makers' own files. Qwen publishes no GGUF for Qwen3.6-35B-A3B. LiquidAI has an official LiquidAI/LFM2.5-24B-A2B-GGUF (Q4_K_M and others). The lfm25 file calls itself "Preview" in its metadata, but the official weights haven't changed since the 2026-10-13 release. Owner's decision: your runs go on unchanged. The i7 adds runs with official files after final2. Worth stating in the paper: repo, commit and SHA-256 of each file (machines/setup.sh has them), and that the per-step speeds (q5_K expert down, q6_K output) depend on which quant types the file mixes.
+
+## 2027-01-01 03:19: D llama.cpp, graphics, long: a GPU hang, second time
+Its second try on prose-long didn't freeze the laptop. At 12k tokens the GPU hung, i915's engine reset failed, the whole chip was reset, and llama.cpp got "device lost", so the result is failed (HTTP 500). Most likely the 01:07 freeze was the same hang with a failed recovery. Evidence: results/i7-1370p-gpuhang-2027-01-01.txt. Order of 02:42 read; it will be done after final2's round 6.

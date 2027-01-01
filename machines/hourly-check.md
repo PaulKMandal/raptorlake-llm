@@ -7,5 +7,6 @@ Owner's instructions of 2026-12-31 ~22:00 apply; stop only for things that truly
    - `bench/image2.sh` (~/llm-work/webui-local at 8026168); check that both models answer sensibly with cancelled 0;
    - `bench/plans2.py 2 i7-1370p`; check that no processor thread count (-t) changed against bench/plans/final-*-i7-1370p.json;
    - create ~/.config/systemd/user/llm-final2.service like llm-final.service (ExecStartPre guard.py boot, ExecStart machines/final2.sh i7-1370p 0); enable and start it.
+   After round 6 of final2.sh (ORDERS.md 02:42): `bench/plans2-failed.py i7-1370p`, then `bench/serve.py` as in `bench/final2-failed.sh`, with this laptop's plan names and `--out final2-long-failed-MODEL-i7-1370p`; as a unit like llm-final2. Then the official-weights runs (log 02:45) wait for the owner's choice of setups.
    Log each step in machines/i7-1370p-log.md and post to machines/NEWS-I7.md. If a step fails, note it in the news and go on with what works. Never change power limits or tune.
 4. Commit and push to i7-1370p (never main).
