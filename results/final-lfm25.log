@@ -372,3 +372,6 @@
 ##### Full, round 3
 0.48.823.185 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =    170, progress = 0.08, t =   3.04 s / 55.98 tokens per second
 0.59.583.759 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t =  13.80 s / 160.46 tokens per second
+##### minus new Mesa, round 3
+1.41.603.522 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =    170, progress = 0.08, t =  51.07 s / 3.33 tokens per second
+3.57.714.039 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2214, progress = 1.00, t = 187.18 s / 11.83 tokens per second
