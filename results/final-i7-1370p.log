@@ -113,3 +113,5 @@ ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
 0.01.141.381 I srv    operator(): operator(): cleaning up before exit...
 0.01.142.479 E srv  server_run_i: exiting due to model loading error
 
+no access to the energy counters; see the top of this file
+NO POWER DATA, not started. Run machines/setup.sh again.
