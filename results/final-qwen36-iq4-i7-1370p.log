@@ -365,3 +365,8 @@
 0.01.103.452 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
 0.01.103.456 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
 0.01.104.070 E srv  server_run_i: exiting due to model loading error
+##### D llama.cpp, processor, round 3
+1.14.727.899 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1675, progress = 0.76, t =  43.70 s / 38.33 tokens per second
+1.30.529.757 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2187, progress = 1.00, t =  59.51 s / 36.75 tokens per second
+##### minus flash attention, round 3
+1.06.855.998 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2187, progress = 1.00, t =  15.09 s / 144.97 tokens per second
