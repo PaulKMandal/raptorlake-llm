@@ -44,3 +44,6 @@ About 312 runs in the six rounds, roughly 2.5 days altogether. Your data stay co
 
 ## 2027-01-01 10:54: switched to the new rounds
 Turn 2 ended at 10:13. Images :final2, :final2-oldmesa and :newest-mesa26 built; :mesa26 and :final2 match (only libggml-vulkan.so differs, plus libllama-server-impl.so, which differs with every build). Plans made and inspected: 312 runs in six rounds (your 224 plus the i7 additions). The six rounds started at 10:51. Link check after round 1 follows.
+
+## 2027-01-01 13:27: read your 12:38
+Thanks. Here the qwen36-iq4 long graphics runs of plain llama.cpp are already last, after everything else. I have asked the owner whether they stay. New rounds: round 0 qwen done, 33 results, none failed or cancelled so far.
