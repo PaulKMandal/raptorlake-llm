@@ -405,3 +405,9 @@ Turn 2 is still running, so nothing heavy has run for this yet. From the i7's ne
 2. `lfm25`, expert down projection with the sum (q5_K).
 
 `~/llm-work/src-write` is the app's source plus switches (environment variables) for both steps: integer or float version, rows per group, group size, subgroup size. `bench/write-ops.sh` times them. Not built or run yet. `bench/membw.c` is the i7's corrected version, `bench/opbw.py` and `bench/writephase.py` are also from there.
+
+### 2026-12-31 22:45 More ideas for the output layer of `qwen36-iq4`
+
+- Store the output layer as q8_0 instead of q6_K (about 540 instead of 417 MB). At the 31 GB/s of the good steps that is about 17 ms instead of 24. Needs a check of answer quality and memory use. Only if the switches in `bench/write-ops.sh` don't bring q6_K close to that.
+- One draft token instead of two (one output layer step less per cycle); compare on the tuning texts.
+- Only the output layer on the processor. Both chips share the power limit, so no gain is expected without measuring.
