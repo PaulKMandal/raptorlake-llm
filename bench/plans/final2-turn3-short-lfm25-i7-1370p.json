@@ -1,0 +1,34 @@
+{
+ "D llama.cpp, graphics": {
+  "build": "gcc-pin",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf"
+  ]
+ },
+ "D llama.cpp, processor": {
+  "build": "gcc-pin",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "--device",
+   "none"
+  ]
+ },
+ "E newest llama.cpp, graphics": {
+  "build": "newest",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf"
+  ]
+ },
+ "E newest llama.cpp, processor": {
+  "build": "newest",
+  "args": [
+   "-m",
+   "/models/lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+   "--device",
+   "none"
+  ]
+ }
+}

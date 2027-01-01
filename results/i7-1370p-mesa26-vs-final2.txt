@@ -1,0 +1,23 @@
+== mesa26
+libc6 2.41-12+deb13u6
+libgomp1 14.2.0-19
+libstdc++6 14.2.0-19
+libvulkan1 1.4.309.0-1
+mesa-vulkan-drivers 26.1.6-1~bpo13+1
+== final2
+libc6 2.41-12+deb13u6
+libgomp1 14.2.0-19
+libstdc++6 14.2.0-19
+libvulkan1 1.4.309.0-1
+mesa-vulkan-drivers 26.1.6-1~bpo13+1
+== diff mesa26 final2
+21c21
+< 13d63080cf418e3a037ddb8aa30b3749c069114a68f41b4c1ae211282450f971  ./libggml-vulkan.so
+---
+> ec7f82db2c93f1d71d93130cae67094699ddec6a1c775296f075c4950acbfb8f  ./libggml-vulkan.so
+24c24
+< 87922f047529f75bfdf4d9cba8c9c4347cd1c79108fbee15f41e8354099c8b12  ./libllama-server-impl.so
+---
+> 3ea3eabc1dab1f4f754fbaa7e02e1986df85beeba6d163ab91b15f20dc274118  ./libllama-server-impl.so
+
+Verdict: pass. Package versions are identical; of /opt/llama only libggml-vulkan.so (the writing fixes) and libllama-server-impl.so differ. The latter contains build hashes that change with every build (machines/HANDOFF.md, machines/compare.sh); the files ORDERS.md 04:05 names (llama-server, libllama.so, libggml-base.so, libggml-cpu-*.so) are identical.
