@@ -29,3 +29,5 @@
     0.76 ms  MUL_MAT_ID_VEC q3_K m=512 n=8 k=2048 n_expert=256
 ## 11 steps of this kind, 195.0 ms each
    56.45 ms  MUL_MAT_ID_VEC iq3_s m=512 n=8 k=2048 n_expert=256 batch=3
+### Fri Jan  1 12:49:25 AM PST 2027 32 lanes now the default
+check:   1877/1877 tests passed
