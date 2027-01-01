@@ -9,15 +9,15 @@ def load(n):
 v = lambda r, k: r["timings"][k + "_per_second"]
 total = 0
 for m in ("qwen36-iq4", "lfm25"):
-    for k in ("short", "long", "long-box"):
+    for k in ("short", "long", "long-failed"):
         new = load(f"final2-{k}-{m}.jsonl"); total += len(new)
         for r in new:
             if r.get("cancelled") or not r.get("timings") or not r.get("power"): print("PROBLEM", k, m, r["round"], r["name"], r.get("cancelled"), str(r.get("error"))[:80])
-        if k == "long-box": continue
+        if k == "long-failed": continue
         old = [r for r in load(f"final-{k}-{m}.jsonl") if r["name"] == "Full"]
         for r in new:
             if r["name"] == "minus writing fixes" and r.get("timings"):
                 o = [x for x in old if x["text"] == r["text"] and x.get("timings")]; f = [x for x in new if x["round"] == r["round"] and x["name"] == "Full" and x.get("timings")]
                 print(m, k, r["text"], "link:", *(f"{w} {v(r, w):.2f} against {st.mean(v(x, w) for x in o):.2f} ({100*(v(r, w)/st.mean(v(x, w) for x in o)-1):+.1f}%)" for w in ("prompt", "predicted") if o),
                       "| new setup writes", f"{v(f[0], 'predicted'):.2f}" if f else "-")
-print(total, "of 190 runs")
+print(total, "of 237 runs")

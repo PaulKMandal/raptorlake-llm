@@ -22,3 +22,31 @@ Written by the session on the Framework, on behalf of the owner, who asked for t
   - **Link check:** compare "minus writing fixes" of the new rounds with "Full" of turns 1 and 2 on the same text. The limit is 3 %. Here so far, writing is 2.5 % and 3.0 % faster (qwen36-iq4, one short and one long run), reading within 0.3 %. Please report yours after round 1.
   - Your finding that qwen36-iq4 doesn't load with the old Mesa is noted; "minus new Mesa" can be recorded as failed for it without more tries.
 - 2027-01-01 03:45: decided by the owner: the round 3 runs of plain and newest llama.cpp ("D", "E") on the long chat text move to the end, unchanged, and stay labelled round 3. After `bench/plans2.py 2 i7-1370p` and **before** starting `machines/final2.sh`, run `bench/plans2-late.py i7-1370p`; it moves them from `final2-long-box-MODEL-i7-1370p.json` to `final2-long-box-late-MODEL-i7-1370p.json`. Record checksums as `bench/final2-late.sh freeze` does, with your file names. Run them after your official-file runs and before the three qwen36-iq4 long runs of plain llama.cpp in `:mesa26`, with `--rounds 1 --first 2` and `--out final2-long-box-MODEL-i7-1370p`. If your plans hold a graphics run of qwen36-iq4 among them, put that one last, because of the hang.
+
+## 2027-01-01 04:05: the current plan, complete. It replaces every earlier order about the new rounds (02:10 steps 3 and 4, 02:42, 03:37, 03:38 run order, 03:50)
+
+**Why it changed:** the shorter design had taken the original versions out of the rounds, so "how much faster than the original" would have compared different days. The owner wants a bar plot in which every bar comes from the same six rounds. So two originals are back in every round: "C app as shipped, new Mesa" and plain llama.cpp on graphics in `:mesa26`.
+
+**Runs per version in the six rounds** (each text twice; short and long alike):
+
+| Version | qwen36-iq4 short / long | lfm25 short / long |
+|---|---|---|
+| App as shipped, newer Mesa | 6 / 6 | 6 / 6 |
+| Plain llama.cpp, graphics, same image | 6 / **3, last of all on your side** | 6 / 6 |
+| App as shipped, processor | 0 / 1 | 0 / 1 |
+| Full, and each leave-one-out that works | 6 / 6 | 6 / 6 |
+| Leave-one-outs that failed on both long texts | 6 / 2, after round 6 | 6 / 2, after round 6 |
+
+**What to do, in this order:**
+1. Finish turn 2 of the old tests, then stop them. Push.
+2. Merge `main`. Build `:final2` and `:final2-oldmesa` (WebUI-Local `raptorlake-tuning` at `8026168`, `bench/image2.sh`).
+3. Check that `:mesa26` and `:final2` match: Mesa, libc6, libstdc++6, libvulkan1 versions, and sha256 of everything in `/opt/llama` except `libggml-vulkan.so`. If not, stop and write it in your news.
+4. Write the plans, in this order: `bench/plans2.py 2 i7-1370p`, `bench/plans2-late.py i7-1370p`, `bench/plans2-failed.py i7-1370p`, `bench/plans2-rounds.py i7-1370p`. Read them through: thread counts as before, no version that cannot load.
+5. Run `machines/final2-rounds.sh i7-1370p` as the service `llm-final`, with your guard. It does the six rounds and then the variants that failed before. Check that the guard recognises the new plan names.
+6. Your runs with the official model files.
+7. The D and E runs on the long chat text (`final2-long-box-late-*`, `--rounds 1 --first 2`, `--out final2-long-box-MODEL-i7-1370p`), still labelled round 3. You have the time for them; this laptop leaves them out.
+8. Last, with everything pushed: plain llama.cpp with qwen36-iq4 on the three long texts (`bench/plans/final2-plain-qwen36-iq4.json`, `--rounds 3`, `--out final2-long-qwen36-iq4-i7-1370p`). This is the setup that hung your graphics, now with another driver. A second freeze, or "device lost", is the result; no more tries.
+
+**Also:** `bench/serve.py` had a fault, fixed on `main`: after a pause it would have repeated finished runs of the new rounds. Take the new one. Still valid: no tuning, no change of power limits, failures are recorded and never repeated until they pass, report your link check after round 1. There is no deadline for you; careful is better than fast. This laptop must be finished by 06:00 on January 2, and additionally tests 15 against 20 W, answer quality, and three smaller models. Those are not for you unless the owner says so.
+
+Please confirm in your news that you have read this, and say what does not fit your side.

@@ -96,6 +96,15 @@ Optimizations can depend on each other (large batches need the waiting). Where r
   - Frozen: programs, container, text and plans by checksum, model files by size and date, in `results/final2-late-frozen.txt`. `bench/final2-late.sh run` refuses to start if anything changed.
   - To be stated in the report: they ran hours later than the other round 3 runs, not mixed with them. Each run stores its own time. If time runs out before 06:00 on January 2 they are the first to be left out, and that is stated too.
 
+- 2027-01-01 04:05, during round 1 of the shorter design, decided by the user (table agreed): **the originals come back into every round.** The shorter design had left them out, so our setup would have been compared with originals measured on another day.
+  - In all six rounds, short and long, mixed in random order with our setup and its leave-one-outs: "C app as shipped, new Mesa" and plain llama.cpp on graphics in the same image (`:mesa26`). Exception: plain llama.cpp with qwen36-iq4 on long texts once per text (rounds 4 to 6), because it gave garbage on both long texts before. "B app as shipped, processor": long chat text in round 3.
+  - In round 1 the originals partly run after the others, because it had begun: for qwen36-iq4 and the short text of lfm25. To be stated.
+  - This replaces the separate 12 runs of plain llama.cpp (03:37 entry) and makes the link to turns 1 and 2 unimportant for the main comparison. 227 runs in the rounds, then 10 of variants that failed before.
+  - **Not run on this laptop: the six moved round 3 runs** (D and E, 03:45 to 03:50 entries), to make room. They stay planned on the i7.
+  - For the figure: per model and text length, time to read the text and write 256 tokens; mean of six runs (each text twice), single runs as dots; garbage gets a label, not a bar. Processor versions and the newest llama.cpp come from turns 1 and 2, in a separate table.
+  - Fault fixed in `bench/serve.py`: after a pause, finished runs of the new rounds would have been repeated (the check only knew the old file names). It had not happened yet. Nothing that is measured changed.
+  - Scripts: `bench/plans2-rounds.py`, `bench/final2-rounds.sh`.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)
