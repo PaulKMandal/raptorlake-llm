@@ -7,3 +7,16 @@
 ##### New, 1 draft token, round 0
 0.52.805.205 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =    136, progress = 0.06, t =   3.17 s / 42.89 tokens per second
 1.13.018.567 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2180, progress = 1.00, t =  23.25 s / 93.75 tokens per second
+##### Before, round 0
+1.18.158.531 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2048, progress = 0.09, t =  20.22 s / 101.30 tokens per second
+1.40.255.280 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   4096, progress = 0.17, t =  42.33 s / 96.76 tokens per second
+2.05.453.442 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   6144, progress = 0.26, t =  67.37 s / 91.20 tokens per second
+2.32.014.882 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   8192, progress = 0.34, t =  93.78 s / 87.36 tokens per second
+3.00.207.613 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  10240, progress = 0.43, t = 121.86 s / 84.03 tokens per second
+3.30.306.730 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  12288, progress = 0.51, t = 151.75 s / 80.98 tokens per second
+4.02.920.997 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  14336, progress = 0.60, t = 184.12 s / 77.86 tokens per second
+4.36.125.031 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  16384, progress = 0.68, t = 217.30 s / 75.40 tokens per second
+5.15.546.554 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  18432, progress = 0.77, t = 256.14 s / 71.96 tokens per second
+5.54.741.968 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  20480, progress = 0.85, t = 295.38 s / 69.33 tokens per second
+6.26.909.110 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  21955, progress = 0.91, t = 327.82 s / 66.97 tokens per second
+7.12.427.313 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =  23999, progress = 1.00, t = 372.48 s / 64.43 tokens per second
