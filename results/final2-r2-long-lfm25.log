@@ -34,3 +34,15 @@
 9.42.203.263 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.88, t = 527.81 s / 34.92 tokens per second
 10.52.869.352 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20353, progress = 0.98, t = 598.48 s / 34.01 tokens per second
 11.11.938.342 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20865, progress = 1.00, t = 617.55 s / 33.79 tokens per second
+##### minus large batches and waiting, round 2
+1.19.495.038 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.10, t =  12.67 s / 161.59 tokens per second
+1.39.089.134 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   4096, progress = 0.20, t =  32.27 s / 126.94 tokens per second
+2.01.774.988 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   6144, progress = 0.29, t =  54.95 s / 111.80 tokens per second
+2.26.563.457 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   8192, progress = 0.39, t =  79.74 s / 102.73 tokens per second
+2.53.647.096 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  10240, progress = 0.49, t = 106.83 s / 95.86 tokens per second
+3.21.474.977 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  12288, progress = 0.59, t = 134.65 s / 91.26 tokens per second
+3.50.961.130 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  14336, progress = 0.69, t = 164.14 s / 87.34 tokens per second
+4.21.365.391 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  16384, progress = 0.79, t = 194.54 s / 84.22 tokens per second
+4.55.489.813 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.88, t = 228.67 s / 80.61 tokens per second
+5.32.901.229 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20353, progress = 0.98, t = 266.08 s / 76.49 tokens per second
+5.41.050.428 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20865, progress = 1.00, t = 274.23 s / 76.09 tokens per second
