@@ -192,3 +192,4 @@ write prose    minus all draft tokens                   5.02 tok/s   5.02 to 5.0
 write prose    B app as shipped, processor              3.51 tok/s   3.51 to 3.51  n=1
 write prose    minus flash attention                    3.46 tok/s   3.46 to 3.46  n=1
 write prose    C app as shipped, new Mesa               2.43 tok/s   2.43 to 2.43  n=1
+/home/fedoraframework/bin/raptorlake-llm: 257dfa1 pushed
