@@ -1,0 +1,5 @@
+final: 26.1.6-1~bpo13+1
+final2: 26.1.6-1~bpo13+1
+qwen36-iq4 2178 tokens: read 91.3 write 8.96 'Here\'s a thinking process:\n\n1.  **Analyze User Input:**\n   - **Input Text:** A README/documentation file for a project called "WebUI-Local". It describes a setu'
+lfm25 2171 tokens: read 149.1 write 15.06 'We need to understand the user\'s request: "Explain in plain words what the text above is about." The text is a description of WebUI-Local, an open-source local '
+cancelled: 0
