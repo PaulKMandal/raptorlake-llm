@@ -32,3 +32,19 @@ write prose    minus writing fixes                      5.09 tok/s   5.09 to 5.0
 write prose    minus all draft tokens                   4.61 tok/s   4.61 to 4.61  n=1
 write prose    minus flash attention                    2.73 tok/s   2.73 to 2.73  n=1
 /home/fedoraframework/bin/raptorlake-llm: fe00d9a pushed
+read           minus waiting                          166.23 tok/s   166.23 to 166.23  n=1
+read           Full                                   158.87 tok/s   158.87 to 158.87  n=1
+read           minus attention fix                    158.74 tok/s   158.74 to 158.74  n=1
+read           minus writing fixes                    158.71 tok/s   158.71 to 158.71  n=1
+read           minus flash attention                  143.10 tok/s   143.10 to 143.10  n=1
+read           minus large batches and waiting        118.31 tok/s   118.31 to 118.31  n=1
+read           minus large batches                    114.30 tok/s   114.30 to 114.30  n=1
+read           minus new Mesa                          11.13 tok/s   11.13 to 11.13  n=1
+write prose    minus waiting                           14.57 tok/s   14.57 to 14.57  n=1
+write prose    Full                                    14.38 tok/s   14.38 to 14.38  n=1
+write prose    minus attention fix                     14.06 tok/s   14.06 to 14.06  n=1
+write prose    minus flash attention                   14.02 tok/s   14.02 to 14.02  n=1
+write prose    minus new Mesa                          13.77 tok/s   13.77 to 13.77  n=1
+write prose    minus large batches                     13.55 tok/s   13.55 to 13.55  n=1
+write prose    minus large batches and waiting         13.43 tok/s   13.43 to 13.43  n=1
+write prose    minus writing fixes                     12.59 tok/s   12.59 to 12.59  n=1
