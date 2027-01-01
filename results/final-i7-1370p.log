@@ -197,3 +197,58 @@ ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
 0.05.572.695 I srv    operator(): operator(): cleaning up before exit...
 0.05.573.749 E srv  server_run_i: exiting due to model loading error
 
+read           minus waiting                          121.42 tok/s   121.42 to 121.42  n=1
+read           Full                                   111.75 tok/s   111.75 to 111.75  n=1
+read           minus attention fix                     98.17 tok/s   98.17 to 98.17  n=1
+read           minus large batches and waiting         89.40 tok/s   89.40 to 89.40  n=1
+read           minus large batches                     89.34 tok/s   89.34 to 89.34  n=1
+read           C app as shipped, new Mesa              88.05 tok/s   88.05 to 88.05  n=1
+read           E newest llama.cpp, graphics            81.50 tok/s   81.50 to 81.50  n=1
+read           D llama.cpp, graphics                   81.33 tok/s   81.33 to 81.33  n=1
+read           minus flash attention                   60.17 tok/s   60.17 to 60.17  n=1
+read           B app as shipped, processor             37.24 tok/s   37.24 to 37.24  n=1
+read           E newest llama.cpp, processor           35.13 tok/s   35.13 to 35.13  n=1
+read           D llama.cpp, processor                  35.11 tok/s   35.11 to 35.11  n=1
+write prose    minus waiting                           11.43 tok/s   11.43 to 11.43  n=1
+write prose    E newest llama.cpp, graphics            11.43 tok/s   11.43 to 11.43  n=1
+write prose    minus large batches and waiting         11.27 tok/s   11.27 to 11.27  n=1
+write prose    Full                                    11.22 tok/s   11.22 to 11.22  n=1
+write prose    minus large batches                     11.18 tok/s   11.18 to 11.18  n=1
+write prose    minus attention fix                     11.18 tok/s   11.18 to 11.18  n=1
+write prose    D llama.cpp, graphics                   11.14 tok/s   11.14 to 11.14  n=1
+write prose    minus flash attention                    9.37 tok/s   9.37 to 9.37  n=1
+write prose    C app as shipped, new Mesa               9.22 tok/s   9.22 to 9.22  n=1
+write prose    E newest llama.cpp, processor            4.49 tok/s   4.49 to 4.49  n=1
+write prose    D llama.cpp, processor                   4.48 tok/s   4.48 to 4.48  n=1
+write prose    B app as shipped, processor              3.95 tok/s   3.95 to 3.95  n=1
+Fri Jan  1 05:01:23 AM PST 2027 turn 1 of 6, lfm25 done
+FAIL A app as shipped: 0.00.094.326 I srv  llama_server: initializing ...
+0.00.094.356 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.166.774 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.168.468 I srv    load_model: loading model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.00.804.106 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+ggml_vulkan: Device memory allocation of size 1070256128 failed.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.00.955.403 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1070256128
+0.00.990.833 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.00.990.838 E llama_model_load_from_file_impl: failed to load model
+0.00.990.843 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.00.990.847 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.00.990.863 I srv    operator(): operator(): cleaning up before exit...
+0.00.991.908 E srv  server_run_i: exiting due to model loading error
+
+FAIL minus new Mesa: 0.00.219.769 I srv  llama_server: initializing ...
+0.00.219.802 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.272.402 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.274.224 I srv    load_model: loading model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.00.918.073 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+ggml_vulkan: Device memory allocation of size 1070256128 failed.
+ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+0.01.068.909 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1070256128
+0.01.103.443 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.01.103.447 E llama_model_load_from_file_impl: failed to load model
+0.01.103.452 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.103.456 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.103.472 I srv    operator(): operator(): cleaning up before exit...
+0.01.104.070 E srv  server_run_i: exiting due to model loading error
+
