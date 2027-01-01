@@ -7,7 +7,7 @@ NEW = {"localhost/webui-local-models:final": "localhost/webui-local-models:final
 load = lambda n: json.load(open(f"{here}/plans/{n}{S}.json"))
 for m in ("qwen36-iq4", "lfm25"):
     old, done = load(f"final-{m}"), load(f"final2-long-{m}")
-    p = {k: {**v, "image": NEW[v["image"]]} for k, v in old.items() if k.startswith("minus") and k not in done}
+    p = {k: {**v, "image": NEW[v["image"]]} for k, v in old.items() if k.startswith("minus") and k not in done and (S or k == "minus new Mesa")}  # first laptop: none that can hang the graphics
     with open(f"{here}/plans/final2-long-failed-{m}{S}.json", "w") as f:
         json.dump(p, f, indent=1)
     print(m, list(p))

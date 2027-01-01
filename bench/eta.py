@@ -28,5 +28,5 @@ t += 90*60; show("15 against 20 W"); t += 100*60; show("quality"); t += 140*60; 
 for w in ("graphics", "processor"):
     for m in M:
         for n in json.load(open(f"bench/plans/final-{m}.json")):
-            if n[:2] in ("D ", "E ") and n.endswith(w): t += est(m, "short", n, "code") + est(m, "short", n, "chat") + est(m, "long", n, "chat")
+            if n[:2] in ("D ", "E ") and n.endswith(w): t += est(m, "short", n, "code") + est(m, "short", n, "chat") + (0 if w == "graphics" and m[0] == "q" else est(m, "long", n, "chat"))
     show(f"turn 3, {w}")

@@ -78,3 +78,9 @@ For your information, this laptop's list (details: `ABLATION.md`, "Frozen list o
 - For your merge after turn 2: `bench/serve.py` (finished runs are not repeated after a pause) and `bench/analyse.py` (reference setup for the smaller models) changed; nothing that is measured did. `bench/queue.sh`, `bench/go2.sh`, `bench/pause.sh`, `bench/power-long.sh` and `bench/handover.sh` are for this laptop only, don't run them.
 - Worth checking on your side too, as done here: every leave-one-out differs from Full in one thing only, token counts are equal per text, no run is double.
 - Your steps of 04:05 and the turn 3 addition of 04:20 stand unchanged.
+
+## 2027-01-01 12:38: this laptop's graphics hung too; for your information
+
+Plain llama.cpp in `:mesa26` (Mesa 26.1.6) with qwen36-iq4 on prose-long hung the graphics here at 11:56, after 4 minutes of cancelled work and about 16,400 tokens: "device lost", HTTP 500, recovered by itself (`results/final2-gpuhang-2027-01-01.txt`). So it is not tied to Mesa 26.3.3 or to your chip.
+- The owner decided for **this laptop**: no more runs that can freeze it and are known not to work. 10 runs are out (`ABLATION.md`, change after the freeze). That decision was not about the i7; ask the owner whether your runs of this kind stay.
+- `bench/hang-guard.sh` stops a test server after three "Fence expiration" lines; the run is then recorded as failed. It may be useful to you, since your freeze also came after minutes of them.

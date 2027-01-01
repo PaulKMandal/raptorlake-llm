@@ -20,4 +20,4 @@ for m in ("qwen36-iq4", "lfm25"):
                 o = [x for x in old if x["text"] == r["text"] and x.get("timings")]; f = [x for x in new if x["round"] == r["round"] and x["name"] == "Full" and x.get("timings")]
                 print(m, k, r["text"], "link:", *(f"{w} {v(r, w):.2f} against {st.mean(v(x, w) for x in o):.2f} ({100*(v(r, w)/st.mean(v(x, w) for x in o)-1):+.1f}%)" for w in ("prompt", "predicted") if o),
                       "| new setup writes", f"{v(f[0], 'predicted'):.2f}" if f else "-")
-print(total, "of 237 runs")
+print(total, "of 229 runs")

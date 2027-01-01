@@ -128,6 +128,11 @@ Called frozen by the user ("basically our frozen experiment list"). It replaces 
 
 Change after the freeze, 2027-01-01 04:28, decided by the user: experiment 6 also runs the newest llama.cpp with qwen36-iq4 on graphics on the long chat text (24 runs instead of 23), so that turn 3 has no gap. Garbage is expected, as on both other long texts.
 
+Change after the freeze, 2027-01-01 12:38, decided by the user after plain llama.cpp hung the graphics chip in round 4: no more runs on this laptop that can freeze it and are known not to work. Taken out, 10 runs:
+- plain llama.cpp with qwen36-iq4 on long texts in rounds 5 and 6 (2), and plain and newest llama.cpp with it on the long chat text in turn 3 (2);
+- of experiment 2, every variant whose graphics work was cancelled on both long texts before: "minus waiting" (both models) and "minus attention fix" (qwen36-iq4) (6). Their failure is shown for the old setup only. "minus new Mesa" stays (4 runs): it stops with a memory error, without cancelled work.
+So 225 + 4 + 12 + 8 + 36 + 22 runs. Also new: `bench/hang-guard.sh` stops a test after three cancelled pieces of graphics work, and it is recorded as failed. Such a run was invalid by rule before, so no valid result changes. It matters for the smaller models, where plain llama.cpp on long texts is untested.
+
 Kept as data: turns 1 and 2 (180 runs). Main comparison: experiment 1 only. Change against the original plan: perplexity compares the old and the new setup, not every leave-one-out.
 
 ## Inspection of the frozen list, 2027-01-01 04:33 (30 runs done)
