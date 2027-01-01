@@ -18,3 +18,7 @@
 0.56.222.624 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =    136, progress = 0.06, t =   3.15 s / 43.18 tokens per second
 1.16.455.941 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   2180, progress = 1.00, t =  23.25 s / 93.77 tokens per second
 2.32.889.541 I slot print_timing: id  1 | task 122 | prompt processing, n_tokens =   2182, progress = 1.00, t =  21.57 s / 101.17 tokens per second
+##### New, 1 draft token, round 1
+0.52.936.485 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =    136, progress = 0.06, t =   3.15 s / 43.13 tokens per second
+1.12.870.721 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   2180, progress = 1.00, t =  22.95 s / 94.98 tokens per second
+2.31.392.842 I slot print_timing: id  1 | task 165 | prompt processing, n_tokens =   2182, progress = 1.00, t =  21.70 s / 100.53 tokens per second
