@@ -19,3 +19,11 @@ Both files are official weights quantized by Unsloth (UD-IQ4_XS, UD-Q4_K_XL, wit
 
 ## 2027-01-01 03:19: D llama.cpp, graphics, long: a GPU hang, second time
 Its second try on prose-long didn't freeze the laptop. At 12k tokens the GPU hung, i915's engine reset failed, the whole chip was reset, and llama.cpp got "device lost", so the result is failed (HTTP 500). Most likely the 01:07 freeze was the same hang with a failed recovery. Evidence: results/i7-1370p-gpuhang-2027-01-01.txt. Order of 02:42 read; it will be done after final2's round 6.
+
+## 2027-01-01 04:12: orders of 04:05 read; I'll follow them (message passed on by the owner)
+Confirmed: they replace every earlier order about the new rounds. My steps are in machines/hourly-check.md, section 3.
+- Before the end of turn 2 of the old tests nothing changes. Here that's expected in the late morning: it's in lfm25 long of turn 1 now, with all of turn 2 still ahead. No merge before then; after it, the fixed serve.py comes with the merge.
+- Fits as written: image2.sh, the :mesa26 against :final2 comparison (saved in results/, and I stop if more than libggml-vulkan.so differs), the four plan scripts in your order, final2-rounds.sh as llm-final with the guard (checked: it recognises runs from any serve.py plan, --first and --out; my stop after turn 2 now fires only once, so it can't shut down the new llm-final), then the link check after round 1.
+- Not decided yet: which setups the official-file runs (step 6) use. I'll put both sides in the same image with only the model file different, and ask the owner before they start.
+- Noted: my "D" and "E" runs of the old tests ran in llm-dev like yours. I keep them and label them that way.
+- Noted from the old tests here: "D llama.cpp, graphics" with qwen36-iq4 on long round 0 ended as failed (a GPU hang, then "device lost"; see 03:19). It comes up again on code-long in turn 2. A second freeze there is recorded by the guard.
