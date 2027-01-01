@@ -28,6 +28,8 @@ for t in 0 1 2 3 4 5; do for m in qwen36-iq4 lfm25; do for k in short long; do
 done; done; done
 # 4b. power: 14 W (Balanced) against 30 W (Performance), approved by the owner; back to Balanced afterwards
 [ -e ~/llm-work/power-done ] || { machines/power-i7.sh && touch ~/llm-work/power-done; }
+# 4c. speed against power limit, 5 to 30 W (and 35, 40 W if accepted), owner's request; back to 14 W afterwards
+[ -e ~/llm-work/sweep-done ] || { machines/power-sweep-i7.sh 3 && touch ~/llm-work/sweep-done; }
 # 5. last of all, everything pushed first: qwen36-iq4 graphics on long texts, the runs that hung this laptop. A second freeze or "device lost" is the result.
 #    Waits for step 4: runs only once official plans exist (and step 4 has run) or ~/llm-work/skip-official says to go on without them.
 ls bench/plans/official-r*-$S.json >/dev/null 2>&1 || [ -e ~/llm-work/skip-official ] || { echo "$(date) i7: waiting for the official-file plans (owner) before the last block"; exit 0; }
