@@ -426,3 +426,20 @@ Turn 2 is still running, so nothing heavy has run for this yet. From the i7's ne
 Graphics clock while active (samples every 0.5 s over whole runs, reading, loading and writing together): at the 1250 MHz maximum in 49 % of samples at 15 W and 82 % at 20 W; power throttle flag in 33 % and 0 %. Highest temperature 82 C.
 
 So power is a small limit here, unlike on the i7 (21 to 27 % less time per token with 30 instead of 14 W). At 20 W the throttle flag is never set, so more than 20 W should give little. What is left is memory, graphics code and time outside the graphics steps. Long texts were not tested.
+
+### 2026-12-31 23:55 Output layer of qwen36-iq4: twice as fast for one token
+
+`results/23-write-ops.txt` (one pass) and `results/24-write-q6k.txt` (forwards and backwards), 15 W, q6_K 248320 x 2048, ms for 1, 2 and 3 tokens at once:
+
+| | 1 | 2 | 3 |
+|---|---|---|---|
+| as it was (integer shader, 1 row per group) | 28.5, 29.1 | 28.8, 29.3 | 33.5, 33.1 |
+| float shader, 4 rows | **14.2, 14.3** | 20.8, 20.9 | 40.3, 40.6 |
+| integer shader, 4 rows | 24.4, 23.9 | 22.4, 21.8 | **24.9, 23.6** |
+| 8 rows, float | 13.8, 14.1 | 52.3, 53.2 | 94.9, 96.6 |
+| 8 rows, integer | 23.2, 23.8 | 22.4, 22.4 | 25.7, 24.8 |
+
+14.2 ms is about 29 GB/s. Written into `src-write` (Intel integrated graphics only): one token float with 4 rows, more tokens integer with 4 rows. Not built yet.
+The one-token case is used in every draft step, the three-token case in every check step. Expected: about 28 of 380 ms per cycle on long texts (an estimate).
+
+The timings of the expert step in `23-write-ops.txt` are invalid (the speed test repeats only the last addition). Timed in the real model instead: `bench/write-moe.sh`, `results/25-write-moe.txt`.
