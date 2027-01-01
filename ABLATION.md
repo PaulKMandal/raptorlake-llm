@@ -109,6 +109,8 @@ Optimizations can depend on each other (large batches need the waiting). Where r
 
 - 2027-01-01 04:18, decided by the user: no fixed stop at 06:00 on January 2 any more, the morning is a soft target. So turn 3 is rounded out completely for the old runs: graphics, now also plain llama.cpp with qwen36-iq4 on the long chat text (11 runs), and then the processor versions (12 runs). Still left out: newest llama.cpp with qwen36-iq4 on graphics on that text.
 
+- 2027-01-01 04:20, decided by the user: on this laptop, turn 3 for the newest llama.cpp on the processor (6 runs) is left out; the i7 does it. In turns 1 and 2 it ran as fast as the pinned version here. So the newest version on the processor has turns 1 and 2 only on this laptop.
+
 ## Checklist before the first run
 - [ ] `bench/power.py` prints watts (needs the user's command after every restart; without it, stop and ask, do not run without power data)
 - [ ] every setup, out of the box included, goes through `bench/serve.py`, so that speed, power and validity are logged the same way (`power` in each result line)

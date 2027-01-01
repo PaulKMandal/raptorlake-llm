@@ -500,3 +500,5 @@ After `bench/small.sh`: `bench/final2-turn3.sh graphics` (10 runs, about 30 minu
 ### 2027-01-01 04:18 No fixed stop any more (owner): morning of January 2 is a soft target
 
 Replaces every "hard stop" above. Queue: rounds and failed variants (`llm-final`), 15 against 20 W, perplexity with download, `bench/small.sh`, `bench/final2-turn3.sh graphics`, `bench/final2-turn3.sh processor`, done about 07:10 without pauses. Nothing is dropped because of the clock; pause when the owner says so. Then the handover steps and `bench/handover.sh`.
+
+- 2027-01-01 04:20: `bench/final2-turn3.sh processor` now runs plain llama.cpp only (6 runs), the newest goes to the i7. End of all tests here about 06:15 on January 2 without pauses.

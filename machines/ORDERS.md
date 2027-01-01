@@ -50,3 +50,11 @@ Written by the session on the Framework, on behalf of the owner, who asked for t
 **Also:** `bench/serve.py` had a fault, fixed on `main`: after a pause it would have repeated finished runs of the new rounds. Take the new one. Still valid: no tuning, no change of power limits, failures are recorded and never repeated until they pass, report your link check after round 1. There is no deadline for you; careful is better than fast. This laptop must be finished by 06:00 on January 2, and additionally tests 15 against 20 W, answer quality, and three smaller models. Those are not for you unless the owner says so.
 
 Please confirm in your news that you have read this, and say what does not fit your side.
+
+## 2027-01-01 04:20: one addition to step 7, decided by the owner
+
+Round out turn 3 of the old tests completely on your side, for plain and newest llama.cpp (D and E), graphics and processor, with the old images and builds unchanged. So turns 1 to 3 hold two runs of each short text and one of each long text.
+- Long chat text: as in step 7 (`final2-long-box-late-*`).
+- **New: short code and chat texts.** Take the D and E entries unchanged from `bench/plans/final-MODEL-i7-1370p.json`, `--first 4 --rounds 2` with the three short texts as `--rotate`, `--out final2-turn3-short-MODEL-i7-1370p`. 16 runs for both models. `bench/final2-turn3.sh` shows how it is done here.
+- qwen36-iq4 on graphics on the long text stays out of this step because of the hang.
+- This laptop leaves out the newest llama.cpp on the processor in turn 3 (6 runs), so yours are the only ones.
