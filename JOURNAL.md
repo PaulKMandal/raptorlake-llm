@@ -443,3 +443,11 @@ So power is a small limit here, unlike on the i7 (21 to 27 % less time per token
 The one-token case is used in every draft step, the three-token case in every check step. Expected: about 28 of 380 ms per cycle on long texts (an estimate).
 
 The timings of the expert step in `23-write-ops.txt` are invalid (the speed test repeats only the last addition). Timed in the real model instead: `bench/write-moe.sh`, `results/25-write-moe.txt`.
+
+### 2027-01-01 00:30 Two fixes together: writing 10 to 16 % faster in the real server
+
+`src-write` (build `write`) against `build/app`, both in `llm-dev` (Mesa 26.3.3), 15 W, short tuning text, two rounds, `results/26-new-*.jsonl`, `bench/new-vs-before.sh`.
+Fixes: (1) q6_K output layer, float shader with 4 rows for one token, integer shader with 4 rows for more; (2) expert down projection with sum: 16 lanes instead of 32 per subgroup (lfm25 profile: 15.1 to 8.7 ms per token). 8 lanes is WRONG for q6_K (fails the checks, divides blocks by zero), do not use. Checks: MOE_DOWN_SUM 79/79, MUL_MAT_ID 1798/1798, MUL_MAT q6_K 110/110.
+Replies differ in wording from before (rounding); answer quality must be compared (perplexity) before this is adopted.
+
+Third candidate: gate+up of the experts in qwen36-iq4 (iq3_s), 57 of 315 ms per check step at about 11 GB/s. The fused kernel is refused for more than 2 tokens and for types that use the integer shader (limits from an RTX 5090). Switches `GGML_VK_MOE_GU_ANY`, `_TOK`, `_SG`; `bench/write-gateup.sh`, `results/27-write-gateup.txt`.

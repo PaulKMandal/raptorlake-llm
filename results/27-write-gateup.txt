@@ -1,0 +1,2 @@
+### Fri Jan  1 12:27:52 AM PST 2027 built
+check GGML_VK_MOE_GU_ANY=1 GGML_VK_MOE_GU_TOK=8:   1877/1877 tests passed
