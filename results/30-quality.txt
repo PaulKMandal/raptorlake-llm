@@ -1,2 +1,4 @@
 ### Fri Jan  1 01:54:40 AM PST 2027
 Qwen3.6-35B-A3B-UD-IQ4_XS, 1 at a time, app: [1]7.2401,[2]7.2937,[3]6.3122, 3.46.142.894 I Final estimate: PPL = 6.3122 +/- 0.55795 (227 s)
+Qwen3.6-35B-A3B-UD-IQ4_XS, 1 at a time, write: [1]7.3812,[2]7.3502,[3]6.3378, 3.17.677.221 I Final estimate: PPL = 6.3378 +/- 0.56328 (198 s)
+Qwen3.6-35B-A3B-UD-IQ4_XS, 3 at a time, app: [1]7.3930,[2]7.3745,[3]6.3601, 2.21.858.586 I Final estimate: PPL = 6.3601 +/- 0.56370 (142 s)
