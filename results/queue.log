@@ -20,3 +20,6 @@ FAIL After: our setup: 0.00.438.042 I srv  llama_server: initializing ...
 0.00.513.994 I srv    load_model: loading model '/models/small/MiniCPM5-15B-A2.5B-Q4_K_M.gguf'
 0.00.775.310 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
 
+FAIL Before: llama.cpp, graphics: Remote end closed connection without response
+read           After: our setup                        40.93 tok/s   38.39 to 43.46  n=2
+write prose    After: our setup                         3.80 tok/s   3.63 to 3.98  n=2

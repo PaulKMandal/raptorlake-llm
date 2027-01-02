@@ -1,1 +1,2 @@
 Fri Jan  1 09:33:52 PM PST 2027 stopped localhost/webui-local-models:mesa26 /opt/llama/llama-server -m /models/small/MiniCPM5-15B-A2.5B-Q4_K_M.gguf --host 0.0.0.0 --port 8080: Jan 01 21:33:52 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[2211484]:4d3a!
+Fri Jan  1 09:47:50 PM PST 2027 stopped localhost/webui-local-models:mesa26 /opt/llama/llama-server -m /models/small/MiniCPM5-15B-A2.5B-Q4_K_M.gguf --host 0.0.0.0 --port 8080: Jan 01 21:47:50 fedora kernel: Fence expiration time out i915-0000:00:02.0:llama-server[2215620]:4d3a!
