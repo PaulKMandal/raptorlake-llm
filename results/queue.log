@@ -29,3 +29,4 @@ read           After: our setup                        67.51 tok/s   66.70 to 67
 write prose    After: our setup                         4.98 tok/s   4.97 to 5.03  n=3
 write prose    Before: llama.cpp, graphics              4.04 tok/s   4.03 to 4.07  n=3
 FAIL Before: llama.cpp, graphics: Remote end closed connection without response
+FAIL Before: llama.cpp, graphics: Remote end closed connection without response
