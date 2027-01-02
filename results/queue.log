@@ -50,3 +50,7 @@ qwen36-iq4 short ['D llama.cpp, graphics', 'E newest llama.cpp, graphics']
 qwen36-iq4 long []
 lfm25 short ['D llama.cpp, graphics', 'E newest llama.cpp, graphics']
 lfm25 long ['D llama.cpp, graphics', 'E newest llama.cpp, graphics']
+read           E newest llama.cpp, graphics            82.77 tok/s   82.09 to 83.45  n=2
+read           D llama.cpp, graphics                   81.27 tok/s   80.68 to 81.87  n=2
+write prose    E newest llama.cpp, graphics             6.43 tok/s   6.41 to 6.46  n=2
+write prose    D llama.cpp, graphics                    5.90 tok/s   5.87 to 5.93  n=2
