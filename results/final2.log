@@ -476,3 +476,4 @@ ggml_vulkan: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
 0.01.334.319 I srv    operator(): operator(): cleaning up before exit...
 0.01.335.414 E srv  server_run_i: exiting due to model loading error
 
+FAIL minus new Mesa: HTTP Error 500: Internal Server Error

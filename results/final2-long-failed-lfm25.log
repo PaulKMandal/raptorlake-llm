@@ -1,0 +1,4 @@
+##### minus new Mesa, round 0
+3.36.457.214 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.08, t = 146.53 s / 13.98 tokens per second
+3.45.508.730 E srv  update_slots: decode() failed: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+3.45.508.738 E srv    send_error: task id = 34, error: decode() failed: vk::Device::allocateMemory: ErrorOutOfDeviceMemory
