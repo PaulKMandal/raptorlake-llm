@@ -91,3 +91,7 @@ Sat Jan  2 01:44:24 AM PST 2027 DONE turn3-processor
 /home/fedoraframework/bin/raptorlake-llm: 87cab4c pushed
 Sat Jan  2 01:44:26 AM PST 2027 END OF QUEUE: quality models small turn3-graphics turn3-processor
 Sat Jan  2 01:44:34 AM PST 2027 AGAIN long minicpm5-15b round 1
+FAIL Before: llama.cpp, graphics: Remote end closed connection without response
+read           After: our setup                        41.52 tok/s   41.52 to 41.52  n=1
+write prose    After: our setup                         3.90 tok/s   3.90 to 3.90  n=1
+### Sat Jan  2 01:59:11 AM PST 2027
