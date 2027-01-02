@@ -58,3 +58,7 @@ read           D llama.cpp, graphics                  132.56 tok/s   131.34 to 1
 read           E newest llama.cpp, graphics           131.70 tok/s   130.68 to 132.72  n=2
 write prose    E newest llama.cpp, graphics            12.65 tok/s   12.56 to 12.74  n=2
 write prose    D llama.cpp, graphics                   12.56 tok/s   12.45 to 12.68  n=2
+read           E newest llama.cpp, graphics            73.15 tok/s   73.15 to 73.15  n=1
+read           D llama.cpp, graphics                   72.65 tok/s   72.65 to 72.65  n=1
+write prose    E newest llama.cpp, graphics             9.83 tok/s   9.83 to 9.83  n=1
+write prose    D llama.cpp, graphics                    9.77 tok/s   9.77 to 9.77  n=1

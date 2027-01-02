@@ -10,3 +10,15 @@
 4.42.987.873 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.88, t = 231.09 s / 79.76 tokens per second
 5.20.866.386 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20353, progress = 0.98, t = 268.97 s / 75.67 tokens per second
 5.28.874.860 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20865, progress = 1.00, t = 276.97 s / 75.33 tokens per second
+##### E newest llama.cpp, graphics, round 2
+1.01.495.585 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   2049, progress = 0.10, t =  10.97 s / 186.85 tokens per second
+1.18.303.092 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   4097, progress = 0.20, t =  27.77 s / 147.51 tokens per second
+1.40.186.965 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   6145, progress = 0.29, t =  49.66 s / 123.75 tokens per second
+2.04.246.379 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =   8193, progress = 0.39, t =  73.72 s / 111.14 tokens per second
+2.30.502.652 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =  10241, progress = 0.49, t =  99.97 s / 102.44 tokens per second
+2.59.042.009 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =  12289, progress = 0.59, t = 128.51 s / 95.62 tokens per second
+3.30.332.183 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =  14337, progress = 0.69, t = 159.80 s / 89.72 tokens per second
+4.04.072.055 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =  16385, progress = 0.79, t = 193.54 s / 84.66 tokens per second
+4.39.765.988 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =  18433, progress = 0.88, t = 229.24 s / 80.41 tokens per second
+5.17.711.149 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =  20353, progress = 0.98, t = 267.18 s / 76.18 tokens per second
+5.25.611.992 I slot print_timing: id  1 | task 35 | prompt processing, n_tokens =  20865, progress = 1.00, t = 275.08 s / 75.85 tokens per second
