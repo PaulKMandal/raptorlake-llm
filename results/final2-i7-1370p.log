@@ -346,3 +346,26 @@ write prose    llama.cpp, processor, same image         7.29 tok/s   7.29 to 7.2
 write prose    C app as shipped, new Mesa               7.23 tok/s   7.23 to 7.23  n=1
 write prose    llama.cpp, graphics, same image          7.12 tok/s   7.12 to 7.12  n=1
 write prose    B app as shipped, processor              6.74 tok/s   6.74 to 6.74  n=1
+read           minus all draft tokens                  90.06 tok/s   90.06 to 90.06  n=1
+read           minus second draft token                85.59 tok/s   85.59 to 85.59  n=1
+read           minus writing fixes                     85.53 tok/s   85.53 to 85.53  n=1
+read           Full                                    85.52 tok/s   85.52 to 85.52  n=1
+read           minus flash attention                   82.16 tok/s   82.16 to 82.16  n=1
+read           minus large batches                     70.52 tok/s   70.52 to 70.52  n=1
+read           minus large batches and waiting         70.26 tok/s   70.26 to 70.26  n=1
+read           C app as shipped, new Mesa              67.05 tok/s   67.05 to 67.05  n=1
+read           newest llama.cpp, processor, same image    22.55 tok/s   22.55 to 22.55  n=1
+read           llama.cpp, processor, same image        22.52 tok/s   22.52 to 22.52  n=1
+read           B app as shipped, processor             21.28 tok/s   21.28 to 21.28  n=1
+write prose    Full                                     6.86 tok/s   6.86 to 6.86  n=1
+write prose    minus large batches and waiting          6.76 tok/s   6.76 to 6.76  n=1
+write prose    minus large batches                      6.63 tok/s   6.63 to 6.63  n=1
+write prose    minus second draft token                 6.43 tok/s   6.43 to 6.43  n=1
+write prose    minus all draft tokens                   6.37 tok/s   6.37 to 6.37  n=1
+write prose    minus writing fixes                      6.03 tok/s   6.03 to 6.03  n=1
+write prose    newest llama.cpp, processor, same image     3.35 tok/s   3.35 to 3.35  n=1
+write prose    llama.cpp, processor, same image         3.34 tok/s   3.34 to 3.34  n=1
+write prose    minus flash attention                    3.27 tok/s   3.27 to 3.27  n=1
+write prose    B app as shipped, processor              3.09 tok/s   3.09 to 3.09  n=1
+write prose    C app as shipped, new Mesa               2.53 tok/s   2.53 to 2.53  n=1
+Sat Jan  2 12:56:06 AM PST 2027 round 4 of 6, qwen36-iq4 done
