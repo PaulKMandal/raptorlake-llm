@@ -124,3 +124,29 @@
 3.06.830.882 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.83, t = 149.25 s / 123.50 tokens per second
 3.29.247.920 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20123, progress = 0.91, t = 171.66 s / 117.22 tokens per second
 3.57.729.927 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  22167, progress = 1.00, t = 200.15 s / 110.75 tokens per second
+##### llama.cpp, processor, same image, round 4
+1.07.005.858 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.09, t =  34.43 s / 59.48 tokens per second
+1.50.032.665 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   4096, progress = 0.18, t =  77.46 s / 52.88 tokens per second
+2.35.754.380 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   6144, progress = 0.28, t = 123.18 s / 49.88 tokens per second
+3.24.364.186 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   8192, progress = 0.37, t = 171.79 s / 47.69 tokens per second
+4.16.123.335 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  10240, progress = 0.46, t = 223.55 s / 45.81 tokens per second
+5.11.417.312 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  12288, progress = 0.55, t = 278.84 s / 44.07 tokens per second
+6.10.279.194 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  14336, progress = 0.65, t = 337.71 s / 42.45 tokens per second
+7.12.130.711 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  16384, progress = 0.74, t = 399.56 s / 41.01 tokens per second
+8.17.143.454 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.83, t = 464.57 s / 39.68 tokens per second
+9.25.175.468 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20480, progress = 0.92, t = 532.60 s / 38.45 tokens per second
+10.06.579.272 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  21655, progress = 0.98, t = 574.01 s / 37.73 tokens per second
+10.24.581.024 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  22167, progress = 1.00, t = 592.01 s / 37.44 tokens per second
+##### minus large batches and waiting, round 4
+0.45.025.432 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2048, progress = 0.09, t =   9.31 s / 219.99 tokens per second
+1.01.556.270 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   4096, progress = 0.18, t =  25.84 s / 158.51 tokens per second
+1.18.909.318 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   6144, progress = 0.28, t =  43.19 s / 142.24 tokens per second
+1.37.817.043 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   8192, progress = 0.37, t =  62.10 s / 131.91 tokens per second
+1.57.620.329 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  10240, progress = 0.46, t =  81.90 s / 125.02 tokens per second
+2.18.784.898 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  12288, progress = 0.55, t = 103.07 s / 119.22 tokens per second
+2.41.154.143 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  14336, progress = 0.65, t = 125.44 s / 114.29 tokens per second
+3.04.397.439 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  16384, progress = 0.74, t = 148.68 s / 110.20 tokens per second
+3.30.965.822 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  18432, progress = 0.83, t = 175.25 s / 105.18 tokens per second
+3.59.838.632 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  20480, progress = 0.92, t = 204.12 s / 100.33 tokens per second
+4.22.610.054 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  21655, progress = 0.98, t = 226.89 s / 95.44 tokens per second
+4.26.103.098 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =  22167, progress = 1.00, t = 230.39 s / 96.22 tokens per second
