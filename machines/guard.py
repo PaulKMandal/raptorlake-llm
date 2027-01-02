@@ -48,7 +48,8 @@ def running_name(plan):
             continue
         if not {f"{k}={x}" for k, x in v.get("env", {}).items()} <= env:
             continue
-        if v["build"] == "stock" and v.get("image", "localhost/webui-local-models") not in image:
+        want = v.get("image")  # exact: ":final" is a substring of ":final2" and ":final2-oldmesa"
+        if v["build"] == "stock" and (image != want if want else "localhost/webui-local-models" not in image):
             continue
         hits.append((len(v.get("env", {})), name))
     return max(hits)[1] if hits else None  # most env matched: "minus waiting" vs "Full" differ only in env
