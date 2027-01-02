@@ -86,3 +86,5 @@ read           D llama.cpp, processor                  26.76 tok/s   26.76 to 26
 read           E newest llama.cpp, processor           26.70 tok/s   26.70 to 26.70  n=1
 write prose    D llama.cpp, processor                   3.74 tok/s   3.74 to 3.74  n=1
 write prose    E newest llama.cpp, processor            3.70 tok/s   3.70 to 3.70  n=1
+/home/fedoraframework/bin/raptorlake-llm: 7ed8163 pushed
+Sat Jan  2 01:44:24 AM PST 2027 DONE turn3-processor
