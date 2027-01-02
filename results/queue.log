@@ -16,3 +16,6 @@ round 1, lfm25, limit 20000000
 Fri Jan  1 07:43:56 PM PST 2027 START quality
 ### Fri Jan  1 07:43:56 PM PST 2027
 MiniCPM5-15B-A2.5B-Q4_K_M.gguf ready
+Qwen3.5-9B-UD-Q4_K_XL.gguf ready
+gemma-4-E4B-it-UD-Q4_K_XL.gguf ready
+all three ready
