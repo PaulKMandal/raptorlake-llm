@@ -88,3 +88,6 @@ write prose    D llama.cpp, processor                   3.74 tok/s   3.74 to 3.7
 write prose    E newest llama.cpp, processor            3.70 tok/s   3.70 to 3.70  n=1
 /home/fedoraframework/bin/raptorlake-llm: 7ed8163 pushed
 Sat Jan  2 01:44:24 AM PST 2027 DONE turn3-processor
+/home/fedoraframework/bin/raptorlake-llm: 87cab4c pushed
+Sat Jan  2 01:44:26 AM PST 2027 END OF QUEUE: quality models small turn3-graphics turn3-processor
+Sat Jan  2 01:44:34 AM PST 2027 AGAIN long minicpm5-15b round 1
