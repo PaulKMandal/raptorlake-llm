@@ -34,3 +34,5 @@
 ##### newest llama.cpp, processor, same image, round 5
 1.02.918.406 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1323, progress = 0.72, t =  34.23 s / 38.65 tokens per second
 1.18.830.818 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1835, progress = 1.00, t =  50.14 s / 36.60 tokens per second
+##### Full, round 5
+1.02.770.847 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1835, progress = 1.00, t =  11.15 s / 164.58 tokens per second
