@@ -15,6 +15,8 @@ for m in qwen36-iq4 lfm25; do
   sv final2-turn3-short-$m-$S --rounds 2 --first 4 --rotate "$SH" --out final2-turn3-short-$m-$S
   sv final2-long-box-late-$m-$S --rounds 1 --first 2 --rotate "$LO" --out final2-long-box-$m-$S
 done; echo "$(date) i7: old turn 3 for D and E done (without qwen36-iq4 graphics, long)"
+# 2b. heavy preparation while nothing is timed: smaller models, quality test, official model files (machines/prep-i7.sh, once per part)
+machines/prep-i7.sh; machines/push-results.sh
 # 3. smaller models (first laptop's experiment 5), once their files are in place
 for m in minicpm5-15b qwen35-9b gemma4-e4b; do
   f=$(python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); print(next(iter(p.values()))["args"][1])' bench/plans/small-$m.json 2>/dev/null)
