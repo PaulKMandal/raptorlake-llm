@@ -1,0 +1,5 @@
+##### Full, round 5
+1.02.964.428 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1831, progress = 1.00, t =  10.26 s / 178.51 tokens per second
+##### minus large batches and waiting, round 5
+0.59.430.081 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1319, progress = 0.72, t =   8.82 s / 149.57 tokens per second
+1.02.462.864 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1831, progress = 1.00, t =  11.85 s / 154.49 tokens per second
