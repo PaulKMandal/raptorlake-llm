@@ -7,3 +7,11 @@
 1.27.114.301 I slot print_timing: id  1 | task 19 | prompt processing, n_tokens =   1835, progress = 1.00, t =  15.43 s / 118.91 tokens per second
 ##### minus flash attention, round 5
 1.26.895.558 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1835, progress = 1.00, t =  16.51 s / 111.15 tokens per second
+##### minus large batches, round 5
+1.25.266.812 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1323, progress = 0.72, t =  14.88 s / 88.94 tokens per second
+1.30.755.201 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1835, progress = 1.00, t =  20.88 s / 87.88 tokens per second
+##### minus large batches and waiting, round 5
+1.23.853.080 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1323, progress = 0.72, t =  11.40 s / 116.10 tokens per second
+1.29.097.014 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1835, progress = 1.00, t =  15.78 s / 116.30 tokens per second
+##### minus writing fixes, round 5
+1.24.900.431 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1835, progress = 1.00, t =  16.15 s / 113.62 tokens per second
