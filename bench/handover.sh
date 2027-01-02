@@ -2,7 +2,7 @@
 # handover.sh: read-only check that this laptop is ready for everyday use. Changes nothing; run after the last test.
 bad=0; c(){ if [ "$2" = "$3" ]; then echo "ok    $1"; else echo "CHECK $1: $2 (should be $3)"; bad=1; fi; }
 c "power limit 15 W" "$(cat /sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw)" 15000000
-for u in llm-final llm-failed-wait llm-plain-wait llm-queue llm-guard llm-awake llm-autosave.timer; do c "$u stopped" "$(systemctl --user is-active $u)" inactive; done
+for u in llm-final llm-failed-wait llm-plain-wait llm-queue llm-quality2 llm-guard llm-awake llm-autosave.timer; do c "$u stopped" "$(systemctl --user is-active $u)" inactive; done
 c "no test container left" "$(podman ps --format '{{.Names}}' | grep -cvE '^webui-local(-models)?$')" 0
 c "no pause file left" "$([ -e ~/llm-work/PAUSE ] && echo there || echo none)" none
 c "app's model server runs the old version" "$(podman inspect -f '{{.ImageName}}' webui-local-models)" localhost/webui-local-models:tuned

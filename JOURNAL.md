@@ -523,3 +523,5 @@ Replaces every "hard stop" above. Queue: rounds and failed variants (`llm-final`
 - Control: the short test of the evening before, one pair, lfm25 (`bench/limit-check.sh`, `results/33-limit-check-*`): 16.1 against 16.5 W while writing, 11.75 against 11.91 tok/s, PL1 flag at both. The evening before: 17.2 against 19.1 W, no PL1 flag at 20 W. So something changed in between, not the length of the text.
 - Not known what holds it. In between: 19 hours of load and the graphics hang of 11:56. Neither is shown to be the cause. A restart might bring it back; that needs the owner (and the two `chown` commands after it).
 - The four runs are kept as invalid. The step is postponed, not dropped. Limit is 15 W, checked. The queue goes on with quality.
+
+- 2027-01-01 20:41: `bench/quality-chat.sh wait` added as service `llm-quality2`, starts after the queue. End of all tests about 03:00 on January 2 without pauses.

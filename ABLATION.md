@@ -135,6 +135,8 @@ So 225 + 4 + 12 + 8 + 36 + 22 runs. Also new: `bench/hang-guard.sh` stops a test
 
 Change after the freeze, 2027-01-01 19:43: experiment 3 stopped after 4 of 12 runs and postponed, because the 20 W limit had no effect (JOURNAL.md). The four runs are invalid.
 
+Change after the freeze, 2027-01-01 20:41, decided by the user: the quality test is repeated on the held-out chat text (15 pieces of 512 tokens, 1 token at a time, both models, old and new build, 4 runs), last of all. Reason, seen in the results: qwen36-iq4 has a perplexity of 1.97 on the novel (Moby Dick, chapter 1), so it very likely knows it by heart, and small errors would hardly show. Both results are reported.
+
 Kept as data: turns 1 and 2 (180 runs). Main comparison: experiment 1 only. Change against the original plan: perplexity compares the old and the new setup, not every leave-one-out.
 
 ## Inspection of the frozen list, 2027-01-01 04:33 (30 runs done)
