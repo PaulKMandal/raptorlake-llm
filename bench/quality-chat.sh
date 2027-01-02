@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.." || exit 1
 systemctl --user is-active -q llm-final && { echo "the final tests are running"; exit 1; }
 D="podman run --rm --oom-score-adj 1000 --security-opt label=disable --device /dev/dri --group-add keep-groups -v $HOME/llm-work:/w:ro -v $HOME/.local/share/webui-local/models:/models:ro -e GGML_VK_DISABLE_ASYNC=1 -e GGML_VK_MAX_IN_FLIGHT=2 localhost/llm-dev"
 echo "### $(date)" | tee -a results/34-quality-chat.txt
-for c in "qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf 1" "lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf 1"; do set -- $c; for b in app write; do
+for c in "lfm2.5/LFM2.5-24B-A2B-UD-Q4_K_XL.gguf 1" "qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf 1"; do set -- $c; for b in app write; do
   for _ in $(seq 100); do [ "$(awk '/^MemAvailable/{print int($2/1024)}' /proc/meminfo)" -lt 20000 ] || break; sleep 3; done
   [ "$(awk '/^MemAvailable/{print int($2/1024)}' /proc/meminfo)" -ge 20000 ] || { echo "less than 20 GB free, not started"; exit 1; }
   s=$(date +%s); r=$($D timeout 2400 /w/build/$b/bin/llama-perplexity -m /models/$1 -ngl 99 --fit on -fa on -f /w/heldout/chat-long.txt -c 512 -b 512 -ub $2 --chunks 15 2>&1)
