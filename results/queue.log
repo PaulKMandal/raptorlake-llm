@@ -62,3 +62,11 @@ read           E newest llama.cpp, graphics            73.15 tok/s   73.15 to 73
 read           D llama.cpp, graphics                   72.65 tok/s   72.65 to 72.65  n=1
 write prose    E newest llama.cpp, graphics             9.83 tok/s   9.83 to 9.83  n=1
 write prose    D llama.cpp, graphics                    9.77 tok/s   9.77 to 9.77  n=1
+/home/fedoraframework/bin/raptorlake-llm: e2b5638 pushed
+Sat Jan  2 12:11:30 AM PST 2027 DONE turn3-graphics
+Sat Jan  2 12:11:30 AM PST 2027 START turn3-processor
+nothing changed since the freeze
+qwen36-iq4 short ['D llama.cpp, processor', 'E newest llama.cpp, processor']
+qwen36-iq4 long ['D llama.cpp, processor', 'E newest llama.cpp, processor']
+lfm25 short ['D llama.cpp, processor', 'E newest llama.cpp, processor']
+lfm25 long ['D llama.cpp, processor', 'E newest llama.cpp, processor']
