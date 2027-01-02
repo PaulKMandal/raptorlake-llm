@@ -1,0 +1,6 @@
+
+results/32-quality-heldout.txt
+  Qwen3.6-35B-A3B-UD-IQ4_XS, 1 at a time: new -1.09 % perplexity, +/- 1.59 (2 standard errors), worse in 7 of 15 pieces
+  Qwen3.6-35B-A3B-UD-IQ4_XS, 3 at a time: new +0.79 % perplexity, +/- 1.22 (2 standard errors), worse in 10 of 15 pieces
+  LFM2.5-24B-A2B-UD-Q4_K_XL, 1 at a time: new +0.84 % perplexity, +/- 0.44 (2 standard errors), worse in 12 of 15 pieces
+  LFM2.5-24B-A2B-UD-Q4_K_XL, 3 at a time: new +0.28 % perplexity, +/- 0.60 (2 standard errors), worse in 10 of 15 pieces

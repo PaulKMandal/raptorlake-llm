@@ -525,3 +525,5 @@ Replaces every "hard stop" above. Queue: rounds and failed variants (`llm-final`
 - The four runs are kept as invalid. The step is postponed, not dropped. Limit is 15 W, checked. The queue goes on with quality.
 
 - 2027-01-01 20:41: `bench/quality-chat.sh wait` added as service `llm-quality2`, starts after the queue. End of all tests about 03:00 on January 2 without pauses.
+
+- 2027-01-01 21:25: quality on the novel text, piece by piece (`bench/quality-pairs.py`, `results/32-quality-pairs.txt`): qwen36-iq4 -1.1 +/- 1.6 % and +0.8 +/- 1.2 %, no clear difference. lfm25 one token at a time **+0.84 +/- 0.44 %, worse in 12 of 15 pieces**: small, but probably real; three at a time +0.28 +/- 0.60 %. The chat text (`llm-quality2`) is the second look. If lfm25 is worse there too: find which of the three writing fixes does it (q6_K float output layer, 16 lanes in the expert sum), on a tuning text, after the tests.
