@@ -1,0 +1,7 @@
+##### minus new Mesa, round 0
+0.01.283.303 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1070256128
+0.01.334.291 E llama_model_load: error loading model: unable to allocate Vulkan0 buffer
+0.01.334.295 E llama_model_load_from_file_impl: failed to load model
+0.01.334.299 E cmn  common_init_: failed to load model '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.334.303 E srv    load_model: failed to load model, '/models/qwen3.6-iq4/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf'
+0.01.335.414 E srv  server_run_i: exiting due to model loading error
