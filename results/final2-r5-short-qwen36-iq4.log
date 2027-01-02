@@ -1,0 +1,4 @@
+##### Full, round 5
+1.30.227.756 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1835, progress = 1.00, t =  16.64 s / 110.26 tokens per second
+##### minus attention fix, round 5
+1.25.481.654 I slot print_timing: id  1 | task 14 | prompt processing, n_tokens =   1835, progress = 1.00, t =  17.12 s / 107.19 tokens per second
