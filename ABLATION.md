@@ -133,6 +133,8 @@ Change after the freeze, 2027-01-01 12:38, decided by the user after plain llama
 - of experiment 2, every variant whose graphics work was cancelled on both long texts before: "minus waiting" (both models) and "minus attention fix" (qwen36-iq4) (6). Their failure is shown for the old setup only. "minus new Mesa" stays (4 runs): it stops with a memory error, without cancelled work.
 So 225 + 4 + 12 + 8 + 36 + 22 runs. Also new: `bench/hang-guard.sh` stops a test after three cancelled pieces of graphics work, and it is recorded as failed. Such a run was invalid by rule before, so no valid result changes. It matters for the smaller models, where plain llama.cpp on long texts is untested.
 
+Change after the freeze, 2027-01-01 19:43: experiment 3 stopped after 4 of 12 runs and postponed, because the 20 W limit had no effect (JOURNAL.md). The four runs are invalid.
+
 Kept as data: turns 1 and 2 (180 runs). Main comparison: experiment 1 only. Change against the original plan: perplexity compares the old and the new setup, not every leave-one-out.
 
 ## Inspection of the frozen list, 2027-01-01 04:33 (30 runs done)

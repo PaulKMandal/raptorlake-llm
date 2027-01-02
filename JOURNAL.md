@@ -516,3 +516,10 @@ Replaces every "hard stop" above. Queue: rounds and failed variants (`llm-final`
 - 2027-01-01 12:38: 10 risky known failures taken out (owner), total of the rounds and experiment 2 is 229. `llm-guard` (`bench/hang-guard.sh start`) runs and must be started again after a restart of the laptop. End of all tests about 03:10 on January 2 without pauses.
 
 - 2027-01-01 19:05: six rounds complete (225 runs, one failure: plain llama.cpp, qwen36-iq4, long novel text). Statistics: `results/final2-analysis.txt` (`bench/analyse.py`).
+
+### 2027-01-01 19:43 Experiment 3 (15 against 20 W) stopped: the 20 W setting has no effect any more
+
+- Long texts, first pair of each model: same power at both settings (lfm25 15.7 W reading, 15.0 W writing; qwen36-iq4 15.4 and 15.0), same speed. Limit read back as 20 W in both places (`intel-rapl-mmio` and `intel-rapl`), yet after about half a minute the chip is held at exactly 15.0 W with the PL1 flag (`results/31-invalid-power-long-*`, `-watch.csv`).
+- Control: the short test of the evening before, one pair, lfm25 (`bench/limit-check.sh`, `results/33-limit-check-*`): 16.1 against 16.5 W while writing, 11.75 against 11.91 tok/s, PL1 flag at both. The evening before: 17.2 against 19.1 W, no PL1 flag at 20 W. So something changed in between, not the length of the text.
+- Not known what holds it. In between: 19 hours of load and the graphics hang of 11:56. Neither is shown to be the cause. A restart might bring it back; that needs the owner (and the two `chown` commands after it).
+- The four runs are kept as invalid. The step is postponed, not dropped. Limit is 15 W, checked. The queue goes on with quality.
