@@ -70,3 +70,7 @@ qwen36-iq4 short ['D llama.cpp, processor', 'E newest llama.cpp, processor']
 qwen36-iq4 long ['D llama.cpp, processor', 'E newest llama.cpp, processor']
 lfm25 short ['D llama.cpp, processor', 'E newest llama.cpp, processor']
 lfm25 long ['D llama.cpp, processor', 'E newest llama.cpp, processor']
+read           E newest llama.cpp, processor           26.40 tok/s   26.31 to 26.50  n=2
+read           D llama.cpp, processor                  26.34 tok/s   26.21 to 26.48  n=2
+write prose    E newest llama.cpp, processor            6.28 tok/s   6.24 to 6.32  n=2
+write prose    D llama.cpp, processor                   6.27 tok/s   6.26 to 6.28  n=2
