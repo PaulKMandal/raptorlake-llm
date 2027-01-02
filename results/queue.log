@@ -3,3 +3,6 @@ round 0, lfm25, limit 15000000
 read           Full                                    90.91 tok/s   90.91 to 90.91  n=1
 write prose    Full                                    10.25 tok/s   10.25 to 10.25  n=1
 round 0, lfm25, limit 20000000
+read           Full                                    91.58 tok/s   91.58 to 91.58  n=1
+write prose    Full                                    10.26 tok/s   10.26 to 10.26  n=1
+round 0, qwen36-iq4, limit 15000000
