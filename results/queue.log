@@ -82,3 +82,7 @@ read           E newest llama.cpp, processor           40.44 tok/s   40.13 to 40
 read           D llama.cpp, processor                  40.37 tok/s   40.21 to 40.53  n=2
 write prose    D llama.cpp, processor                  11.82 tok/s   11.74 to 11.91  n=2
 write prose    E newest llama.cpp, processor           11.80 tok/s   11.64 to 11.95  n=2
+read           D llama.cpp, processor                  26.76 tok/s   26.76 to 26.76  n=1
+read           E newest llama.cpp, processor           26.70 tok/s   26.70 to 26.70  n=1
+write prose    D llama.cpp, processor                   3.74 tok/s   3.74 to 3.74  n=1
+write prose    E newest llama.cpp, processor            3.70 tok/s   3.70 to 3.70  n=1
