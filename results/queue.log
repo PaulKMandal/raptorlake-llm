@@ -24,3 +24,7 @@ FAIL Before: llama.cpp, graphics: Remote end closed connection without response
 read           After: our setup                        40.93 tok/s   38.39 to 43.46  n=2
 write prose    After: our setup                         3.80 tok/s   3.63 to 3.98  n=2
 /home/fedoraframework/bin/raptorlake-llm: 276b164 pushed
+read           Before: llama.cpp, graphics             69.72 tok/s   67.71 to 70.88  n=3
+read           After: our setup                        67.51 tok/s   66.70 to 67.82  n=3
+write prose    After: our setup                         4.98 tok/s   4.97 to 5.03  n=3
+write prose    Before: llama.cpp, graphics              4.04 tok/s   4.03 to 4.07  n=3

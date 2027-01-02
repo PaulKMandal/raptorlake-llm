@@ -8,3 +8,8 @@
 1.21.677.851 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2003, progress = 1.00, t =  20.42 s / 98.07 tokens per second
 ##### After: our setup, round 1
 1.29.661.904 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   2003, progress = 1.00, t =  29.27 s / 68.43 tokens per second
+##### Before: llama.cpp, graphics, round 2
+1.14.802.580 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1323, progress = 0.72, t =  13.55 s / 97.66 tokens per second
+1.19.023.009 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1835, progress = 1.00, t =  17.77 s / 103.28 tokens per second
+##### After: our setup, round 2
+1.30.064.238 I slot print_timing: id  1 | task 34 | prompt processing, n_tokens =   1835, progress = 1.00, t =  26.67 s / 68.82 tokens per second
