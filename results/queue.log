@@ -4,3 +4,7 @@ gemma-4-E4B-it-UD-Q4_K_XL.gguf ready
 all three ready
 Fri Jan  1 09:07:54 PM PST 2027 DONE models
 Fri Jan  1 09:07:54 PM PST 2027 START small
+read           After: our setup                       120.81 tok/s   114.60 to 122.08  n=3
+read           Before: llama.cpp, graphics            112.08 tok/s   107.20 to 113.73  n=3
+write prose    After: our setup                         9.50 tok/s   9.29 to 9.85  n=3
+write prose    Before: llama.cpp, graphics              9.44 tok/s   9.38 to 9.68  n=3
