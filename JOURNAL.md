@@ -529,3 +529,10 @@ Replaces every "hard stop" above. Queue: rounds and failed variants (`llm-final`
 - 2027-01-01 21:25: quality on the novel text, piece by piece (`bench/quality-pairs.py`, `results/32-quality-pairs.txt`): qwen36-iq4 -1.1 +/- 1.6 % and +0.8 +/- 1.2 %, no clear difference. lfm25 one token at a time **+0.84 +/- 0.44 %, worse in 12 of 15 pieces**: small, but probably real; three at a time +0.28 +/- 0.60 %. The chat text (`llm-quality2`) is the second look. If lfm25 is worse there too: find which of the three writing fixes does it (q6_K float output layer, 16 lanes in the expert sum), on a tuning text, after the tests.
 
 - 2027-01-01 21:45: smaller models, MiniCPM5, long novel text: plain llama.cpp had graphics work cancelled, `hang-guard.sh` stopped it after 3 (21:33:52). The stopped server kept its graphics memory for a while, so the next two runs (code text, before **and** after) were killed for lack of memory while loading (kernel: out of memory, 21:34). Not a property of these setups: both are invalid and run again (`bench/last.sh`, service `llm-quality2`, before the chat quality test). Fixed: `bench/serve.py` waits up to 5 minutes until 20 GB are available before it starts a server.
+
+### 2027-01-02 09:03 Out of memory at 01:59, caused by these tests
+
+- 01:59:11 `hang-guard.sh` stopped plain llama.cpp (MiniCPM5, long code text). The stopped server still held its graphics memory. The next step, `quality-chat.sh`, loaded qwen36-iq4 at once: only `serve.py` had got the wait for free memory (21:50), the quality scripts had been forgotten, and their container was also not marked as the first to be closed.
+- The kernel closed 12 programs between 01:59:16 and 01:59:30: the app's web page (`webui-local`), the terminal with the Claude session, the PDF viewer, parts of the desktop, and the test itself. No restart, no graphics hang. The web page was started again at 09:03 and answers.
+- Lost: the quality test on the chat text has not run. Everything before it is complete and pushed.
+- Fixed: every script that loads a model waits for 20 GB of free memory, does not start without it, and is marked to be closed first.

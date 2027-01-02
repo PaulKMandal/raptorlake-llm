@@ -64,3 +64,7 @@ Waiting only helps while every single step is well under 20 seconds.
 ## Control setups must share everything but the thing tested
 - **What went wrong:** the plain llama.cpp comparison ran in the development container, with another graphics driver, compiler and system library than our setup. It was noted for the report instead of being fixed at once.
 - **Rule:** before a comparison starts, list the differences between both sides by version and checksum, and remove every one that is not being tested. If one is found later, tell the owner at once.
+
+## A stopped graphics program keeps its memory for a while
+- **What happened:** after a forced stop in the middle of graphics work, about 10 GB or more stayed taken until the driver gave up on that work. Loading the next model at once ran the laptop out of memory, and the system closed the user's programs.
+- **Rule:** before loading a model, wait until the memory is free, and refuse otherwise. Mark test programs to be closed first (`--oom-score-adj 1000`). When fixing such a fault, look for every script that loads a model, not only the one that failed.

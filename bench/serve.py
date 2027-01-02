@@ -32,6 +32,8 @@ def start(v):
     until = time.time() + 300  # a server stopped in the middle of graphics work keeps its memory until the driver has given up on that work
     while time.time() < until and env().get("avail_mb", 1e9) < 20000:
         time.sleep(3)
+    if env().get("avail_mb", 1e9) < 20000:
+        raise RuntimeError("less than 20 GB free, not started")
     subprocess.run([*cmd, *v["args"], "--host", "0.0.0.0", "--port", "8080"], check=True, capture_output=True)
     began = time.time()
     while time.time() - began < 600:
