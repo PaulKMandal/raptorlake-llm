@@ -9,3 +9,7 @@ round 0, qwen36-iq4, limit 15000000
 read           Full                                    66.60 tok/s   66.60 to 66.60  n=1
 write prose    Full                                     6.08 tok/s   6.08 to 6.08  n=1
 round 0, qwen36-iq4, limit 20000000
+read           Full                                    66.59 tok/s   66.59 to 66.59  n=1
+write prose    Full                                     6.06 tok/s   6.06 to 6.06  n=1
+round 1, lfm25, limit 20000000
+ limit is 15000000
