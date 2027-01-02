@@ -8,3 +8,15 @@ read           After: our setup                       120.81 tok/s   114.60 to 1
 read           Before: llama.cpp, graphics            112.08 tok/s   107.20 to 113.73  n=3
 write prose    After: our setup                         9.50 tok/s   9.29 to 9.85  n=3
 write prose    Before: llama.cpp, graphics              9.44 tok/s   9.38 to 9.68  n=3
+FAIL Before: llama.cpp, graphics: Remote end closed connection without response
+FAIL Before: llama.cpp, graphics: 0.00.003.441 I srv  llama_server: initializing ...
+0.00.136.862 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.162.255 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.163.778 I srv    load_model: loading model '/models/small/MiniCPM5-15B-A2.5B-Q4_K_M.gguf'
+
+FAIL After: our setup: 0.00.438.042 I srv  llama_server: initializing ...
+0.00.438.085 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.512.118 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.513.994 I srv    load_model: loading model '/models/small/MiniCPM5-15B-A2.5B-Q4_K_M.gguf'
+0.00.775.310 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+
