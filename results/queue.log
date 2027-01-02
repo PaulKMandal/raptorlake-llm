@@ -23,3 +23,4 @@ FAIL After: our setup: 0.00.438.042 I srv  llama_server: initializing ...
 FAIL Before: llama.cpp, graphics: Remote end closed connection without response
 read           After: our setup                        40.93 tok/s   38.39 to 43.46  n=2
 write prose    After: our setup                         3.80 tok/s   3.63 to 3.98  n=2
+/home/fedoraframework/bin/raptorlake-llm: 276b164 pushed
