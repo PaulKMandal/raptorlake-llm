@@ -1,2 +1,5 @@
 Fri Jan  1 07:12:44 PM PST 2027 START power
 round 0, lfm25, limit 15000000
+read           Full                                    90.91 tok/s   90.91 to 90.91  n=1
+write prose    Full                                    10.25 tok/s   10.25 to 10.25  n=1
+round 0, lfm25, limit 20000000
